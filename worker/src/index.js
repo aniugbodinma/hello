@@ -180,7 +180,7 @@ export async function handleRequest(request, env) {
     // The recording itself is saved to Drive with the answer, so a failed
     // transcription never loses it: mark it and carry on.
     if (!usableKey(env && env.OPENAI_API_KEY)) {
-      console.error("missing_openai_key");
+      console.error("missing_openai_key length=" + String(env && env.OPENAI_API_KEY || "").trim().length);
       frustrationVoiceFailed = Boolean(frustrationAudio.audio);
       fixVoiceFailed = Boolean(fixAudio.audio);
     } else {
@@ -441,7 +441,7 @@ async function addToKit(env, person) {
   const key = String(env && env.KIT_API_KEY || "").trim();
   const tagId = String(env && env.KIT_TAG_ID || "").trim();
   if (!usableKey(key) || !/^\d+$/.test(tagId)) {
-    console.error("kit_not_configured");
+    console.error("kit_not_configured key_length=" + key.length + " tag_ok=" + /^\d+$/.test(tagId));
     return false;
   }
   const headers = {
