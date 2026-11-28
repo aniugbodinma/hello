@@ -38,6 +38,7 @@ function formRequest(fields, { ip = "203.0.113.10", origin = ORIGIN, files = {} 
 
 function validFields(overrides = {}) {
   return {
+    name: "Ada  Lovelace ",
     email: "Ada@Example.com",
     country: "United Kingdom",
     stage: "Applying but no interviews",
@@ -117,6 +118,7 @@ describe("survey worker", { concurrency: 1 }, () => {
         });
       }
       const body = JSON.parse(init.body);
+      assert.equal(body.name, "Ada Lovelace");
       assert.equal(body.email, "ada@example.com");
       assert.equal(body.country, "United Kingdom");
       assert.equal(body.stage, "Applying but no interviews");
