@@ -76,6 +76,10 @@
         <div class="alert" data-alert role="alert" hidden></div>
         <h1 id="details-title" class="question">Where should I send the interview hacks?</h1>
         <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="100" aria-required="true">
+        </div>
+        <div class="field">
           <label for="email">Email</label>
           <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-required="true">
         </div>
@@ -214,7 +218,7 @@
             <span>I agree that Dinma can store my answer and email me her free interview hacks and her newsletter.</span>
           </label>
         </div>
-        <p class="fine">Dinma stores your email, country, and answers in a private spreadsheet. She uses them to send the interview hacks and her newsletter, and to decide what to build. A voice note is sent to OpenAI to be turned into text, then the audio file is deleted. The transcript is what gets saved. Nothing here is sold. To ask for your row to be removed, <a href="https://www.linkedin.com/in/aniugbo-chidinma/" target="_blank" rel="noopener">message her on LinkedIn<span class="sr"> (opens in a new tab)</span></a>.</p>
+        <p class="fine">Dinma stores your name, email, country, and answers in a private spreadsheet. She uses them to send the interview hacks and her newsletter, and to decide what to build. A voice note is sent to OpenAI to be turned into text, then the audio file is deleted. The transcript is what gets saved. Nothing here is sold. To ask for your row to be removed, <a href="https://www.linkedin.com/in/aniugbo-chidinma/" target="_blank" rel="noopener">message her on LinkedIn<span class="sr"> (opens in a new tab)</span></a>.</p>
         <div class="actions">
           <button type="button" class="btn btn-ghost" data-goto="back">Back</button>
           <button type="submit" class="btn btn-primary" id="submit-btn">Send my answer</button>

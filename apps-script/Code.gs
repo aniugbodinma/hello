@@ -19,6 +19,7 @@ var HEADERS = [
   "Transcript",
   "Typed answers",
   "Pay answer",
+  "Name",
 ];
 
 /**
@@ -71,6 +72,7 @@ function doPost(e) {
         text_(body.transcript),
         text_(body.typedAnswers),
         text_(body.payAnswer),
+        text_(body.name),
       ];
       var row = sheet.getLastRow() + 1;
       sheet.getRange(row, 1, 1, values.length).setValues([values]);
@@ -85,14 +87,21 @@ function doPost(e) {
 
 function ensureHeaders_(sheet) {
   var current = String(sheet.getRange(1, 1).getValue() || "");
-  if (current) return;
+  if (current) {
+    // Sheets made before a column was added: fill in any missing titles at the end.
+    for (var i = 0; i < HEADERS.length; i++) {
+      var cell = sheet.getRange(1, i + 1);
+      if (!String(cell.getValue() || "")) cell.setValue(HEADERS[i]).setFontWeight("bold");
+    }
+    return;
+  }
   sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
   sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold");
   sheet.setFrozenRows(1);
   sheet.setColumnWidth(1, 210);
   sheet.setColumnWidth(5, 420);
   sheet.setColumnWidth(6, 420);
-  sheet.getRange("A:G").setWrap(true);
+  sheet.getRange("A:H").setWrap(true);
 }
 
 function text_(value) {

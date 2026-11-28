@@ -35,6 +35,7 @@ const PAY_ANSWERS = [
 
 const MAX_AUDIO_BYTES = 4 * 1024 * 1024;
 const MAX_BODY_BYTES = 9 * 1024 * 1024;
+const MAX_NAME = 100;
 const MAX_EMAIL = 254;
 const MAX_COUNTRY = 80;
 const MAX_FRUSTRATION = 2000;
@@ -114,6 +115,8 @@ export async function handleRequest(request, env) {
     return json(200, { ok: true }, allowed);
   }
 
+  // Optional on the server so a page cached from before the name field still submits.
+  const name = field(form, "name").replace(/\s+/g, " ").trim();
   const email = field(form, "email").trim().toLowerCase();
   const country = field(form, "country").replace(/\s+/g, " ").trim();
   const stage = field(form, "stage").trim();
@@ -122,6 +125,9 @@ export async function handleRequest(request, env) {
   const pay = field(form, "pay").trim();
   const consent = field(form, "consent").trim().toLowerCase();
 
+  if (name.length > MAX_NAME) {
+    return json(400, { ok: false, error: "That name is too long." }, allowed);
+  }
   if (!validEmail(email)) {
     return json(400, { ok: false, error: "Enter a valid email address." }, allowed);
   }
@@ -201,6 +207,7 @@ export async function handleRequest(request, env) {
     timestamp: new Date().toISOString(),
     email: asCell(email),
     country: asCell(country),
+    name: asCell(name),
     stage: asCell(stage),
     transcript: asCell(transcript),
     typedAnswers: asCell(typedAnswers),
