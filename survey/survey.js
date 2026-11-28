@@ -3,7 +3,7 @@
   var MAX_AUDIO_BYTES = 4 * 1024 * 1024;
   var ORDER = ["welcome", "details", "stage", "frustration", "fix", "pay", "thanks"];
   var TITLES = {
-    welcome: "Let me help you get hired! · Dinma Aniugbo",
+    welcome: "Let's get you hired! · Dinma Aniugbo",
     details: "Your email · Dinma Aniugbo",
     stage: "Your job search · Dinma Aniugbo",
     frustration: "The frustrating part · Dinma Aniugbo",
