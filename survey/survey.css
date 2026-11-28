@@ -158,39 +158,6 @@ main {
   color: var(--secondary);
 }
 
-.proof {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 22px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.proof li {
-  margin: 0;
-  padding: 0;
-  background: none;
-  border: 0;
-  box-shadow: none;
-  color: var(--secondary);
-  font-size: 18px;
-  line-height: 1.5;
-}
-
-.proof strong {
-  margin-right: 0.4em;
-  font-family: Inter, system-ui, sans-serif;
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
-
-.proof span {
-  color: var(--secondary);
-  font-weight: 400;
-}
-
 @media (min-width: 960px) {
   .hero {
     display: grid;
@@ -843,7 +810,7 @@ audio { width: 100%; margin: 0 0 12px; }
 
 @media (max-width: 560px) {
   .page { padding: 22px 20px 24px; }
-  .lead, .proof li { font-size: 16px; }
+  .lead { font-size: 16px; }
   .actions { flex-direction: column-reverse; }
   .actions .btn, .btn-start { width: 100%; }
   .playback-actions .btn { flex: 1; }
