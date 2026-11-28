@@ -630,6 +630,16 @@
   build();
   addEventListener("resize", build);
   if (reduce) return;
+  var pad = 50;
+  function overText(x, y) {
+    var welcome = document.querySelector('[data-step="welcome"]');
+    var el = welcome && !welcome.hidden
+      ? welcome.querySelector(".hero-copy")
+      : document.querySelector("[data-step]:not([hidden])");
+    if (!el) return false;
+    var r = el.getBoundingClientRect();
+    return x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad;
+  }
   addEventListener("mousemove", function (e) { mx = e.clientX; my = e.clientY; });
   addEventListener("mouseleave", function () { mx = my = -999; });
   var tp = function (e) {
@@ -642,10 +652,11 @@
   addEventListener("touchmove", tp, { passive: true });
   addEventListener("touchend", function () { setTimeout(function () { mx = my = -999; }, 250); }, { passive: true });
   (function frame() {
+    var quiet = overText(mx, my);
     for (var i = 0; i < tiles.length; i++) {
       var tile = tiles[i][0], x = tiles[i][1], y = tiles[i][2];
       var dx = mx - x, dy = my - y, d = Math.hypot(dx, dy);
-      var k = Math.max(0, 1 - d / 240);
+      var k = quiet ? 0 : Math.max(0, 1 - d / 240);
       tile.style.transform = k ? "rotateX(" + (-dy / d * k * 13) + "deg) rotateY(" + (dx / d * k * 13) + "deg) scale(" + (1 - k * 0.06) + ")" : "none";
       tile.style.background = k ? "rgba(150,124,239," + (0.0088 + k * 0.0495) + ")" : rest;
     }
