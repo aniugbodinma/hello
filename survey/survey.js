@@ -534,7 +534,7 @@
     clearAlert(stepEl);
     if (!checkDetails(stepEl)) return;
     var consent = document.getElementById("consent");
-    if (!consent.checked) return fail(stepEl, "Tick the box to join the newsletter and store your answer.", consent);
+    if (!consent.checked) return fail(stepEl, "Tick the box to agree to receive emails.", consent);
     var endpoint = endpointUrl();
     if (!endpoint) return fail(stepEl, "This survey isn't accepting answers yet.", document.getElementById("submit-btn"));
 
