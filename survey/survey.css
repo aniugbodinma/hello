@@ -24,9 +24,7 @@ html { color-scheme: dark; }
   overflow: hidden;
   pointer-events: none;
   background-color: #131313;
-  background-image:
-    linear-gradient(to right, #1f1f1f 1px, transparent 1px),
-    linear-gradient(to bottom, #1f1f1f 1px, transparent 1px);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath fill='%231f1f1f' d='M28.75 0V18.25A9 9 0 0 0 37.75 27.25H56V28.75H37.75A9 9 0 0 0 28.75 37.75V56H27.25V37.75A9 9 0 0 0 18.25 28.75H0V27.25H18.25A9 9 0 0 0 27.25 18.25V0Z'/%3E%3C/svg%3E");
   background-size: 56px 56px;
 }
 
