@@ -164,6 +164,48 @@ describe("survey worker", { concurrency: 1 }, () => {
     assert.equal(called, 0);
   });
 
+  test("adds the person to Kit and tags them after saving", async () => {
+    resetForTests();
+    const calls = [];
+    const res = await handleRequest(formRequest(validFields(), { ip: "203.0.113.80" }), envFor(async (input, init) => {
+      const url = String(input);
+      calls.push({ url, init });
+      if (url.includes("api.kit.com")) return jsonResponse({ subscriber: { id: 1 } }, 201);
+      return jsonResponse({ ok: true });
+    }, { KIT_API_KEY: "kit_test_key_not_real_0000", KIT_TAG_ID: "12345" }));
+    assert.equal(res.status, 200);
+    const kit = calls.filter((c) => c.url.includes("api.kit.com"));
+    assert.equal(kit.length, 2);
+    assert.equal(kit[0].url, "https://api.kit.com/v4/subscribers");
+    assert.equal(kit[0].init.headers["X-Kit-Api-Key"], "kit_test_key_not_real_0000");
+    assert.deepEqual(JSON.parse(kit[0].init.body), { email_address: "ada@example.com", state: "active", first_name: "Ada" });
+    assert.equal(kit[1].url, "https://api.kit.com/v4/tags/12345/subscribers");
+    assert.deepEqual(JSON.parse(kit[1].init.body), { email_address: "ada@example.com" });
+    const sheetIndex = calls.findIndex((c) => !c.url.includes("api.kit.com"));
+    assert.ok(sheetIndex < calls.indexOf(kit[0]), "sheet is saved before Kit");
+  });
+
+  test("still thanks the visitor when Kit fails", async () => {
+    resetForTests();
+    const res = await handleRequest(formRequest(validFields(), { ip: "203.0.113.81" }), envFor(async (input) => {
+      if (String(input).includes("api.kit.com")) return jsonResponse({ errors: ["nope"] }, 500);
+      return jsonResponse({ ok: true });
+    }, { KIT_API_KEY: "kit_test_key_not_real_0000", KIT_TAG_ID: "12345" }));
+    assert.equal(res.status, 200);
+    assert.equal((await res.json()).ok, true);
+  });
+
+  test("skips Kit when it is not configured", async () => {
+    resetForTests();
+    let kitCalls = 0;
+    const res = await handleRequest(formRequest(validFields(), { ip: "203.0.113.82" }), envFor(async (input) => {
+      if (String(input).includes("api.kit.com")) kitCalls++;
+      return jsonResponse({ ok: true });
+    }));
+    assert.equal(res.status, 200);
+    assert.equal(kitCalls, 0);
+  });
+
   test("stores an Other stage with its text", async () => {
     resetForTests();
     let saved;

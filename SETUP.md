@@ -146,6 +146,27 @@ Each `secret put` command asks for the value. Paste it, then press Enter. Nothin
 
 ---
 
+## Part 4b. Connect Kit (welcome email and newsletter)
+
+When someone sends the survey, the Worker saves their answers to the sheet first, then adds them to Kit with their first name and a tag. A Kit automation on that tag sends your welcome email straight away.
+
+1. In Kit, open **Grow → Subscribers**, then **Create a tag**. Name it `Survey`.
+2. Open the tag. The number at the end of the page address is the **tag ID** (for example `.../tags/1234567`). Copy it.
+3. Open **Automate → Visual Automations → New automation**. Choose the trigger **Tag added → Survey**. Add an **Email** step with your free resource (a link or a download). Publish the automation.
+4. Open **Settings → Developer** and create an API key (v4). Copy it. Keep it private, like the OpenAI key.
+5. In the Cloudflare Worker, open **Settings → Variables and Secrets** and add:
+
+   | Name | Type | Value |
+   | --- | --- | --- |
+   | `KIT_API_KEY` | Secret | The Kit API key |
+   | `KIT_TAG_ID` | Text | The tag ID number from step 2 |
+
+6. Click **Deploy**.
+
+If Kit is ever unavailable, the answer is still saved in the sheet and the visitor still sees the thank-you screen. The Cloudflare logs show `kit_failed` so you can add that person in Kit by hand. Until both values are set, the survey works but skips Kit (the logs show `kit_not_configured`).
+
+---
+
 ## Part 5. Paste the Worker URL into the website
 
 Do this after the survey page is on dinmaaniugbo.com (the pull request has been merged).
