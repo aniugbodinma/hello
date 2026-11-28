@@ -21,7 +21,11 @@ var HEADERS = [
   "Pay answer",
   "First name",
   "Last name",
+  "Frustration voice note",
+  "Help voice note",
 ];
+
+var VOICE_FOLDER_NAME = "Survey voice notes";
 
 /**
  * Run this once from the Apps Script editor before you deploy.
@@ -39,6 +43,8 @@ function checkSetup() {
   }
   var sheet = SpreadsheetApp.openById(sheetId).getSheets()[0];
   ensureHeaders_(sheet);
+  var folder = voiceFolder_();
+  Logger.log("Voice notes will be saved in the Drive folder \"" + folder.getName() + "\": " + folder.getUrl());
   Logger.log("Ready. Column titles are on the sheet \"" + sheet.getName() + "\". Deploy the web app next.");
 }
 
@@ -75,6 +81,8 @@ function doPost(e) {
         text_(body.payAnswer),
         text_(body.firstName),
         text_(body.lastName),
+        saveVoice_(body.frustrationAudio),
+        saveVoice_(body.fixAudio),
       ];
       var row = sheet.getLastRow() + 1;
       sheet.getRange(row, 1, 1, values.length).setValues([values]);
@@ -103,7 +111,38 @@ function ensureHeaders_(sheet) {
   sheet.setColumnWidth(1, 210);
   sheet.setColumnWidth(5, 420);
   sheet.setColumnWidth(6, 420);
-  sheet.getRange("A:I").setWrap(true);
+  sheet.getRange("A:K").setWrap(true);
+}
+
+// Saves a voice note to the private Drive folder and returns a link to it.
+// The file is only visible to the owner of this script.
+function saveVoice_(audio) {
+  if (!audio || !audio.data) return "";
+  try {
+    var bytes = Utilities.base64Decode(String(audio.data));
+    var mime = /^audio\/[a-z0-9.+-]+$/i.test(String(audio.mimeType || "")) ? String(audio.mimeType) : "audio/webm";
+    var name = String(audio.name || "voice note").replace(/[\\\/:*?"<>|]/g, "").slice(0, 120);
+    var file = voiceFolder_().createFile(Utilities.newBlob(bytes, mime, name));
+    return file.getUrl();
+  } catch (err) {
+    return "[voice note could not be saved]";
+  }
+}
+
+function voiceFolder_() {
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty("VOICE_FOLDER_ID");
+  if (id) {
+    try {
+      var existing = DriveApp.getFolderById(id);
+      if (!existing.isTrashed()) return existing;
+    } catch (err) {
+      // Folder was deleted or is not reachable: make a new one below.
+    }
+  }
+  var folder = DriveApp.createFolder(VOICE_FOLDER_NAME);
+  props.setProperty("VOICE_FOLDER_ID", folder.getId());
+  return folder;
 }
 
 function text_(value) {

@@ -354,31 +354,56 @@ describe("survey worker", { concurrency: 1 }, () => {
     assert.match(sheet.transcript, /Help me prepare for interviews/);
   });
 
-  test("asks for text when a voice-only help answer cannot be transcribed", async () => {
+  test("saves a voice-only help answer with its recording when transcription fails", async () => {
     resetForTests();
+    let sheet;
     const res = await handleRequest(formRequest(validFields({ fix_text: "" }), {
       ip: "203.0.113.73",
       files: { fix_audio: webm() },
-    }), envFor(async (input) => {
+    }), envFor(async (input, init) => {
       if (String(input).includes("api.openai.com")) return jsonResponse({ error: "nope" }, 500);
-      throw new Error("sheet should not be called");
+      sheet = JSON.parse(init.body);
+      return jsonResponse({ ok: true });
     }));
-    assert.equal(res.status, 502);
-    assert.match((await res.json()).error, /type your answer/i);
+    assert.equal(res.status, 200);
+    assert.match(sheet.transcript, /could not be transcribed/);
+    assert.equal(sheet.fixAudio.mimeType, "audio/webm");
+    assert.match(sheet.fixAudio.name, / - help\.webm$/);
+    assert.equal(sheet.frustrationAudio, undefined);
   });
 
-  test("asks for text when the only voice note cannot be transcribed", async () => {
+  test("saves the only voice note even when transcription fails", async () => {
     resetForTests();
+    let sheet;
+    const note = webm(1500);
     const res = await handleRequest(formRequest(validFields({ frustration_text: "" }), {
       ip: "203.0.113.71",
-      files: { frustration_audio: webm() },
-    }), envFor(async (input) => {
+      files: { frustration_audio: note },
+    }), envFor(async (input, init) => {
       if (String(input).includes("api.openai.com")) return jsonResponse({ error: "nope" }, 401);
-      throw new Error("sheet should not be called");
+      sheet = JSON.parse(init.body);
+      return jsonResponse({ ok: true });
     }));
-    assert.equal(res.status, 502);
-    const payload = await res.json();
-    assert.match(payload.error, /type your answer/i);
-    assert.doesNotMatch(payload.error, /key|401|sk-/i);
+    assert.equal(res.status, 200);
+    assert.match(sheet.transcript, /could not be transcribed/);
+    const saved = Buffer.from(sheet.frustrationAudio.data, "base64");
+    assert.equal(saved.length, 1500);
+    assert.deepEqual([...saved.subarray(0, 4)], [0x1a, 0x45, 0xdf, 0xa3]);
+    assert.match(sheet.frustrationAudio.name, /^\d{4}-\d{2}-\d{2} \d{2}-\d{2} Ada King Lovelace - frustration\.webm$/);
+  });
+
+  test("saves recordings when there is no OpenAI key", async () => {
+    resetForTests();
+    let sheet;
+    const res = await handleRequest(formRequest(validFields({ frustration_text: "" }), {
+      ip: "203.0.113.74",
+      files: { frustration_audio: webm() },
+    }), envFor(async (input, init) => {
+      if (String(input).includes("api.openai.com")) throw new Error("should not call OpenAI without a key");
+      sheet = JSON.parse(init.body);
+      return jsonResponse({ ok: true });
+    }, { OPENAI_API_KEY: "" }));
+    assert.equal(res.status, 200);
+    assert.ok(sheet.frustrationAudio.data.length > 0);
   });
 });
