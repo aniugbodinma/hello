@@ -65,49 +65,14 @@
             <p class="hero-lead rise d1">I went from getting 100+ rejections to landing job offers in<br class="br-desk"> 5 countries: Nigeria, Rwanda, Germany, the US, and the UK.<br class="br-desk"> <strong>Now I want to help you do the same!</strong></p>
             <hr class="hero-rule">
             <p class="hero-ask rise d2">What has been the hardest part of your job search so far?<br><span class="hero-ask-sub">Let me know, and I'll send you a job search resource for free.</span></p>
-            <button type="button" class="btn btn-primary btn-start rise d2" data-goto="details">Get my free interview hacks</button>
+            <button type="button" class="btn btn-primary btn-start rise d2" data-goto="stage">Get my free interview hacks</button>
           </div>
-        </div>
-      </section>
-
-      <section data-step="details" hidden aria-labelledby="details-title">
-        <p class="step-label">Step 1 of 5</p>
-        <div class="track" aria-hidden="true"><span class="p1"></span></div>
-        <div class="alert" data-alert role="alert" hidden></div>
-        <h1 id="details-title" class="question">Where should I send your free interview hack?</h1>
-        <div class="field-row">
-          <div class="field">
-            <label for="first_name">First name</label>
-            <input id="first_name" name="first_name" type="text" autocomplete="given-name" autocapitalize="words" spellcheck="false" maxlength="60" aria-required="true">
-          </div>
-          <div class="field">
-            <label for="last_name">Last name</label>
-            <input id="last_name" name="last_name" type="text" autocomplete="family-name" autocapitalize="words" spellcheck="false" maxlength="60" aria-required="true">
-          </div>
-        </div>
-        <div class="field">
-          <label for="email">Email address</label>
-          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-required="true">
-        </div>
-        <div class="field">
-          <label for="country">Country</label>
-          <select id="country" name="country" autocomplete="country" aria-required="true">
-            <option value="">Choose your country</option>
-          </select>
-        </div>
-        <div class="field" id="country-other-field" hidden>
-          <label for="country_other">Your country</label>
-          <input id="country_other" name="country_other" type="text" maxlength="80" autocomplete="country-name">
-        </div>
-        <div class="actions">
-          <button type="button" class="btn btn-ghost" data-goto="back">Back</button>
-          <button type="button" class="btn btn-primary" data-goto="next">Continue</button>
         </div>
       </section>
 
       <section data-step="stage" hidden aria-labelledby="stage-title">
-        <p class="step-label">Step 2 of 5</p>
-        <div class="track" aria-hidden="true"><span class="p2"></span></div>
+        <p class="step-label">Step 1 of 5</p>
+        <div class="track" aria-hidden="true"><span class="p1"></span></div>
         <div class="alert" data-alert role="alert" hidden></div>
         <h1 id="stage-title" class="question">Where are you in your job search right now?</h1>
         <p class="hint">Choose the closest fit.</p>
@@ -125,8 +90,8 @@
       </section>
 
       <section data-step="frustration" hidden aria-labelledby="frustration-title">
-        <p class="step-label">Step 3 of 5</p>
-        <div class="track" aria-hidden="true"><span class="p3"></span></div>
+        <p class="step-label">Step 2 of 5</p>
+        <div class="track" aria-hidden="true"><span class="p2"></span></div>
         <div class="alert" data-alert role="alert" hidden></div>
         <h1 id="frustration-title" class="question">What's the most frustrating thing about your job search right now?</h1>
         <p class="hint" id="frustration-hint">Feel free to rant. I want to know how I can best help you.</p>
@@ -165,8 +130,8 @@
       </section>
 
       <section data-step="fix" hidden aria-labelledby="fix-title">
-        <p class="step-label">Step 4 of 5</p>
-        <div class="track" aria-hidden="true"><span class="p4"></span></div>
+        <p class="step-label">Step 3 of 5</p>
+        <div class="track" aria-hidden="true"><span class="p3"></span></div>
         <div class="alert" data-alert role="alert" hidden></div>
         <h1 id="fix-title" class="question">If I could help you with just ONE thing in your job search, what would it be?</h1>
         <p class="hint">A sentence or two is perfect. A voice note is optional.</p>
@@ -205,8 +170,8 @@
       </section>
 
       <section data-step="pay" hidden aria-labelledby="pay-title">
-        <p class="step-label">Step 5 of 5</p>
-        <div class="track" aria-hidden="true"><span class="p5"></span></div>
+        <p class="step-label">Step 4 of 5</p>
+        <div class="track" aria-hidden="true"><span class="p4"></span></div>
         <div class="alert" data-alert role="alert" hidden></div>
         <h1 id="pay-title" class="question">Would you pay for something that solves this?</h1>
         <p class="hint">Optional. It helps me judge what is worth building. Prices are in pounds.</p>
@@ -218,13 +183,47 @@
           <label class="choice"><input type="radio" name="pay" value="Not sure"><span>Not sure</span></label>
         </fieldset>
         <button type="button" class="linkish" id="clear-pay" hidden>Clear this answer</button>
-        <div class="field" style="margin-top: 22px">
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" data-goto="back">Back</button>
+          <button type="button" class="btn btn-primary" data-goto="next">Continue</button>
+        </div>
+      </section>
+
+      <section data-step="details" hidden aria-labelledby="details-title">
+        <p class="step-label">Step 5 of 5</p>
+        <div class="track" aria-hidden="true"><span class="p5"></span></div>
+        <div class="alert" data-alert role="alert" hidden></div>
+        <h1 id="details-title" class="question">Where should I send your free interview hack?</h1>
+        <div class="field-row">
+          <div class="field">
+            <label for="first_name">First name</label>
+            <input id="first_name" name="first_name" type="text" autocomplete="given-name" autocapitalize="words" spellcheck="false" maxlength="60" aria-required="true">
+          </div>
+          <div class="field">
+            <label for="last_name">Last name</label>
+            <input id="last_name" name="last_name" type="text" autocomplete="family-name" autocapitalize="words" spellcheck="false" maxlength="60" aria-required="true">
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-required="true">
+        </div>
+        <div class="field">
+          <label for="country">Country</label>
+          <select id="country" name="country" autocomplete="country" aria-required="true">
+            <option value="">Choose your country</option>
+          </select>
+        </div>
+        <div class="field" id="country-other-field" hidden>
+          <label for="country_other">Your country</label>
+          <input id="country_other" name="country_other" type="text" maxlength="80" autocomplete="country-name">
+        </div>
+        <div class="field consent-field">
           <label class="check">
             <input id="consent" name="consent" type="checkbox" value="yes" aria-required="true">
             <span>I agree that Dinma can store my answer and email me her free interview hacks and her newsletter.</span>
           </label>
         </div>
-        <p class="fine">Dinma stores your name, email, country, and answers in a private spreadsheet. She uses them to send the interview hacks and her newsletter, and to decide what to build. A voice note is sent to OpenAI to be turned into text, then the audio file is deleted. The transcript is what gets saved. Nothing here is sold. To ask for your row to be removed, <a href="https://www.linkedin.com/in/aniugbo-chidinma/" target="_blank" rel="noopener">message her on LinkedIn<span class="sr"> (opens in a new tab)</span></a>.</p>
         <div class="actions">
           <button type="button" class="btn btn-ghost" data-goto="back">Back</button>
           <button type="submit" class="btn btn-primary" id="submit-btn">Send my answer</button>
