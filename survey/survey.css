@@ -331,7 +331,7 @@ main {
   line-height: 1.6;
 }
 
-.hero-ask-sub { font-weight: 400; }
+.hero-ask-sub { font-weight: 400; color: #555; }
 
 .hero .btn-start {
   align-self: flex-start;
@@ -352,11 +352,13 @@ main {
 
   .hero-body {
     display: grid;
-    grid-template-columns: 340px minmax(0, 600px);
+    grid-template-columns: 340px max-content;
     justify-content: center;
+    align-content: center;
     align-items: center;
     gap: 64px;
-    padding: 80px max(48px, calc((100% - 1144px) / 2)) 64px;
+    flex: 1;
+    padding: 48px max(48px, calc((100% - 1144px) / 2));
   }
 
   .hero-photo img { aspect-ratio: 340 / 500; }
