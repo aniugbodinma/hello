@@ -386,8 +386,17 @@ main {
 
 h1, h2, p, label, legend, .choice { overflow-wrap: break-word; }
 
+@font-face {
+  font-family: Nohemi;
+  src: url("fonts/Nohemi-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 #survey h1 {
-  font-family: Lexend, system-ui, sans-serif;
+  font-family: Nohemi, system-ui, sans-serif;
+  font-weight: 600;
 }
 
 h1 {
