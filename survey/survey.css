@@ -151,6 +151,10 @@ main {
   object-position: center 18%;
 }
 
+.hero-copy .lead {
+  color: #2a2a2a;
+}
+
 .proof {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -162,10 +166,11 @@ main {
 
 .proof li {
   margin: 0;
-  padding: 14px 16px;
+  padding: 16px 16px 14px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: #fff;
+  border: 1px solid rgba(17, 17, 17, 0.06);
+  box-shadow: 0 10px 24px rgba(17, 17, 17, 0.06);
 }
 
 .proof strong {
@@ -181,9 +186,9 @@ main {
 .proof span {
   display: block;
   margin-top: 8px;
-  color: var(--muted);
+  color: #333;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.35;
 }
 
