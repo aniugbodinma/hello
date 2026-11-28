@@ -605,3 +605,42 @@
     });
   });
 })();
+
+/* Interactive tile background, ported from design.dinmaaniugbo.com/bg-tiles.js ("tiles" mode). */
+(function () {
+  var layer = document.querySelector(".bg");
+  if (!layer) return;
+  var mx = -999, my = -999, tiles = [];
+  var rest = "rgba(0,0,0,.008)";
+  function build() {
+    layer.replaceChildren();
+    tiles = [];
+    var sz = innerWidth <= 820 ? 52 : 70, w = innerWidth, h = innerHeight;
+    for (var y = 0; y < h; y += sz) {
+      for (var x = 0; x < w; x += sz) {
+        var t = document.createElement("i");
+        t.style.cssText = "position:absolute;left:" + (x + 4) + "px;top:" + (y + 4) + "px;width:" + (sz - 8) + "px;height:" + (sz - 8) + "px;border-radius:12px;background:" + rest + ";transition:transform .5s cubic-bezier(.25,1,.5,1),background .5s";
+        layer.appendChild(t);
+        tiles.push([t, x + sz / 2, y + sz / 2]);
+      }
+    }
+  }
+  build();
+  addEventListener("resize", build);
+  try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) {}
+  addEventListener("mousemove", function (e) { mx = e.clientX; my = e.clientY; });
+  document.addEventListener("mouseleave", function () { mx = my = -999; });
+  function tp(e) { var t = e.touches && e.touches[0]; if (!t) return; mx = t.clientX; my = t.clientY; }
+  addEventListener("touchstart", tp, { passive: true });
+  addEventListener("touchmove", tp, { passive: true });
+  addEventListener("touchend", function () { setTimeout(function () { mx = my = -999; }, 250); }, { passive: true });
+  (function frame() {
+    for (var i = 0; i < tiles.length; i++) {
+      var t = tiles[i][0], dx = mx - tiles[i][1], dy = my - tiles[i][2];
+      var d = Math.hypot(dx, dy), k = Math.max(0, 1 - d / 240);
+      t.style.transform = k ? "rotateX(" + (-dy / d * k * 13) + "deg) rotateY(" + (dx / d * k * 13) + "deg) scale(" + (1 - k * 0.06) + ")" : "none";
+      t.style.background = k ? "rgba(150,124,239," + (0.008 + k * 0.045) + ")" : rest;
+    }
+    requestAnimationFrame(frame);
+  })();
+})();
