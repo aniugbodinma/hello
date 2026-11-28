@@ -275,7 +275,7 @@ main {
 .hv-logos {
   display: flex;
   align-items: center;
-  margin: 10px 0 8px;
+  margin: 10px 0 0;
 }
 
 .hv-logos img,
@@ -354,7 +354,7 @@ main {
   }
 
   .hv-label { font-size: 11px; }
-  .hv-logos { margin: 12px 0 10px; }
+  .hv-logos { margin: 12px 0 0; }
   .hv-logos img, .hv-more { width: 40px; height: 40px; border-width: 3px; margin-left: -10px; }
   .hv-more { font-size: 12px; }
   .hv-names { font-size: 14px; }
