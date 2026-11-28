@@ -135,12 +135,9 @@ h1 {
 
 .offers li {
   margin: 0;
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
+  padding: 4px 0;
   font-weight: 500;
 }
-
-.offers li:last-child { border-bottom: 1px solid var(--line); }
 
 .kicker {
   display: inline-flex;
