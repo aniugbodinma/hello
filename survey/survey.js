@@ -1,7 +1,7 @@
 (function () {
   var MAX_MS = 180000;
   var MAX_AUDIO_BYTES = 4 * 1024 * 1024;
-  var ORDER = ["welcome", "details", "stage", "frustration", "fix", "pay", "thanks"];
+  var ORDER = ["welcome", "stage", "frustration", "fix", "pay", "details", "thanks"];
   var TITLES = {
     welcome: "Let's get you hired! · Dinma Aniugbo",
     details: "Your email · Dinma Aniugbo",
@@ -485,22 +485,25 @@
     })[0];
   }
 
+  function checkDetails(stepEl) {
+    if (!nameValue("first_name")) return fail(stepEl, "Enter your first name.", document.getElementById("first_name"));
+    if (!nameValue("last_name")) return fail(stepEl, "Enter your last name.", document.getElementById("last_name"));
+    var email = document.getElementById("email").value.trim();
+    if (!validEmail(email)) return fail(stepEl, "Enter a valid email address.", document.getElementById("email"));
+    var country = countryValue();
+    if (!country || country.length > 80) {
+      var countryField = document.getElementById("country").value === "Somewhere else"
+        ? document.getElementById("country_other")
+        : document.getElementById("country");
+      return fail(stepEl, "Choose your country.", countryField);
+    }
+    return true;
+  }
+
   function advance() {
     var stepEl = section(current);
     clearAlert(stepEl);
-    if (current === "details") {
-      if (!nameValue("first_name")) return fail(stepEl, "Enter your first name.", document.getElementById("first_name"));
-      if (!nameValue("last_name")) return fail(stepEl, "Enter your last name.", document.getElementById("last_name"));
-      var email = document.getElementById("email").value.trim();
-      if (!validEmail(email)) return fail(stepEl, "Enter a valid email address.", document.getElementById("email"));
-      var country = countryValue();
-      if (!country || country.length > 80) {
-        var countryField = document.getElementById("country").value === "Somewhere else"
-          ? document.getElementById("country_other")
-          : document.getElementById("country");
-        return fail(stepEl, "Choose your country.", countryField);
-      }
-    }
+    if (current === "details" && !checkDetails(stepEl)) return;
     if (current === "stage" && !checked("stage")) {
       return fail(stepEl, "Choose the option that fits best.", stepEl.querySelector('input[name="stage"]'));
     }
@@ -524,9 +527,10 @@
   }
 
   function send() {
-    if (sending || current !== "pay") return;
-    var stepEl = section("pay");
+    if (sending || current !== "details") return;
+    var stepEl = section("details");
     clearAlert(stepEl);
+    if (!checkDetails(stepEl)) return;
     var consent = document.getElementById("consent");
     if (!consent.checked) return fail(stepEl, "Tick the box to join the newsletter and store your answer.", consent);
     var endpoint = endpointUrl();
@@ -657,7 +661,7 @@
   form.addEventListener("keydown", function (event) {
     if (event.key === "Enter" && event.target.tagName === "INPUT" && event.target.type !== "radio" && current === "details") {
       event.preventDefault();
-      advance();
+      send();
     }
   });
 
