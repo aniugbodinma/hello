@@ -67,6 +67,10 @@
     return el ? el.value : "";
   }
 
+  function stageOtherValue() {
+    return document.getElementById("stage_other").value.replace(/\s+/g, " ").trim();
+  }
+
   function nameValue(id) {
     return document.getElementById(id).value.replace(/\s+/g, " ").trim();
   }
@@ -147,6 +151,12 @@
       item.closest(".choice").classList.toggle("is-selected", item.checked);
     });
     if (input.name === "pay") document.getElementById("clear-pay").hidden = !checked("pay");
+    if (input.name === "stage") {
+      var otherField = document.getElementById("stage-other-field");
+      var wasHidden = otherField.hidden;
+      otherField.hidden = checked("stage") !== "Other";
+      if (wasHidden && !otherField.hidden) document.getElementById("stage_other").focus();
+    }
   }
 
   function fileName(blob, stem) {
@@ -442,6 +452,9 @@
     if (current === "stage" && !checked("stage")) {
       return fail(stepEl, "Choose the option that fits best.", stepEl.querySelector('input[name="stage"]'));
     }
+    if (current === "stage" && checked("stage") === "Other" && !stageOtherValue()) {
+      return fail(stepEl, "Tell me where you are in your job search.", document.getElementById("stage_other"));
+    }
     if (current === "frustration") {
       var voice = recorderBy("frustration");
       var typed = document.getElementById("frustration_text").value.trim();
@@ -488,6 +501,7 @@
       body.set("email", document.getElementById("email").value.trim());
       body.set("country", countryValue());
       body.set("stage", checked("stage"));
+      if (checked("stage") === "Other") body.set("stage_other", stageOtherValue());
       body.set("frustration_text", document.getElementById("frustration_text").value.trim());
       body.set("fix_text", document.getElementById("fix_text").value.trim());
       body.set("pay", checked("pay"));
