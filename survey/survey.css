@@ -6,8 +6,8 @@
   --quiet: #A0A0A0;
   --line: #e6e6e6;
   --card: #ffffff;
-  --accent: #5B45B8;
-  --accent-soft: #F3EFFC;
+  --accent: #2A5BD7;
+  --accent-soft: #EEF3FD;
   --danger: #9F1239;
   --danger-bg: #fff1f2;
   --shadow: 0 16px 40px rgba(17, 17, 17, 0.06);
@@ -481,7 +481,7 @@ h1 {
 
 .banner {
   background: var(--accent-soft);
-  border: 1px solid #ddd4f5;
+  border: 1px solid #d3e0fa;
 }
 
 .alert, .noscript {
@@ -648,7 +648,7 @@ select[aria-invalid="true"] {
   font-weight: 700;
 }
 
-.choice:focus-within, .check:focus-within {
+.choice:has(:focus-visible), .check:has(:focus-visible) {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
@@ -682,7 +682,7 @@ select[aria-invalid="true"] {
   touch-action: manipulation;
 }
 
-.record:hover { border-color: #d5d0ea; }
+.record:hover { border-color: #c9d8f7; }
 
 .orb {
   width: 116px;
@@ -696,7 +696,7 @@ select[aria-invalid="true"] {
 
 .record[aria-pressed="true"] {
   border-color: var(--accent);
-  box-shadow: 0 16px 40px rgba(91, 69, 184, 0.18);
+  box-shadow: 0 16px 40px rgba(42, 91, 215, 0.18);
 }
 
 .record[aria-pressed="true"] .orb {
@@ -856,8 +856,8 @@ audio { width: 100%; margin: 0 0 12px; }
 }
 
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(91, 69, 184, 0.35); }
-  100% { box-shadow: 0 0 0 16px rgba(91, 69, 184, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(42, 91, 215, 0.35); }
+  100% { box-shadow: 0 0 0 16px rgba(42, 91, 215, 0); }
 }
 
 @media (max-width: 560px) {
