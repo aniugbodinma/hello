@@ -340,6 +340,7 @@ main {
     justify-self: center;
     width: min(460px, 100%);
     margin: 0;
+    transform: translateX(-20px);
   }
 
   .hero-visual .hero-photo {
