@@ -300,6 +300,8 @@ main {
 
 .hero-lead strong { color: #111; font-weight: 500; }
 
+.br-desk { display: none; }
+
 .hero-rule {
   width: 100%;
   max-width: 540px;
@@ -321,7 +323,7 @@ main {
   align-self: flex-start;
   min-width: 0;
   min-height: 58px;
-  margin-top: 22px;
+  margin-top: 32px;
   padding: 0 30px;
   background: #111;
   font-size: 17px;
@@ -337,16 +339,17 @@ main {
   .hero-body {
     display: grid;
     grid-template-columns: 340px minmax(0, 600px);
-    justify-content: start;
+    justify-content: center;
     align-items: center;
     gap: 64px;
-    padding: 48px max(48px, calc((100% - 1144px) / 2)) 64px;
+    padding: 80px max(48px, calc((100% - 1144px) / 2)) 64px;
   }
 
   .hero-photo img { aspect-ratio: 340 / 500; }
 
-  #survey .hero h1 { font-size: 64px; white-space: nowrap; }
-  .hero-lead { font-size: 18px; max-width: 560px; }
+  #survey .hero h1 { font-size: 60px; white-space: nowrap; }
+  .hero-lead { font-size: 18px; max-width: none; }
+  .br-desk { display: inline; }
   .hero-rule { max-width: 560px; }
   .hero-ask { font-size: 17px; }
   .hero-name { font-size: 17px; }
