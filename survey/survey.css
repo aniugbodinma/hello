@@ -99,7 +99,7 @@ main {
 h1, h2, p, label, legend, .choice { overflow-wrap: break-word; }
 
 #survey h1 {
-  font-family: Fraunces, Georgia, "Times New Roman", serif;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
 }
 
 h1 {
