@@ -1,0 +1,14 @@
+name = "dinma-job-search-survey"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Who is allowed to submit the form. This is not a secret.
+[vars]
+ALLOWED_ORIGINS = "https://dinmaaniugbo.com,https://www.dinmaaniugbo.com"
+
+# Set these in the Cloudflare dashboard (Settings → Variables and Secrets)
+# or with `npx wrangler secret put`. Never put the values in this file.
+#
+#   OPENAI_API_KEY
+#   APPS_SCRIPT_URL
+#   APPS_SCRIPT_SECRET
