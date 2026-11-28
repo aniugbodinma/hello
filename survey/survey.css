@@ -99,7 +99,7 @@ main {
 h1, h2, p, label, legend, .choice { overflow-wrap: break-word; }
 
 #survey h1 {
-  font-family: Figtree, Inter, system-ui, sans-serif;
+  font-family: Fraunces, Georgia, "Times New Roman", serif;
 }
 
 h1 {
