@@ -435,11 +435,6 @@
       status.textContent = idleStatus;
       if (saved) offerUndo(silent ? "again" : "removed");
       if (!silent) announce(saved ? "Recording removed. You can undo this." : "Recording removed.");
-      if (root.getAttribute("data-recorder") === "fix" && !saved) {
-        root.hidden = true;
-        var add = document.querySelector("[data-add-voice]");
-        if (add && recordingOk) add.hidden = false;
-      }
     }
 
     button.addEventListener("click", function () {
@@ -449,11 +444,6 @@
 
     root.querySelector("[data-again]").addEventListener("click", function () {
       clearTake(true);
-      if (root.getAttribute("data-recorder") === "fix") {
-        root.hidden = false;
-        var add = document.querySelector("[data-add-voice]");
-        if (add) add.hidden = true;
-      }
       announce("Ready to record again.");
       button.focus();
     });
@@ -514,9 +504,10 @@
     }
     if (current === "fix") {
       var fixVoice = recorderBy("fix");
+      var fixTyped = document.getElementById("fix_text").value.trim();
       if (fixVoice.problem()) return fail(stepEl, fixVoice.problem(), fixVoice.button());
-      if (document.getElementById("fix_text").value.trim().length < 3) {
-        return fail(stepEl, "Write one thing you'd want fixed. A short sentence is enough.", document.getElementById("fix_text"));
+      if (!fixVoice.blob() && fixTyped.length < 3) {
+        return fail(stepEl, "Record a voice note, type an answer, or both.", recordingOk ? fixVoice.button() : document.getElementById("fix_text"));
       }
     }
     var index = ORDER.indexOf(current);
@@ -579,10 +570,7 @@
 
   if (!recordingOk) {
     document.querySelectorAll(".recorder").forEach(function (el) { el.classList.add("is-unsupported"); });
-    document.querySelector("[data-add-voice]").hidden = true;
-    document.querySelector("[data-no-voice]").hidden = false;
-    var divider = document.querySelector(".or");
-    if (divider) divider.hidden = true;
+    document.querySelectorAll(".or").forEach(function (divider) { divider.hidden = true; });
   }
 
   document.querySelectorAll("[data-recorder]").forEach(function (root) {
@@ -608,14 +596,6 @@
       item.closest(".choice").classList.remove("is-selected");
     });
     this.hidden = true;
-  });
-
-  var addVoice = document.querySelector("[data-add-voice]");
-  addVoice.addEventListener("click", function () {
-    var root = document.querySelector('[data-recorder="fix"]');
-    root.hidden = false;
-    addVoice.hidden = true;
-    root.querySelector("[data-record]").focus();
   });
 
   function clearCurrentAlert() {

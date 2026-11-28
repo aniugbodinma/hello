@@ -147,9 +147,6 @@ export async function handleRequest(request, env) {
   if (consent !== "yes") {
     return json(400, { ok: false, error: "Tick the box to store your answer and join the newsletter." }, allowed);
   }
-  if (fixText.length < 3) {
-    return json(400, { ok: false, error: "Tell us one thing you would want fixed, in a few words." }, allowed);
-  }
 
   const frustrationAudio = await readAudio(form, "frustration_audio");
   const fixAudio = await readAudio(form, "fix_audio");
@@ -164,6 +161,9 @@ export async function handleRequest(request, env) {
   if (!frustrationAudio.audio && frustrationText.length < 3) {
     return json(400, { ok: false, error: "Record a voice note, type the frustrating part, or do both." }, allowed);
   }
+  if (!fixAudio.audio && fixText.length < 3) {
+    return json(400, { ok: false, error: "Record a voice note or type the one thing you want help with." }, allowed);
+  }
 
   let frustrationVoice = "";
   let fixVoice = "";
@@ -173,7 +173,7 @@ export async function handleRequest(request, env) {
   if (frustrationAudio.audio || fixAudio.audio) {
     if (!usableKey(env && env.OPENAI_API_KEY)) {
       console.error("missing_openai_key");
-      if (!frustrationText) {
+      if (!frustrationText || (fixAudio.audio && fixText.length < 3)) {
         return json(502, { ok: false, error: "We couldn't transcribe that recording. Please type your answer instead, or try again later." }, allowed);
       }
       frustrationVoiceFailed = Boolean(frustrationAudio.audio);
@@ -195,6 +195,9 @@ export async function handleRequest(request, env) {
           fixVoice = await transcribe(env, fixAudio.audio, "fix." + fixAudio.audio.ext);
         } catch (err) {
           console.error("whisper_failed", safeError(err));
+          if (fixText.length < 3) {
+            return json(502, { ok: false, error: "We couldn't transcribe that recording. Please type your answer instead, or try again later." }, allowed);
+          }
           fixVoiceFailed = true;
         }
       }

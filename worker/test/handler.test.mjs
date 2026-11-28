@@ -279,6 +279,34 @@ describe("survey worker", { concurrency: 1 }, () => {
     assert.match(sheet.typedAnswers, /never hear why/);
   });
 
+  test("accepts a voice-only answer for the one thing to help with", async () => {
+    resetForTests();
+    let sheet;
+    const res = await handleRequest(formRequest(validFields({ fix_text: "" }), {
+      ip: "203.0.113.72",
+      files: { fix_audio: webm() },
+    }), envFor(async (input, init) => {
+      if (String(input).includes("api.openai.com")) return jsonResponse({ text: "Help me prepare for interviews" });
+      sheet = JSON.parse(init.body);
+      return jsonResponse({ ok: true });
+    }));
+    assert.equal(res.status, 200);
+    assert.match(sheet.transcript, /Help me prepare for interviews/);
+  });
+
+  test("asks for text when a voice-only help answer cannot be transcribed", async () => {
+    resetForTests();
+    const res = await handleRequest(formRequest(validFields({ fix_text: "" }), {
+      ip: "203.0.113.73",
+      files: { fix_audio: webm() },
+    }), envFor(async (input) => {
+      if (String(input).includes("api.openai.com")) return jsonResponse({ error: "nope" }, 500);
+      throw new Error("sheet should not be called");
+    }));
+    assert.equal(res.status, 502);
+    assert.match((await res.json()).error, /type your answer/i);
+  });
+
   test("asks for text when the only voice note cannot be transcribed", async () => {
     resetForTests();
     const res = await handleRequest(formRequest(validFields({ frustration_text: "" }), {
