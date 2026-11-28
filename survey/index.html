@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/survey/survey.css?v=28">
+<link rel="stylesheet" href="/survey/survey.css?v=30">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -71,7 +71,7 @@
       </section>
 
       <section data-step="stage" hidden aria-labelledby="stage-title">
-        <p class="step-label">Step 1 of 5</p>
+        <p class="step-label">Step 1 of 4</p>
         <div class="track" aria-hidden="true"><span class="p1"></span></div>
         <div class="alert" data-alert role="alert" hidden></div>
         <h1 id="stage-title" class="question">Where are you in your job search right now?</h1>
@@ -95,7 +95,7 @@
       </section>
 
       <section data-step="frustration" hidden aria-labelledby="frustration-title">
-        <p class="step-label">Step 2 of 5</p>
+        <p class="step-label">Step 2 of 4</p>
         <div class="track" aria-hidden="true"><span class="p2"></span></div>
         <div class="alert" data-alert role="alert" hidden></div>
         <h1 id="frustration-title" class="question">What's the most frustrating thing about your job search right now?</h1>
@@ -135,7 +135,7 @@
       </section>
 
       <section data-step="fix" hidden aria-labelledby="fix-title">
-        <p class="step-label">Step 3 of 5</p>
+        <p class="step-label">Step 3 of 4</p>
         <div class="track" aria-hidden="true"><span class="p3"></span></div>
         <div class="alert" data-alert role="alert" hidden></div>
         <h1 id="fix-title" class="question">If I could help you with just ONE thing in your job search, what would it be?</h1>
@@ -174,29 +174,9 @@
         </div>
       </section>
 
-      <section data-step="pay" hidden aria-labelledby="pay-title">
-        <p class="step-label">Step 4 of 5</p>
-        <div class="track" aria-hidden="true"><span class="p4"></span></div>
-        <div class="alert" data-alert role="alert" hidden></div>
-        <h1 id="pay-title" class="question">Would you pay for something that solves this?</h1>
-        <p class="hint">Optional. It helps me judge what is worth building. Prices are in pounds.</p>
-        <fieldset class="choices" aria-labelledby="pay-title">
-          <legend class="sr">Would you pay for something that solves this?</legend>
-          <label class="choice"><input type="radio" name="pay" value="Yes, under £30"><span>Yes, under £30</span></label>
-          <label class="choice"><input type="radio" name="pay" value="Yes, £30-50"><span>Yes, £30–50</span></label>
-          <label class="choice"><input type="radio" name="pay" value="Yes, £50+ with a live session"><span>Yes, £50+ with a live session</span></label>
-          <label class="choice"><input type="radio" name="pay" value="Not sure"><span>Not sure</span></label>
-        </fieldset>
-        <button type="button" class="linkish" id="clear-pay" hidden>Clear this answer</button>
-        <div class="actions">
-          <button type="button" class="btn btn-ghost" data-goto="back">Back</button>
-          <button type="button" class="btn btn-primary" data-goto="next">Continue</button>
-        </div>
-      </section>
-
       <section data-step="details" hidden aria-labelledby="details-title">
-        <p class="step-label">Step 5 of 5</p>
-        <div class="track" aria-hidden="true"><span class="p5"></span></div>
+        <p class="step-label">Step 4 of 4</p>
+        <div class="track" aria-hidden="true"><span class="p4"></span></div>
         <div class="alert" data-alert role="alert" hidden></div>
         <h1 id="details-title" class="question">Where should I send your free interview hack?</h1>
         <div class="field-row">
@@ -246,7 +226,7 @@
   </main>
 </div>
 <div id="announce" class="sr" aria-live="polite"></div>
-<script src="/survey/config.js?v=28"></script>
-<script src="/survey/survey.js?v=28"></script>
+<script src="/survey/config.js?v=30"></script>
+<script src="/survey/survey.js?v=30"></script>
 </body>
 </html>

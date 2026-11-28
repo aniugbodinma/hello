@@ -1,14 +1,13 @@
 (function () {
   var MAX_MS = 180000;
   var MAX_AUDIO_BYTES = 4 * 1024 * 1024;
-  var ORDER = ["welcome", "stage", "frustration", "fix", "pay", "details", "thanks"];
+  var ORDER = ["welcome", "stage", "frustration", "fix", "details", "thanks"];
   var TITLES = {
     welcome: "Let's get you hired! · Dinma Aniugbo",
     details: "Your email · Dinma Aniugbo",
     stage: "Your job search · Dinma Aniugbo",
     frustration: "The frustrating part · Dinma Aniugbo",
     fix: "One thing to fix · Dinma Aniugbo",
-    pay: "Almost done · Dinma Aniugbo",
     thanks: "Thank you · Dinma Aniugbo",
   };
   var COUNTRIES = [
@@ -153,7 +152,6 @@
     form.querySelectorAll('input[name="' + input.name + '"]').forEach(function (item) {
       item.closest(".choice").classList.toggle("is-selected", item.checked);
     });
-    if (input.name === "pay") document.getElementById("clear-pay").hidden = !checked("pay");
     if (input.name === "stage") {
       var otherField = document.getElementById("stage-other-field");
       var wasHidden = otherField.hidden;
@@ -561,7 +559,7 @@
       if (checked("stage") === "Other") body.set("stage_other", stageOtherValue());
       body.set("frustration_text", document.getElementById("frustration_text").value.trim());
       body.set("fix_text", document.getElementById("fix_text").value.trim());
-      body.set("pay", checked("pay"));
+      body.set("pay", "");
       body.set("consent", "yes");
       body.set("hp_leave_blank", document.getElementById("hp_leave_blank").value);
       if (frustration.blob()) body.set("frustration_audio", frustration.blob(), fileName(frustration.blob(), "frustration"));
@@ -606,14 +604,6 @@
 
   document.getElementById("country").addEventListener("change", function (event) {
     document.getElementById("country-other-field").hidden = event.target.value !== "Somewhere else";
-  });
-
-  document.getElementById("clear-pay").addEventListener("click", function () {
-    form.querySelectorAll('input[name="pay"]').forEach(function (item) {
-      item.checked = false;
-      item.closest(".choice").classList.remove("is-selected");
-    });
-    this.hidden = true;
   });
 
   function clearCurrentAlert() {
