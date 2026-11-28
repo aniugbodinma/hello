@@ -134,15 +134,9 @@
         <div class="track" aria-hidden="true"><span class="p3"></span></div>
         <div class="alert" data-alert role="alert" hidden></div>
         <h1 id="fix-title" class="question">If I could help you with just ONE thing in your job search, what would it be?</h1>
-        <p class="hint">A sentence or two is perfect. A voice note is optional.</p>
-        <div class="field">
-          <label for="fix_text">Your answer</label>
-          <textarea id="fix_text" name="fix_text" maxlength="600" rows="4" spellcheck="true" aria-required="true" aria-describedby="fix-count"></textarea>
-          <p class="count" id="fix-count"><span data-count-for="fix_text">0</span> / 600</p>
-        </div>
-        <button type="button" class="text-btn" data-add-voice>Add a voice note</button>
-        <p class="hint" data-no-voice hidden>Voice notes aren't available in this browser. Typing is enough.</p>
-        <div class="recorder" data-recorder="fix" hidden>
+        <p class="hint" id="fix-hint">Record a voice note or type it, whichever is easier.</p>
+        <div class="recorder" data-recorder="fix">
+          <p class="fallback-note">Recording isn't available in this browser. Type your answer below. It works just as well.</p>
           <div class="record-block">
             <button type="button" class="record" data-record aria-pressed="false">
               <span class="orb" aria-hidden="true">
@@ -152,16 +146,22 @@
               <span data-record-label>Tap to record</span>
             </button>
             <p class="timer" data-timer><span class="sr">Recording length</span><span data-elapsed>0:00</span><span class="cap"> / 3:00</span></p>
-            <p class="status" data-status>Optional. Up to 3 minutes.</p>
+            <p class="status" data-status>Up to 3 minutes. You can listen before you continue.</p>
           </div>
           <div class="playback" data-playback hidden>
-            <p>Listen back if you want. This note is optional.</p>
+            <p>Listen back if you want, then continue. You can record again.</p>
             <audio controls playsinline preload="metadata" data-audio></audio>
             <div class="playback-actions">
               <button type="button" class="btn btn-ghost" data-again>Record again</button>
               <button type="button" class="btn btn-ghost" data-remove>Remove recording</button>
             </div>
           </div>
+        </div>
+        <p class="or">or type</p>
+        <div class="field">
+          <label for="fix_text">Type your answer</label>
+          <textarea id="fix_text" name="fix_text" maxlength="600" rows="5" spellcheck="true" aria-describedby="fix-count"></textarea>
+          <p class="count" id="fix-count"><span data-count-for="fix_text">0</span> / 600</p>
         </div>
         <div class="actions">
           <button type="button" class="btn btn-ghost" data-goto="back">Back</button>
