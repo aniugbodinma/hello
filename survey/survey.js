@@ -517,8 +517,6 @@
     if (hint) hint.textContent = "Type the frustrating part in your own words. A few sentences is plenty.";
   }
 
-  if (!endpointUrl()) document.getElementById("not-live").hidden = false;
-
   document.querySelectorAll("[data-recorder]").forEach(function (root) {
     var api = mountRecorder(root);
     api.root = root.getAttribute("data-recorder");
