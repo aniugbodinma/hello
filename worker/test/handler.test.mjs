@@ -110,15 +110,20 @@ describe("survey worker", { concurrency: 1 }, () => {
   test("saves a typed answer and follows the Apps Script redirect", async () => {
     resetForTests();
     const seen = [];
+    let firstBody;
     const res = await handleRequest(formRequest(validFields(), { ip: "203.0.113.20" }), envFor(async (input, init) => {
       seen.push(String(input));
       if (seen.length === 1) {
+        assert.equal(init.method, "POST");
+        firstBody = init.body;
         return new Response(null, {
           status: 302,
           headers: { location: "https://script.googleusercontent.com/macros/echo?user=abc" },
         });
       }
-      const body = JSON.parse(init.body);
+      assert.equal(init.method, "GET", "the Apps Script redirect is followed with GET");
+      assert.equal(init.body, undefined);
+      const body = JSON.parse(firstBody);
       assert.equal(body.firstName, "Ada");
       assert.equal(body.lastName, "King Lovelace");
       assert.equal(body.email, "ada@example.com");
