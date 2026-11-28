@@ -367,7 +367,7 @@ main {
   .hv-names { font-size: 14px; }
 
   .hv-journey {
-    left: calc(-14% + 40px);
+    left: calc(-14% - 18px);
     bottom: calc(7% - 10px);
     width: max-content;
     padding: 16px 18px;
