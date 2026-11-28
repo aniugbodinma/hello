@@ -176,6 +176,10 @@ main {
     padding: 56px 24px 56px 64px;
   }
 
+  .hero-copy .lead {
+    max-width: 460px;
+  }
+
   .hero-photo {
     order: 0;
     justify-self: center;
