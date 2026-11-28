@@ -521,8 +521,6 @@
     document.querySelector("[data-no-voice]").hidden = false;
     var divider = document.querySelector(".or");
     if (divider) divider.hidden = true;
-    var hint = document.getElementById("frustration-hint");
-    if (hint) hint.textContent = "Type the frustrating part in your own words. A few sentences is plenty.";
   }
 
   document.querySelectorAll("[data-recorder]").forEach(function (root) {
