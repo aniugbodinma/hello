@@ -352,7 +352,7 @@ main {
   #survey .hero h1 { font-size: 60px; white-space: nowrap; }
   .hero-lead { font-size: 18px; max-width: none; }
   .br-desk { display: inline; }
-  .hero-rule { max-width: 560px; }
+  .hero-rule { max-width: 509px; }
   .hero-ask { font-size: 17px; }
   .hero-name { font-size: 17px; }
   .hero-linkedin { min-height: 46px; font-size: 16px; padding: 0 20px; }
