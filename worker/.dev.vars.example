@@ -1,0 +1,5 @@
+# Copy to .dev.vars if you use `npx wrangler dev`. Do not commit .dev.vars.
+# Leave these blank here. Put the real values only in Cloudflare or in your private .dev.vars file.
+OPENAI_API_KEY=
+APPS_SCRIPT_URL=
+APPS_SCRIPT_SECRET=

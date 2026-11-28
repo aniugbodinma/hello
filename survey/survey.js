@@ -1,0 +1,654 @@
+(function () {
+  var MAX_MS = 180000;
+  var MAX_AUDIO_BYTES = 4 * 1024 * 1024;
+  var ORDER = ["welcome", "details", "stage", "frustration", "fix", "pay", "thanks"];
+  var TITLES = {
+    welcome: "Let's get you hired! · Dinma Aniugbo",
+    details: "Your email · Dinma Aniugbo",
+    stage: "Your job search · Dinma Aniugbo",
+    frustration: "The frustrating part · Dinma Aniugbo",
+    fix: "One thing to fix · Dinma Aniugbo",
+    pay: "Almost done · Dinma Aniugbo",
+    thanks: "Thank you · Dinma Aniugbo",
+  };
+  var COUNTRIES = [
+    "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan",
+    "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana", "Brazil", "Brunei", "Bulgaria", "Burkina Faso", "Burundi",
+    "Cambodia", "Cameroon", "Canada", "Cape Verde", "Central African Republic", "Chad", "Chile", "China", "Colombia", "Comoros", "Congo", "Costa Rica", "Croatia", "Cuba", "Cyprus", "Czechia",
+    "Denmark", "Djibouti", "Dominica", "Dominican Republic",
+    "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini", "Ethiopia",
+    "Fiji", "Finland", "France",
+    "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Greece", "Grenada", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana",
+    "Haiti", "Honduras", "Hungary",
+    "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy",
+    "Jamaica", "Japan", "Jordan",
+    "Kazakhstan", "Kenya", "Kiribati", "Kosovo", "Kuwait", "Kyrgyzstan",
+    "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg",
+    "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Mauritania", "Mauritius", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar",
+    "Namibia", "Nauru", "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Niger", "Nigeria", "North Macedonia", "Norway",
+    "Oman",
+    "Pakistan", "Palau", "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Poland", "Portugal",
+    "Qatar",
+    "Romania", "Rwanda",
+    "Saint Lucia", "Samoa", "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Korea", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", "Sweden", "Switzerland", "Syria",
+    "Taiwan", "Tajikistan", "Tanzania", "Thailand", "Timor-Leste", "Togo", "Tonga", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan", "Tuvalu",
+    "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States", "Uruguay", "Uzbekistan",
+    "Vanuatu", "Vatican City", "Venezuela", "Vietnam",
+    "Yemen",
+    "Zambia", "Zimbabwe"
+  ];
+
+  var form = document.getElementById("survey");
+  var current = "welcome";
+  var sending = false;
+  var recorders = [];
+  var recordingOk = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof window.MediaRecorder === "function");
+
+  function endpointUrl() {
+    var configured = String(window.SURVEY_ENDPOINT || "").trim();
+    if (configured) return configured;
+    var host = location.hostname;
+    if (host === "localhost" || host === "127.0.0.1") return location.origin + "/api/survey";
+    return "";
+  }
+
+  function announce(message) {
+    var el = document.getElementById("announce");
+    el.textContent = "";
+    window.setTimeout(function () { el.textContent = message; }, 40);
+  }
+
+  function section(name) {
+    return document.querySelector('[data-step="' + name + '"]');
+  }
+
+  function checked(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : "";
+  }
+
+  function countryValue() {
+    var select = document.getElementById("country");
+    if (select.value === "Somewhere else") {
+      return document.getElementById("country_other").value.replace(/\s+/g, " ").trim();
+    }
+    return select.value.trim();
+  }
+
+  function validEmail(value) {
+    return value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+  }
+
+  function clearAlert(stepEl) {
+    var box = stepEl.querySelector("[data-alert]");
+    if (box) {
+      box.hidden = true;
+      box.textContent = "";
+    }
+    stepEl.querySelectorAll("[aria-invalid='true']").forEach(function (el) {
+      el.removeAttribute("aria-invalid");
+    });
+  }
+
+  function fail(stepEl, message, field) {
+    var box = stepEl.querySelector("[data-alert]");
+    box.hidden = false;
+    box.textContent = message;
+    if (field) {
+      field.setAttribute("aria-invalid", "true");
+      if (typeof field.focus === "function") field.focus();
+    }
+    return false;
+  }
+
+  function humanError(err) {
+    var message = String((err && err.message) || "");
+    if (!message || /failed to fetch|networkerror|load failed/i.test(message)) {
+      return "We couldn't reach the server. Check your connection and try again.";
+    }
+    return message;
+  }
+
+  function show(step) {
+    recorders.forEach(function (recorder) { recorder.stop(); });
+    current = step;
+    ORDER.forEach(function (name) {
+      var el = section(name);
+      if (el) el.hidden = name !== step;
+    });
+    document.title = TITLES[step] || TITLES.welcome;
+    var heading = section(step).querySelector("h1");
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus();
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function fillCountries() {
+    var select = document.getElementById("country");
+    var pinned = "United Kingdom";
+    var rest = COUNTRIES.filter(function (name) { return name !== pinned; })
+      .sort(function (a, b) { return a.localeCompare(b, "en"); });
+    [pinned].concat(rest, ["Somewhere else"]).forEach(function (name) {
+      var option = document.createElement("option");
+      option.value = name;
+      option.textContent = name;
+      select.appendChild(option);
+    });
+  }
+
+  function syncChoice(input) {
+    form.querySelectorAll('input[name="' + input.name + '"]').forEach(function (item) {
+      item.closest(".choice").classList.toggle("is-selected", item.checked);
+    });
+    if (input.name === "pay") document.getElementById("clear-pay").hidden = !checked("pay");
+  }
+
+  function fileName(blob, stem) {
+    var type = String(blob.type || "");
+    var ext = "webm";
+    if (type.indexOf("mp4") !== -1 || type.indexOf("aac") !== -1 || type.indexOf("m4a") !== -1) ext = "m4a";
+    else if (type.indexOf("ogg") !== -1) ext = "ogg";
+    else if (type.indexOf("wav") !== -1) ext = "wav";
+    else if (type.indexOf("mpeg") !== -1 || type.indexOf("mp3") !== -1) ext = "mp3";
+    return stem + "." + ext;
+  }
+
+  function mountRecorder(root) {
+    var button = root.querySelector("[data-record]");
+    var label = root.querySelector("[data-record-label]");
+    var elapsedEl = root.querySelector("[data-elapsed]");
+    var timer = root.querySelector("[data-timer]");
+    var status = root.querySelector("[data-status]");
+    var playback = root.querySelector("[data-playback]");
+    var audio = root.querySelector("[data-audio]");
+    var recordBlock = root.querySelector(".record-block");
+    var idleStatus = status.textContent;
+    var mediaRecorder = null;
+    var chunks = [];
+    var stream = null;
+    var blob = null;
+    var objectUrl = "";
+    var startedAt = 0;
+    var duration = 0;
+    var tick = 0;
+    var recording = false;
+    var mime = "";
+    var stopWait = null;
+    var session = 0;
+
+    function fmt(ms) {
+      var total = Math.min(MAX_MS / 1000, Math.max(0, Math.round(ms / 1000)));
+      var minutes = Math.floor(total / 60);
+      var seconds = total % 60;
+      return minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+    }
+
+    function setElapsed(ms) {
+      elapsedEl.textContent = fmt(ms);
+      timer.classList.toggle("is-warning", ms >= 150000);
+    }
+
+    function setRecordingUi(on) {
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+      label.textContent = on ? "Tap to stop" : "Tap to record";
+      if (on) status.textContent = "Recording. Tap stop when you are done. The limit is 3 minutes.";
+    }
+
+    function releaseStream() {
+      if (!stream) return;
+      stream.getTracks().forEach(function (track) { track.stop(); });
+      stream = null;
+    }
+
+    function pickMime() {
+      var types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+      if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return "";
+      for (var i = 0; i < types.length; i++) {
+        if (MediaRecorder.isTypeSupported(types[i])) return types[i];
+      }
+      return "";
+    }
+
+    function revoke() {
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      objectUrl = "";
+      if (audio) audio.removeAttribute("src");
+    }
+
+    function showPlayback() {
+      revoke();
+      objectUrl = URL.createObjectURL(blob);
+      audio.src = objectUrl;
+      playback.hidden = false;
+      recordBlock.hidden = true;
+      setElapsed(duration);
+      var note = playback.querySelector("p");
+      if (note) {
+        if (!note.dataset.base) note.dataset.base = note.textContent;
+        note.textContent = note.dataset.base.replace(/\s*Length:.*$/, "") + " Length: " + fmt(duration) + ".";
+      }
+    }
+
+    function hidePlayback() {
+      playback.hidden = true;
+      recordBlock.hidden = false;
+      revoke();
+    }
+
+    function resolveStop() {
+      if (!stopWait) return;
+      var resolve = stopWait;
+      stopWait = null;
+      resolve();
+    }
+
+    function finish() {
+      releaseStream();
+      window.clearInterval(tick);
+      recording = false;
+      button.disabled = false;
+      setRecordingUi(false);
+      duration = Math.max(0, Date.now() - startedAt);
+      var type = (mediaRecorder && mediaRecorder.mimeType) || mime || "audio/webm";
+      blob = new Blob(chunks, { type: type });
+      if (!blob.size) {
+        blob = null;
+        duration = 0;
+        status.textContent = "That recording was empty. Please try again, or type your answer.";
+        announce("The recording was empty.");
+        resolveStop();
+        return;
+      }
+      showPlayback();
+      if (duration >= MAX_MS - 400) {
+        status.textContent = "That's the 3 minute limit, so the recording stopped. Listen back, or record again.";
+        announce("3 minutes reached. Recording stopped.");
+      } else {
+        status.textContent = "Recording ready. Listen back if you want.";
+        announce("Recording stopped. You can listen back.");
+      }
+      resolveStop();
+    }
+
+    function start() {
+      if (recording || button.disabled) return;
+      recorders.forEach(function (other) {
+        if (other !== api) other.stop();
+      });
+      var mySession = ++session;
+      button.disabled = true;
+      label.textContent = "Asking for the microphone…";
+      navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true },
+        video: false,
+      }).then(function (userStream) {
+        if (mySession !== session) {
+          userStream.getTracks().forEach(function (track) { track.stop(); });
+          button.disabled = false;
+          label.textContent = "Tap to record";
+          return;
+        }
+        stream = userStream;
+        mime = pickMime();
+        chunks = [];
+        try {
+          mediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+        } catch (err) {
+          releaseStream();
+          button.disabled = false;
+          label.textContent = "Tap to record";
+          status.textContent = "Recording isn't available in this browser. Type your answer below.";
+          root.classList.add("is-unsupported");
+          return;
+        }
+        mediaRecorder.ondataavailable = function (event) {
+          if (event.data && event.data.size) chunks.push(event.data);
+        };
+        mediaRecorder.onstop = finish;
+        try {
+          mediaRecorder.start(1000);
+        } catch (err) {
+          mediaRecorder.start();
+        }
+        recording = true;
+        startedAt = Date.now();
+        button.disabled = false;
+        setRecordingUi(true);
+        setElapsed(0);
+        announce("Recording started. The limit is 3 minutes.");
+        window.clearInterval(tick);
+        tick = window.setInterval(function () {
+          var elapsed = Date.now() - startedAt;
+          setElapsed(elapsed);
+          if (elapsed >= MAX_MS) api.stop();
+        }, 200);
+      }).catch(function () {
+        button.disabled = false;
+        label.textContent = "Tap to record";
+        status.textContent = "The microphone is blocked or unavailable. You can type your answer instead.";
+        announce("Microphone unavailable. You can type your answer.");
+      });
+    }
+
+    function stop() {
+      session += 1;
+      if (!recording) return Promise.resolve();
+      recording = false;
+      window.clearInterval(tick);
+      return new Promise(function (resolve) {
+        var settled = false;
+        function done() {
+          if (settled) return;
+          settled = true;
+          resolve();
+        }
+        stopWait = done;
+        window.setTimeout(done, 2000);
+        try {
+          if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+          else {
+            releaseStream();
+            done();
+          }
+        } catch (err) {
+          releaseStream();
+          done();
+        }
+      });
+    }
+
+    function clearTake(silent) {
+      stop();
+      blob = null;
+      duration = 0;
+      chunks = [];
+      setElapsed(0);
+      timer.classList.remove("is-warning");
+      hidePlayback();
+      setRecordingUi(false);
+      status.textContent = idleStatus;
+      if (!silent) announce("Recording removed.");
+      if (root.getAttribute("data-recorder") === "fix") {
+        root.hidden = true;
+        var add = document.querySelector("[data-add-voice]");
+        if (add && recordingOk) add.hidden = false;
+      }
+    }
+
+    button.addEventListener("click", function () {
+      if (recording) stop();
+      else start();
+    });
+
+    root.querySelector("[data-again]").addEventListener("click", function () {
+      clearTake(true);
+      if (root.getAttribute("data-recorder") === "fix") {
+        root.hidden = false;
+        var add = document.querySelector("[data-add-voice]");
+        if (add) add.hidden = true;
+      }
+      announce("Ready to record again.");
+      button.focus();
+    });
+
+    root.querySelector("[data-remove]").addEventListener("click", function () {
+      clearTake(false);
+    });
+
+    var api = {
+      stop: stop,
+      revoke: revoke,
+      blob: function () { return blob; },
+      duration: function () { return duration; },
+      button: function () { return button; },
+      problem: function () {
+        if (!blob) return "";
+        if (duration < 1000) return "That recording is under a second. Record a little longer, or remove it and type your answer.";
+        if (blob.size > MAX_AUDIO_BYTES) return "That recording is too large to send. Record a shorter note, or remove it and type your answer.";
+        return "";
+      },
+    };
+    return api;
+  }
+
+  function recorderBy(name) {
+    return recorders.filter(function (recorder) {
+      return recorder.root === name;
+    })[0];
+  }
+
+  function advance() {
+    var stepEl = section(current);
+    clearAlert(stepEl);
+    if (current === "details") {
+      var email = document.getElementById("email").value.trim();
+      if (!validEmail(email)) return fail(stepEl, "Enter a valid email address.", document.getElementById("email"));
+      var country = countryValue();
+      if (!country || country.length > 80) {
+        var countryField = document.getElementById("country").value === "Somewhere else"
+          ? document.getElementById("country_other")
+          : document.getElementById("country");
+        return fail(stepEl, "Choose your country.", countryField);
+      }
+    }
+    if (current === "stage" && !checked("stage")) {
+      return fail(stepEl, "Choose the option that fits best.", stepEl.querySelector('input[name="stage"]'));
+    }
+    if (current === "frustration") {
+      var voice = recorderBy("frustration");
+      var typed = document.getElementById("frustration_text").value.trim();
+      if (voice.problem()) return fail(stepEl, voice.problem(), voice.button());
+      if (!voice.blob() && typed.length < 3) {
+        return fail(stepEl, "Record a voice note, type an answer, or both.", recordingOk ? voice.button() : document.getElementById("frustration_text"));
+      }
+    }
+    if (current === "fix") {
+      var fixVoice = recorderBy("fix");
+      if (fixVoice.problem()) return fail(stepEl, fixVoice.problem(), fixVoice.button());
+      if (document.getElementById("fix_text").value.trim().length < 3) {
+        return fail(stepEl, "Write one thing you'd want fixed. A short sentence is enough.", document.getElementById("fix_text"));
+      }
+    }
+    var index = ORDER.indexOf(current);
+    if (index < ORDER.length - 1) show(ORDER[index + 1]);
+  }
+
+  function send() {
+    if (sending || current !== "pay") return;
+    var stepEl = section("pay");
+    clearAlert(stepEl);
+    var consent = document.getElementById("consent");
+    if (!consent.checked) return fail(stepEl, "Tick the box to join the newsletter and store your answer.", consent);
+    var endpoint = endpointUrl();
+    if (!endpoint) return fail(stepEl, "This survey isn't accepting answers yet.", document.getElementById("submit-btn"));
+
+    var frustration = recorderBy("frustration");
+    var fix = recorderBy("fix");
+    if (frustration.problem()) return fail(stepEl, frustration.problem(), document.getElementById("submit-btn"));
+    if (fix.problem()) return fail(stepEl, fix.problem(), document.getElementById("submit-btn"));
+
+    sending = true;
+    var submitBtn = document.getElementById("submit-btn");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+    form.setAttribute("aria-busy", "true");
+
+    Promise.all(recorders.map(function (recorder) { return recorder.stop(); })).then(function () {
+      var body = new FormData();
+      body.set("email", document.getElementById("email").value.trim());
+      body.set("country", countryValue());
+      body.set("stage", checked("stage"));
+      body.set("frustration_text", document.getElementById("frustration_text").value.trim());
+      body.set("fix_text", document.getElementById("fix_text").value.trim());
+      body.set("pay", checked("pay"));
+      body.set("consent", "yes");
+      body.set("hp_leave_blank", document.getElementById("hp_leave_blank").value);
+      if (frustration.blob()) body.set("frustration_audio", frustration.blob(), fileName(frustration.blob(), "frustration"));
+      if (fix.blob()) body.set("fix_audio", fix.blob(), fileName(fix.blob(), "fix"));
+      return fetch(endpoint, { method: "POST", body: body }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (payload) {
+          if (!res.ok || !payload.ok) {
+            throw new Error(payload.error || "We couldn't send your answer. Please try again.");
+          }
+          show("thanks");
+        });
+      });
+    }).catch(function (err) {
+      fail(stepEl, humanError(err), submitBtn);
+    }).then(function () {
+      sending = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Send my answer";
+      form.removeAttribute("aria-busy");
+    });
+  }
+
+  fillCountries();
+
+  if (!recordingOk) {
+    document.querySelectorAll(".recorder").forEach(function (el) { el.classList.add("is-unsupported"); });
+    document.querySelector("[data-add-voice]").hidden = true;
+    document.querySelector("[data-no-voice]").hidden = false;
+    var divider = document.querySelector(".or");
+    if (divider) divider.hidden = true;
+    var hint = document.getElementById("frustration-hint");
+    if (hint) hint.textContent = "Type the frustrating part in your own words. A few sentences is plenty.";
+  }
+
+  document.querySelectorAll("[data-recorder]").forEach(function (root) {
+    var api = mountRecorder(root);
+    api.root = root.getAttribute("data-recorder");
+    recorders.push(api);
+  });
+
+  document.querySelectorAll("[data-count-for]").forEach(function (output) {
+    var input = document.getElementById(output.getAttribute("data-count-for"));
+    var update = function () { output.textContent = String(input.value.length); };
+    input.addEventListener("input", update);
+    update();
+  });
+
+  document.getElementById("country").addEventListener("change", function (event) {
+    document.getElementById("country-other-field").hidden = event.target.value !== "Somewhere else";
+  });
+
+  document.getElementById("clear-pay").addEventListener("click", function () {
+    form.querySelectorAll('input[name="pay"]').forEach(function (item) {
+      item.checked = false;
+      item.closest(".choice").classList.remove("is-selected");
+    });
+    this.hidden = true;
+  });
+
+  var addVoice = document.querySelector("[data-add-voice]");
+  addVoice.addEventListener("click", function () {
+    var root = document.querySelector('[data-recorder="fix"]');
+    root.hidden = false;
+    addVoice.hidden = true;
+    root.querySelector("[data-record]").focus();
+  });
+
+  function clearCurrentAlert() {
+    var stepEl = section(current);
+    if (!stepEl) return;
+    stepEl.querySelectorAll("[aria-invalid='true']").forEach(function (el) {
+      el.removeAttribute("aria-invalid");
+    });
+    var box = stepEl.querySelector("[data-alert]");
+    if (box) {
+      box.hidden = true;
+      box.textContent = "";
+    }
+  }
+
+  form.addEventListener("change", function (event) {
+    if (event.target.closest(".choice")) syncChoice(event.target);
+    if (event.target.id === "consent") {
+      event.target.closest(".check").classList.toggle("is-selected", event.target.checked);
+    }
+    clearCurrentAlert();
+  });
+
+  form.addEventListener("input", clearCurrentAlert);
+
+  form.addEventListener("click", function (event) {
+    var target = event.target.closest("[data-goto]");
+    if (!target) return;
+    var dest = target.getAttribute("data-goto");
+    if (dest === "next") advance();
+    else if (dest === "back") {
+      var index = ORDER.indexOf(current);
+      if (index > 0) show(ORDER[index - 1]);
+    } else {
+      show(dest);
+    }
+  });
+
+  form.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && event.target.tagName === "INPUT" && event.target.type !== "radio" && current === "details") {
+      event.preventDefault();
+      advance();
+    }
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    send();
+  });
+
+  window.addEventListener("pagehide", function () {
+    recorders.forEach(function (recorder) {
+      recorder.stop();
+      recorder.revoke();
+    });
+  });
+})();
+
+(function () {
+  var layer = document.querySelector(".bg");
+  if (!layer) return;
+  var reduce = false;
+  try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  var mx = -999, my = -999, tiles = [];
+  var rest = "rgba(0,0,0,.0088)";
+  function size() { return innerWidth <= 820 ? 52 : 70; }
+  function build() {
+    layer.replaceChildren();
+    tiles = [];
+    var s = size(), w = innerWidth, h = innerHeight;
+    for (var y = 0; y < h; y += s) {
+      for (var x = 0; x < w; x += s) {
+        var tile = document.createElement("i");
+        tile.style.cssText = "position:absolute;left:" + (x + 4) + "px;top:" + (y + 4) + "px;width:" + (s - 8) + "px;height:" + (s - 8) + "px;border-radius:12px;background:" + rest + ";transition:transform .5s cubic-bezier(.25,1,.5,1),background .5s";
+        layer.appendChild(tile);
+        tiles.push([tile, x + s / 2, y + s / 2]);
+      }
+    }
+  }
+  build();
+  addEventListener("resize", build);
+  if (reduce) return;
+  addEventListener("mousemove", function (e) { mx = e.clientX; my = e.clientY; });
+  addEventListener("mouseleave", function () { mx = my = -999; });
+  var tp = function (e) {
+    var touch = e.touches && e.touches[0];
+    if (!touch) return;
+    mx = touch.clientX;
+    my = touch.clientY;
+  };
+  addEventListener("touchstart", tp, { passive: true });
+  addEventListener("touchmove", tp, { passive: true });
+  addEventListener("touchend", function () { setTimeout(function () { mx = my = -999; }, 250); }, { passive: true });
+  (function frame() {
+    for (var i = 0; i < tiles.length; i++) {
+      var tile = tiles[i][0], x = tiles[i][1], y = tiles[i][2];
+      var dx = mx - x, dy = my - y, d = Math.hypot(dx, dy);
+      var k = Math.max(0, 1 - d / 240);
+      tile.style.transform = k ? "rotateX(" + (-dy / d * k * 13) + "deg) rotateY(" + (dx / d * k * 13) + "deg) scale(" + (1 - k * 0.06) + ")" : "none";
+      tile.style.background = k ? "rgba(150,124,239," + (0.0088 + k * 0.0495) + ")" : rest;
+    }
+    requestAnimationFrame(frame);
+  })();
+})();
