@@ -295,7 +295,7 @@ main {
 #survey .hero h1 {
   margin: 0;
   color: #111;
-  font-size: clamp(40px, 10.5vw, 68px);
+  font-size: 40px;
   font-weight: 700;
   letter-spacing: -0.045em;
   line-height: 1.05;
