@@ -579,6 +579,8 @@ select[aria-invalid="true"] {
 
 .choices { display: grid; gap: 10px; }
 
+.stage-other { margin-top: 14px; }
+
 .choice, .check {
   position: relative;
   display: flex;

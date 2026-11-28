@@ -164,11 +164,24 @@ describe("survey worker", { concurrency: 1 }, () => {
     assert.equal(called, 0);
   });
 
+  test("stores an Other stage with its text", async () => {
+    resetForTests();
+    let saved;
+    const res = await handleRequest(formRequest(validFields({ stage: "Other", stage_other: "  Changing careers  into tech " }), { ip: "203.0.113.70" }), envFor(async (input, init) => {
+      saved = JSON.parse(init.body);
+      return jsonResponse({ ok: true });
+    }));
+    assert.equal(res.status, 200);
+    assert.equal(saved.stage, "Other: Changing careers into tech");
+  });
+
   test("requires consent, a real stage, and a short fix", async () => {
     resetForTests();
     const cases = [
       validFields({ consent: "" }),
       validFields({ stage: "Hired" }),
+      validFields({ stage: "Other" }),
+      validFields({ stage: "Other", stage_other: "x".repeat(121) }),
       validFields({ fix_text: "No" }),
       validFields({ email: "not-an-email" }),
       validFields({ country: "https://evil.example" }),

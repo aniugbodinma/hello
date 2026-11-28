@@ -23,7 +23,9 @@ const STAGES = [
   "Applying but no interviews",
   "Getting interviews but no offers",
   "Negotiating offers",
+  "Other",
 ];
+const MAX_STAGE_OTHER = 120;
 
 const PAY_ANSWERS = [
   "",
@@ -121,6 +123,7 @@ export async function handleRequest(request, env) {
   const email = field(form, "email").trim().toLowerCase();
   const country = field(form, "country").replace(/\s+/g, " ").trim();
   const stage = field(form, "stage").trim();
+  const stageOther = field(form, "stage_other").replace(/\s+/g, " ").trim();
   const frustrationText = cleanText(field(form, "frustration_text"));
   const fixText = cleanText(field(form, "fix_text"));
   const pay = field(form, "pay").trim();
@@ -137,6 +140,9 @@ export async function handleRequest(request, env) {
   }
   if (!STAGES.includes(stage)) {
     return json(400, { ok: false, error: "Choose where you are in your job search." }, allowed);
+  }
+  if (stage === "Other" && (!stageOther || stageOther.length > MAX_STAGE_OTHER)) {
+    return json(400, { ok: false, error: "Tell us where you are in your job search, in a few words." }, allowed);
   }
   if (frustrationText.length > MAX_FRUSTRATION || fixText.length > MAX_FIX) {
     return json(400, { ok: false, error: "One of the written answers is too long." }, allowed);
@@ -213,7 +219,7 @@ export async function handleRequest(request, env) {
     country: asCell(country),
     firstName: asCell(firstName),
     lastName: asCell(lastName),
-    stage: asCell(stage),
+    stage: asCell(stage === "Other" ? "Other: " + stageOther : stage),
     transcript: asCell(transcript),
     typedAnswers: asCell(typedAnswers),
     payAnswer: asCell(pay),

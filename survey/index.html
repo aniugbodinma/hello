@@ -82,7 +82,12 @@
           <label class="choice"><input type="radio" name="stage" value="Applying but no interviews"><span>I'm applying but not getting interviews</span></label>
           <label class="choice"><input type="radio" name="stage" value="Getting interviews but no offers"><span>I'm getting interviews, but no job offers</span></label>
           <label class="choice"><input type="radio" name="stage" value="Negotiating offers"><span>I'm getting offers but struggling to negotiate</span></label>
+          <label class="choice"><input type="radio" name="stage" value="Other"><span>Other</span></label>
         </fieldset>
+        <div class="field stage-other" id="stage-other-field" hidden>
+          <label for="stage_other">Tell me where you are</label>
+          <input id="stage_other" name="stage_other" type="text" maxlength="120">
+        </div>
         <div class="actions">
           <button type="button" class="btn btn-ghost" data-goto="back">Back</button>
           <button type="button" class="btn btn-primary" data-goto="next">Continue</button>
