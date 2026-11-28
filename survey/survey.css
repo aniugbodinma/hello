@@ -135,8 +135,12 @@ h1 {
 
 .offers li {
   margin: 0;
-  padding: 4px 0;
-  font-weight: 500;
+  padding: 2px 0;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
 }
 
 .kicker {
@@ -568,7 +572,7 @@ audio { width: 100%; margin: 0 0 12px; }
 
 @media (max-width: 560px) {
   .page { padding: 22px 20px 24px; }
-  .lead { font-size: 16px; }
+  .lead, .offers li { font-size: 16px; }
   .actions { flex-direction: column-reverse; }
   .actions .btn, .btn-start { width: 100%; }
   .playback-actions .btn { flex: 1; }
