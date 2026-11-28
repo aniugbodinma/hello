@@ -629,6 +629,17 @@
 
   form.addEventListener("input", clearCurrentAlert);
 
+  // Your name always leads back to the survey start. Mid-survey, keep what the visitor has entered.
+  document.querySelectorAll("[data-survey-home]").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+      if (current === "thanks") return;
+      event.preventDefault();
+      if (current !== "welcome") show("welcome");
+      window.scrollTo(0, 0);
+    });
+  });
+
   form.addEventListener("click", function (event) {
     var target = event.target.closest("[data-goto]");
     if (!target) return;
