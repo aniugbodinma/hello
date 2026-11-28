@@ -306,7 +306,7 @@ main {
   margin: 20px 0 0;
   max-width: 540px;
   color: #555;
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.6;
 }
 
@@ -326,7 +326,7 @@ main {
 .hero-ask {
   margin: 0;
   color: #111;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 500;
   line-height: 1.6;
 }
@@ -340,7 +340,7 @@ main {
   margin-top: 32px;
   padding: 0 30px;
   background: #111;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
 }
 
@@ -364,10 +364,9 @@ main {
   .hero-photo img { aspect-ratio: 340 / 500; }
 
   #survey .hero h1 { font-size: 60px; white-space: nowrap; }
-  .hero-lead { font-size: 18px; max-width: none; }
+  .hero-lead { max-width: none; }
   .br-desk { display: inline; }
   .hero-rule { max-width: 509px; }
-  .hero-ask { font-size: 17px; }
   .hero-name { font-size: 17px; }
   .hero-linkedin { min-height: 46px; font-size: 16px; padding: 0 20px; }
 
