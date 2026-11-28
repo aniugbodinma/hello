@@ -107,6 +107,80 @@ main {
   padding: 32px 0 48px;
 }
 
+.page:has([data-step="welcome"]:not([hidden])) {
+  padding: 0;
+}
+
+.page:has([data-step="welcome"]:not([hidden])) > header,
+.page:has([data-step="welcome"]:not([hidden])) > .foot {
+  display: none;
+}
+
+.page:has([data-step="welcome"]:not([hidden])) main {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.hero {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 0;
+}
+
+.hero-copy {
+  padding: 28px 24px 40px;
+}
+
+.hero-photo {
+  order: -1;
+  margin: 0;
+  background: #10233f;
+}
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 68vh;
+  object-fit: cover;
+  object-position: center center;
+}
+
+@media (min-width: 960px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(380px, 0.95fr);
+    align-items: stretch;
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(640px, 100%);
+    margin-left: auto;
+    padding: 56px 48px 56px 64px;
+  }
+
+  .hero-photo {
+    order: 0;
+    position: relative;
+    min-height: 100dvh;
+  }
+
+  .hero-photo img {
+    position: absolute;
+    inset: 0;
+    max-height: none;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+}
+
 h1, h2, p, label, legend, .choice { overflow-wrap: break-word; }
 
 #survey h1 {
