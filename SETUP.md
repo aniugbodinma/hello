@@ -35,8 +35,8 @@ The Cloudflare address you paste in Part 5 is not private. The survey page needs
 
 The columns will be:
 
-| Timestamp | Email | Country | Stage | Transcript | Typed answers | Pay answer | Name |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| Timestamp | Email | Country | Stage | Transcript | Typed answers | Pay answer | First name | Last name |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 - **Transcript** is the text from a voice note. The audio itself is not kept.
 - **Typed answers** is anything they typed.

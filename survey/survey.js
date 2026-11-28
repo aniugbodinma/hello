@@ -67,6 +67,10 @@
     return el ? el.value : "";
   }
 
+  function nameValue(id) {
+    return document.getElementById(id).value.replace(/\s+/g, " ").trim();
+  }
+
   function countryValue() {
     var select = document.getElementById("country");
     if (select.value === "Somewhere else") {
@@ -423,8 +427,8 @@
     var stepEl = section(current);
     clearAlert(stepEl);
     if (current === "details") {
-      var name = document.getElementById("name").value.replace(/\s+/g, " ").trim();
-      if (!name) return fail(stepEl, "Enter your name.", document.getElementById("name"));
+      if (!nameValue("first_name")) return fail(stepEl, "Enter your first name.", document.getElementById("first_name"));
+      if (!nameValue("last_name")) return fail(stepEl, "Enter your last name.", document.getElementById("last_name"));
       var email = document.getElementById("email").value.trim();
       if (!validEmail(email)) return fail(stepEl, "Enter a valid email address.", document.getElementById("email"));
       var country = countryValue();
@@ -479,7 +483,8 @@
 
     Promise.all(recorders.map(function (recorder) { return recorder.stop(); })).then(function () {
       var body = new FormData();
-      body.set("name", document.getElementById("name").value.replace(/\s+/g, " ").trim());
+      body.set("first_name", nameValue("first_name"));
+      body.set("last_name", nameValue("last_name"));
       body.set("email", document.getElementById("email").value.trim());
       body.set("country", countryValue());
       body.set("stage", checked("stage"));

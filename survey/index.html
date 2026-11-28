@@ -75,12 +75,18 @@
         <div class="track" aria-hidden="true"><span class="p1"></span></div>
         <div class="alert" data-alert role="alert" hidden></div>
         <h1 id="details-title" class="question">Where should I send the interview hacks?</h1>
-        <div class="field">
-          <label for="name">Name</label>
-          <input id="name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="100" aria-required="true">
+        <div class="field-row">
+          <div class="field">
+            <label for="first_name">First name</label>
+            <input id="first_name" name="first_name" type="text" autocomplete="given-name" autocapitalize="words" spellcheck="false" maxlength="60" aria-required="true">
+          </div>
+          <div class="field">
+            <label for="last_name">Last name</label>
+            <input id="last_name" name="last_name" type="text" autocomplete="family-name" autocapitalize="words" spellcheck="false" maxlength="60" aria-required="true">
+          </div>
         </div>
         <div class="field">
-          <label for="email">Email</label>
+          <label for="email">Email address</label>
           <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-required="true">
         </div>
         <div class="field">

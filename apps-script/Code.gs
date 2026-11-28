@@ -19,7 +19,8 @@ var HEADERS = [
   "Transcript",
   "Typed answers",
   "Pay answer",
-  "Name",
+  "First name",
+  "Last name",
 ];
 
 /**
@@ -72,7 +73,8 @@ function doPost(e) {
         text_(body.transcript),
         text_(body.typedAnswers),
         text_(body.payAnswer),
-        text_(body.name),
+        text_(body.firstName),
+        text_(body.lastName),
       ];
       var row = sheet.getLastRow() + 1;
       sheet.getRange(row, 1, 1, values.length).setValues([values]);
@@ -101,7 +103,7 @@ function ensureHeaders_(sheet) {
   sheet.setColumnWidth(1, 210);
   sheet.setColumnWidth(5, 420);
   sheet.setColumnWidth(6, 420);
-  sheet.getRange("A:H").setWrap(true);
+  sheet.getRange("A:I").setWrap(true);
 }
 
 function text_(value) {
