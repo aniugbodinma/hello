@@ -35,10 +35,10 @@ The Cloudflare address you paste in Part 5 is not private. The survey page needs
 
 The columns will be:
 
-| Timestamp | Email | Country | Stage | Transcript | Typed answers | Pay answer | First name | Last name |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Timestamp | Email | Country | Stage | Transcript | Typed answers | Pay answer | First name | Last name | Frustration voice note | Help voice note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-- **Transcript** is the text from a voice note. The audio itself is not kept.
+- **Transcript** is the text from a voice note. The recording itself is saved as an audio file in a private Drive folder called "Survey voice notes", and the last two columns link to it. If a transcription ever fails, you can still listen.
 - **Typed answers** is anything they typed.
 - The time is in UTC. In the UK that is the same as GMT, and one hour behind British Summer Time.
 

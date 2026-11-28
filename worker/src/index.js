@@ -177,11 +177,10 @@ export async function handleRequest(request, env) {
   let fixVoiceFailed = false;
 
   if (frustrationAudio.audio || fixAudio.audio) {
+    // The recording itself is saved to Drive with the answer, so a failed
+    // transcription never loses it: mark it and carry on.
     if (!usableKey(env && env.OPENAI_API_KEY)) {
       console.error("missing_openai_key");
-      if (!frustrationText || (fixAudio.audio && fixText.length < 3)) {
-        return json(502, { ok: false, error: "We couldn't transcribe that recording. Please type your answer instead, or try again later." }, allowed);
-      }
       frustrationVoiceFailed = Boolean(frustrationAudio.audio);
       fixVoiceFailed = Boolean(fixAudio.audio);
     } else {
@@ -190,9 +189,6 @@ export async function handleRequest(request, env) {
           frustrationVoice = await transcribe(env, frustrationAudio.audio, "frustration." + frustrationAudio.audio.ext);
         } catch (err) {
           console.error("whisper_failed", safeError(err));
-          if (frustrationText.length < 3) {
-            return json(502, { ok: false, error: "We couldn't transcribe that recording. Please type your answer instead, or try again later." }, allowed);
-          }
           frustrationVoiceFailed = true;
         }
       }
@@ -201,9 +197,6 @@ export async function handleRequest(request, env) {
           fixVoice = await transcribe(env, fixAudio.audio, "fix." + fixAudio.audio.ext);
         } catch (err) {
           console.error("whisper_failed", safeError(err));
-          if (fixText.length < 3) {
-            return json(502, { ok: false, error: "We couldn't transcribe that recording. Please type your answer instead, or try again later." }, allowed);
-          }
           fixVoiceFailed = true;
         }
       }
@@ -224,6 +217,11 @@ export async function handleRequest(request, env) {
     typedAnswers: asCell(typedAnswers),
     payAnswer: asCell(pay),
   };
+  // Apps Script saves these to a private Drive folder and links them in the sheet.
+  const stamp = row.timestamp.slice(0, 16).replace("T", " ").replace(":", "-");
+  const who = (firstName + " " + lastName).replace(/[^\p{L}\p{N} .'-]/gu, "").trim().slice(0, 60) || "Anonymous";
+  if (frustrationAudio.audio) row.frustrationAudio = audioPayload(frustrationAudio.audio, stamp + " " + who + " - frustration");
+  if (fixAudio.audio) row.fixAudio = audioPayload(fixAudio.audio, stamp + " " + who + " - help");
 
   try {
     await postToSheet(env, row);
@@ -274,10 +272,22 @@ function asCell(value) {
 function buildTranscript(parts) {
   const lines = [];
   if (parts.frustrationVoice) lines.push(parts.frustrationVoice);
-  else if (parts.frustrationVoiceFailed) lines.push("[Voice note could not be transcribed]");
+  else if (parts.frustrationVoiceFailed) lines.push("[Voice note could not be transcribed. Listen to it with the voice note link.]");
   if (parts.fixVoice) lines.push("One thing to fix (voice): " + parts.fixVoice);
-  else if (parts.fixVoiceFailed) lines.push("One thing to fix (voice): [could not be transcribed]");
+  else if (parts.fixVoiceFailed) lines.push("One thing to fix (voice): [could not be transcribed. Listen to it with the voice note link.]");
   return lines.join("\n\n").slice(0, MAX_TRANSCRIPT);
+}
+
+function audioPayload(audio, name) {
+  return { name: name + "." + audio.ext, mimeType: audio.mime, data: toBase64(audio.bytes) };
+}
+
+function toBase64(bytes) {
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(binary);
 }
 
 function buildTyped(frustration, fix) {
@@ -388,7 +398,8 @@ async function postToSheet(env, row) {
           redirect: "manual",
           headers: { "content-type": "application/json" },
           body,
-          signal: AbortSignal.timeout(15000),
+          // Longer when voice notes are being saved to Drive.
+          signal: AbortSignal.timeout(45000),
         }
       : {
           method: "GET",
