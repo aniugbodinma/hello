@@ -126,6 +126,22 @@ h1 {
   font-size: 18px;
 }
 
+.offers {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  max-width: 36em;
+}
+
+.offers li {
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-weight: 500;
+}
+
+.offers li:last-child { border-bottom: 1px solid var(--line); }
+
 .kicker {
   display: inline-flex;
   align-items: center;

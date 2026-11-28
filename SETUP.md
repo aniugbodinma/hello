@@ -189,7 +189,7 @@ On a laptop, in Chrome, Edge, or Firefox:
 
 On an iPhone, Safari often cannot record. The page then shows a box to type in. That is expected. Typing still saves the answer.
 
-The thank-you page says a free UK job search checklist is on its way. The page does **not** send that email. You send it yourself, using the addresses in the sheet.
+The thank-you page says the free interview hacks are on the way. The page does **not** send that email. You send it yourself, using the addresses in the sheet.
 
 ---
 
