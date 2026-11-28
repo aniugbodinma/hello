@@ -314,7 +314,7 @@ main {
   animation-delay: 0.4s;
 }
 
-.hv-flags { display: flex; align-items: center; margin: 10px 0 8px; }
+.hv-flags { display: flex; align-items: center; margin: 10px 0 0; }
 .hv-flags svg { display: block; width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fff; margin-left: -8px; box-sizing: content-box; }
 .hv-flags svg:first-child { margin-left: 0; }
 
@@ -366,7 +366,7 @@ main {
     padding: 16px 18px;
   }
 
-  .hv-flags { margin: 12px 0 10px; }
+  .hv-flags { margin: 12px 0 0; }
   .hv-flags svg { width: 40px; height: 40px; border-width: 3px; margin-left: -10px; }
   .hv-flags svg:first-child { margin-left: 0; }
 
