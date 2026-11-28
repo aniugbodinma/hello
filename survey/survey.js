@@ -607,3 +607,50 @@
     });
   });
 })();
+
+(function () {
+  var layer = document.querySelector(".bg");
+  if (!layer) return;
+  var reduce = false;
+  try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  var mx = -999, my = -999, tiles = [];
+  var rest = "rgba(0,0,0,.0088)";
+  function size() { return innerWidth <= 820 ? 52 : 70; }
+  function build() {
+    layer.replaceChildren();
+    tiles = [];
+    var s = size(), w = innerWidth, h = innerHeight;
+    for (var y = 0; y < h; y += s) {
+      for (var x = 0; x < w; x += s) {
+        var tile = document.createElement("i");
+        tile.style.cssText = "position:absolute;left:" + (x + 4) + "px;top:" + (y + 4) + "px;width:" + (s - 8) + "px;height:" + (s - 8) + "px;border-radius:12px;background:" + rest + ";transition:transform .5s cubic-bezier(.25,1,.5,1),background .5s";
+        layer.appendChild(tile);
+        tiles.push([tile, x + s / 2, y + s / 2]);
+      }
+    }
+  }
+  build();
+  addEventListener("resize", build);
+  if (reduce) return;
+  addEventListener("mousemove", function (e) { mx = e.clientX; my = e.clientY; });
+  addEventListener("mouseleave", function () { mx = my = -999; });
+  var tp = function (e) {
+    var touch = e.touches && e.touches[0];
+    if (!touch) return;
+    mx = touch.clientX;
+    my = touch.clientY;
+  };
+  addEventListener("touchstart", tp, { passive: true });
+  addEventListener("touchmove", tp, { passive: true });
+  addEventListener("touchend", function () { setTimeout(function () { mx = my = -999; }, 250); }, { passive: true });
+  (function frame() {
+    for (var i = 0; i < tiles.length; i++) {
+      var tile = tiles[i][0], x = tiles[i][1], y = tiles[i][2];
+      var dx = mx - x, dy = my - y, d = Math.hypot(dx, dy);
+      var k = Math.max(0, 1 - d / 240);
+      tile.style.transform = k ? "rotateX(" + (-dy / d * k * 13) + "deg) rotateY(" + (dx / d * k * 13) + "deg) scale(" + (1 - k * 0.06) + ")" : "none";
+      tile.style.background = k ? "rgba(150,124,239," + (0.0088 + k * 0.0495) + ")" : rest;
+    }
+    requestAnimationFrame(frame);
+  })();
+})();
