@@ -261,11 +261,13 @@ main {
 .hv-badge {
   position: absolute;
   z-index: 2;
-  background: #2b2b29;
-  border: 1px solid #2b2b29;
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
   border-radius: 18px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-  color: #f5f5f3;
+  box-shadow: 0 18px 40px rgba(17, 17, 17, 0.16);
+  color: #171717;
   animation: hv-pop 0.9s var(--ease) both;
 }
 
@@ -283,7 +285,7 @@ main {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #f5f5f3;
+  color: #555;
 }
 
 .hv-logos {
@@ -298,7 +300,7 @@ main {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 2px solid #2b2b29;
+  border: 2px solid #fff;
   margin-left: -8px;
   display: block;
 }
@@ -330,7 +332,7 @@ main {
 }
 
 .hv-flags { display: flex; align-items: center; margin: 10px 0 0; }
-.hv-flags svg { display: block; width: 32px; height: 32px; border-radius: 50%; border: 2px solid #2b2b29; margin-left: -8px; box-sizing: content-box; }
+.hv-flags svg { display: block; width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fff; margin-left: -8px; box-sizing: content-box; }
 .hv-flags svg:first-child { margin-left: 0; }
 
 /* Mobile: offers sit at the top right, countries at the lower left, like the reference. */
