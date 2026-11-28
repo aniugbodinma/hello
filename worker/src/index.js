@@ -233,6 +233,16 @@ export async function handleRequest(request, env) {
   }
 
   console.log("survey_saved");
+
+  // The answer is safe in the sheet. Adding to Kit sends the welcome email;
+  // if Kit is down, log it and still thank the visitor.
+  try {
+    const added = await addToKit(env, { email, firstName });
+    if (added) console.log("kit_added");
+  } catch (err) {
+    console.error("kit_failed", safeError(err));
+  }
+
   return json(200, { ok: true }, allowed);
 }
 
@@ -397,6 +407,44 @@ async function postToSheet(env, row) {
     return;
   }
   throw new Error("sheet too many redirects");
+}
+
+const KIT_API = "https://api.kit.com/v4";
+
+// Creates (or updates) the subscriber in Kit, then adds the tag whose
+// "tag added" automation sends the welcome email. Returns false when Kit
+// is not configured yet, so the survey keeps working without it.
+async function addToKit(env, person) {
+  const key = String(env && env.KIT_API_KEY || "").trim();
+  const tagId = String(env && env.KIT_TAG_ID || "").trim();
+  if (!usableKey(key) || !/^\d+$/.test(tagId)) {
+    console.error("kit_not_configured");
+    return false;
+  }
+  const headers = {
+    "content-type": "application/json",
+    accept: "application/json",
+    "X-Kit-Api-Key": key,
+  };
+  const subscriber = { email_address: person.email, state: "active" };
+  if (person.firstName) subscriber.first_name = person.firstName;
+
+  const created = await outbound(env)(KIT_API + "/subscribers", {
+    method: "POST",
+    headers,
+    body: JSON.stringify(subscriber),
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!created.ok) throw new Error("kit subscriber status " + created.status);
+
+  const tagged = await outbound(env)(KIT_API + "/tags/" + tagId + "/subscribers", {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ email_address: person.email }),
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!tagged.ok) throw new Error("kit tag status " + tagged.status);
+  return true;
 }
 
 function isSheetHost(url) {

@@ -12,3 +12,7 @@ ALLOWED_ORIGINS = "https://dinmaaniugbo.com,https://www.dinmaaniugbo.com"
 #   OPENAI_API_KEY
 #   APPS_SCRIPT_URL
 #   APPS_SCRIPT_SECRET
+#   KIT_API_KEY        (Kit → Settings → Developer → API key, v4)
+#
+# Not secret, but set per account (Settings → Variables and Secrets, type Text):
+#   KIT_TAG_ID         (the number at the end of the tag's page address in Kit)
