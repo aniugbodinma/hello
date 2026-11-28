@@ -114,8 +114,7 @@ main {
   padding: 0;
 }
 
-.page:has([data-step="welcome"]:not([hidden])) > header,
-.page:has([data-step="welcome"]:not([hidden])) > .foot {
+.page:has([data-step="welcome"]:not([hidden])) > header {
   display: none;
 }
 
@@ -824,16 +823,6 @@ audio { width: 100%; margin: 0 0 12px; }
 .fine { max-width: 42em; }
 
 .fine a { font-weight: 500; }
-
-.foot {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  width: min(640px, 100%);
-  margin: 12px auto 0;
-  color: var(--quiet);
-  font-size: 13px;
-}
 
 .hp {
   position: absolute;
