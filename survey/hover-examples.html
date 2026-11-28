@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid hover examples</title>
+<link rel="stylesheet" href="/survey/survey.css">
+<style>
+  body { background: #0e0e0e; }
+  .wrap {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    padding: 28px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  p {
+    margin: 0 0 12px;
+    color: #9a9a9a;
+    font-size: 13px;
+    line-height: 1.4;
+    min-height: 36px;
+  }
+  .stage {
+    position: relative;
+    height: 420px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #131313;
+    cursor: crosshair;
+  }
+  .stage .bg { position: absolute; border-radius: inherit; }
+  .cells {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 56px);
+    grid-auto-rows: 56px;
+  }
+  .cell { position: relative; }
+  .glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    background: radial-gradient(160px circle at var(--x, 50%) var(--y, 50%), rgba(135, 18, 255, 0.28), transparent 70%);
+  }
+  .stage.is-glow:hover .glow { opacity: 1; }
+
+  .stage.is-fill .cell:hover {
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  }
+  .stage.is-lift .cell {
+    transition: transform 0.28s cubic-bezier(.25, 1, .5, 1), background 0.28s ease, box-shadow 0.28s ease;
+  }
+  .stage.is-lift .cell:hover {
+    z-index: 1;
+    background: #242424;
+    transform: scale(1.08);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section>
+    <h1>1. Light the box</h1>
+    <p>The box under the pointer fills in a little, and its edge gets brighter.</p>
+    <div class="stage is-fill" data-stage></div>
+  </section>
+  <section>
+    <h1>2. Purple glow</h1>
+    <p>A soft purple light follows the pointer and brightens the lines around it.</p>
+    <div class="stage is-glow" data-stage><div class="glow"></div></div>
+  </section>
+  <section>
+    <h1>3. Lift the box</h1>
+    <p>The box rises off the grid, a touch lighter, with a soft shadow.</p>
+    <div class="stage is-lift" data-stage></div>
+  </section>
+</div>
+<script>
+(function () {
+  document.querySelectorAll("[data-stage]").forEach(function (stage) {
+    var layer = document.createElement("div");
+    layer.className = "bg";
+    layer.setAttribute("aria-hidden", "true");
+    stage.insertBefore(layer, stage.firstChild);
+    var cells = document.createElement("div");
+    cells.className = "cells";
+    var count = 12 * 10;
+    for (var i = 0; i < count; i++) cells.appendChild(document.createElement("div")).className = "cell";
+    stage.appendChild(cells);
+    var glow = stage.querySelector(".glow");
+    if (!glow) return;
+    stage.addEventListener("mousemove", function (event) {
+      var box = stage.getBoundingClientRect();
+      glow.style.setProperty("--x", (event.clientX - box.left) + "px");
+      glow.style.setProperty("--y", (event.clientY - box.top) + "px");
+    });
+  });
+})();
+</script>
+</body>
+</html>
