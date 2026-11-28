@@ -353,11 +353,11 @@ main {
     display: grid;
     grid-template-columns: 340px max-content;
     justify-content: center;
-    align-content: center;
+    align-content: start;
     align-items: center;
     gap: 64px;
     flex: 1;
-    padding: 48px max(48px, calc((100% - 1144px) / 2));
+    padding: 100px max(48px, calc((100% - 1144px) / 2)) 64px;
   }
 
   .hero-photo img { aspect-ratio: 340 / 500; }
