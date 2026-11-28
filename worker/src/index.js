@@ -411,7 +411,10 @@ async function postToSheet(env, row) {
       data = {};
     }
     if (!res.ok || data.ok !== true) {
-      throw new Error("sheet status " + res.status);
+      // Apps Script answers with a short code such as "unauthorized" (secrets
+      // don't match) or "save_failed" (the sheet couldn't be opened or written).
+      const reason = typeof data.error === "string" ? " " + data.error.replace(/[^a-z_]/gi, "").slice(0, 40) : "";
+      throw new Error("sheet status " + res.status + reason);
     }
     return;
   }
