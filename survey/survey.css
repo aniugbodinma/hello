@@ -661,6 +661,19 @@ select[aria-invalid="true"] {
 
 .recorder { margin-top: 8px; }
 
+.undo {
+  margin: 14px 0 0;
+  color: var(--secondary);
+  font-size: 14px;
+  text-align: center;
+}
+
+.undo .linkish {
+  margin: 0;
+  padding: 4px 2px;
+  font-size: 14px;
+}
+
 .record-block { display: grid; justify-items: center; }
 
 .record {

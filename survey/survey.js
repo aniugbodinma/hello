@@ -114,7 +114,10 @@
   }
 
   function show(step) {
-    recorders.forEach(function (recorder) { recorder.stop(); });
+    recorders.forEach(function (recorder) {
+      recorder.stop();
+      if (step !== current) recorder.dropUndo();
+    });
     current = step;
     ORDER.forEach(function (name) {
       var el = section(name);
@@ -181,6 +184,55 @@
     var mime = "";
     var stopWait = null;
     var session = 0;
+    var saved = null;
+    var discarding = false;
+
+    var undoBar = document.createElement("p");
+    undoBar.className = "undo";
+    undoBar.hidden = true;
+    var undoText = document.createElement("span");
+    var undoBtn = document.createElement("button");
+    undoBtn.type = "button";
+    undoBtn.className = "linkish";
+    undoBar.appendChild(undoText);
+    undoBar.appendChild(document.createTextNode(" "));
+    undoBar.appendChild(undoBtn);
+    recordBlock.appendChild(undoBar);
+
+    function offerUndo(kind) {
+      undoText.textContent = kind === "removed" ? "Recording removed." : "Your previous recording is saved.";
+      undoBtn.textContent = kind === "removed" ? "Undo" : "Keep my previous recording";
+      undoBar.hidden = false;
+    }
+
+    function dropUndo() {
+      saved = null;
+      undoBar.hidden = true;
+    }
+
+    function restore() {
+      if (!saved) return;
+      var keep = saved;
+      function bringBack() {
+        blob = keep.blob;
+        duration = keep.duration;
+        dropUndo();
+        showPlayback();
+        status.textContent = "Recording ready. Listen back if you want.";
+        announce("Your previous recording is back.");
+        var play = playback.querySelector("[data-again]");
+        if (play) play.focus();
+      }
+      if (recording) {
+        discarding = true;
+        stop().then(bringBack);
+      } else {
+        stop();
+        bringBack();
+      }
+    }
+
+    undoBtn.addEventListener("click", restore);
 
     function fmt(ms) {
       var total = Math.min(MAX_MS / 1000, Math.max(0, Math.round(ms / 1000)));
@@ -254,6 +306,12 @@
       recording = false;
       button.disabled = false;
       setRecordingUi(false);
+      if (discarding) {
+        discarding = false;
+        chunks = [];
+        resolveStop();
+        return;
+      }
       duration = Math.max(0, Date.now() - startedAt);
       var type = (mediaRecorder && mediaRecorder.mimeType) || mime || "audio/webm";
       blob = new Blob(chunks, { type: type });
@@ -265,6 +323,7 @@
         resolveStop();
         return;
       }
+      dropUndo();
       showPlayback();
       if (duration >= MAX_MS - 400) {
         status.textContent = "That's the 3 minute limit, so the recording stopped. Listen back, or record again.";
@@ -365,6 +424,7 @@
 
     function clearTake(silent) {
       stop();
+      if (blob) saved = { blob: blob, duration: duration };
       blob = null;
       duration = 0;
       chunks = [];
@@ -373,8 +433,9 @@
       hidePlayback();
       setRecordingUi(false);
       status.textContent = idleStatus;
-      if (!silent) announce("Recording removed.");
-      if (root.getAttribute("data-recorder") === "fix") {
+      if (saved) offerUndo(silent ? "again" : "removed");
+      if (!silent) announce(saved ? "Recording removed. You can undo this." : "Recording removed.");
+      if (root.getAttribute("data-recorder") === "fix" && !saved) {
         root.hidden = true;
         var add = document.querySelector("[data-add-voice]");
         if (add && recordingOk) add.hidden = false;
@@ -404,6 +465,7 @@
     var api = {
       stop: stop,
       revoke: revoke,
+      dropUndo: dropUndo,
       blob: function () { return blob; },
       duration: function () { return duration; },
       button: function () { return button; },
