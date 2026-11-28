@@ -128,10 +128,7 @@ main {
   flex-direction: column;
   justify-content: flex-start;
   padding: 0;
-  background:
-    radial-gradient(640px 420px at 88% 42%, rgba(167, 139, 250, 0.45), transparent 62%),
-    radial-gradient(480px 360px at 70% 80%, rgba(196, 181, 253, 0.35), transparent 60%),
-    #f6f4fc;
+  background: transparent;
 }
 
 .hero-copy {
