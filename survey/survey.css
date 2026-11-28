@@ -319,6 +319,8 @@ main {
   line-height: 1.6;
 }
 
+.hero-ask-sub { font-weight: 400; }
+
 .hero .btn-start {
   align-self: flex-start;
   min-width: 0;
