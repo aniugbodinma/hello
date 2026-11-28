@@ -379,13 +379,22 @@ async function postToSheet(env, row) {
   const body = JSON.stringify(row);
   let current = url;
   for (let hop = 0; hop < 3; hop++) {
-    const res = await outbound(env)(current, {
-      method: "POST",
-      redirect: "manual",
-      headers: { "content-type": "application/json" },
-      body,
-      signal: AbortSignal.timeout(15000),
-    });
+    // Apps Script runs doPost on the first request, then answers with a 302 to
+    // script.googleusercontent.com. That result URL only accepts GET (a POST
+    // there returns 405), so redirects are followed with GET and no body.
+    const res = await outbound(env)(current, hop === 0
+      ? {
+          method: "POST",
+          redirect: "manual",
+          headers: { "content-type": "application/json" },
+          body,
+          signal: AbortSignal.timeout(15000),
+        }
+      : {
+          method: "GET",
+          redirect: "manual",
+          signal: AbortSignal.timeout(15000),
+        });
     if (res.status >= 300 && res.status < 400) {
       const location = res.headers.get("location");
       if (res.body && res.body.cancel) await res.body.cancel();
