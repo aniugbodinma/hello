@@ -280,6 +280,7 @@ main {
 
 .hv-logos img,
 .hv-more {
+  box-sizing: content-box;
   width: 32px;
   height: 32px;
   border-radius: 50%;
