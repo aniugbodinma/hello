@@ -54,8 +54,9 @@
     transition: opacity 0.25s ease;
     background: radial-gradient(160px circle at var(--x, 50%) var(--y, 50%), rgba(135, 18, 255, 0.28), transparent 70%);
   }
-  .stage.is-glow:hover .glow { opacity: 1; }
+  .stage.is-glow .glow { opacity: 1; }
 
+  .stage.is-fill .cell.show,
   .stage.is-fill .cell:hover {
     background: rgba(255, 255, 255, 0.06);
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
@@ -63,11 +64,17 @@
   .stage.is-lift .cell {
     transition: transform 0.28s cubic-bezier(.25, 1, .5, 1), background 0.28s ease, box-shadow 0.28s ease;
   }
+  .stage.is-lift .cell.show,
   .stage.is-lift .cell:hover {
     z-index: 1;
     background: #242424;
     transform: scale(1.08);
     box-shadow: 0 16px 30px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  }
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns: 1fr; padding: 16px; }
+    .stage { height: 300px; }
+    p { min-height: 0; }
   }
 </style>
 </head>
@@ -102,11 +109,20 @@
     for (var i = 0; i < count; i++) cells.appendChild(document.createElement("div")).className = "cell";
     stage.appendChild(cells);
     var glow = stage.querySelector(".glow");
-    if (!glow) return;
+    var box = stage.getBoundingClientRect();
+    var cols = Math.max(1, Math.round(box.width / 56));
+    var rows = Math.max(1, Math.round(box.height / 56));
+    var sample = cells.children[Math.floor(rows / 2) * cols + Math.floor(cols / 2)];
+    if (sample) sample.classList.add("show");
+    if (glow) {
+      glow.style.setProperty("--x", (box.width / 2) + "px");
+      glow.style.setProperty("--y", (box.height / 2) + "px");
+    }
     stage.addEventListener("mousemove", function (event) {
-      var box = stage.getBoundingClientRect();
-      glow.style.setProperty("--x", (event.clientX - box.left) + "px");
-      glow.style.setProperty("--y", (event.clientY - box.top) + "px");
+      var frame = stage.getBoundingClientRect();
+      if (!glow) return;
+      glow.style.setProperty("--x", (event.clientX - frame.left) + "px");
+      glow.style.setProperty("--y", (event.clientY - frame.top) + "px");
     });
   });
 })();
