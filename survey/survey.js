@@ -612,7 +612,7 @@
   var reduce = false;
   try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   var mx = -999, my = -999, tiles = [];
-  var rest = "rgba(0,0,0,.0088)";
+  var rest = "rgba(255,255,255,.045)";
   function size() { return innerWidth <= 820 ? 52 : 70; }
   function build() {
     layer.replaceChildren();
