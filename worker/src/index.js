@@ -77,7 +77,7 @@ export async function handleRequest(request, env) {
 
   if (request.method === "GET") {
     return new Response(
-      "Dinma's job search survey endpoint is running. The form on dinmaaniugbo.com/survey sends answers here.",
+      "Dinma's job search survey endpoint is running. The form on dinmaaniugbo.com/jobsearch sends answers here.",
       {
         status: 200,
         headers: {
