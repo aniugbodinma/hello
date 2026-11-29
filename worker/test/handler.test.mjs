@@ -183,7 +183,7 @@ describe("survey worker", { concurrency: 1 }, () => {
     assert.equal(kit.length, 2);
     assert.equal(kit[0].url, "https://api.kit.com/v4/subscribers");
     assert.equal(kit[0].init.headers["X-Kit-Api-Key"], "kit_test_key_not_real_0000");
-    assert.deepEqual(JSON.parse(kit[0].init.body), { email_address: "ada@example.com", state: "active", first_name: "Ada" });
+    assert.deepEqual(JSON.parse(kit[0].init.body), { email_address: "ada@example.com", state: "active", first_name: "Ada", fields: { country: "United Kingdom" } });
     assert.equal(kit[1].url, "https://api.kit.com/v4/tags/12345/subscribers");
     assert.deepEqual(JSON.parse(kit[1].init.body), { email_address: "ada@example.com" });
     const sheetIndex = calls.findIndex((c) => !c.url.includes("api.kit.com"));
