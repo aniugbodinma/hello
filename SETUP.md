@@ -1,6 +1,6 @@
 # Set up the job search survey
 
-The survey lives at **https://dinmaaniugbo.com/survey** after this update is merged. The homepage stays as it is.
+The survey lives at **https://dinmaaniugbo.com/jobsearch** after this update is merged. The homepage stays as it is.
 
 The website is a simple page, so it cannot store answers by itself. Three other pieces do that work:
 
@@ -172,7 +172,7 @@ If Kit is ever unavailable, the answer is still saved in the sheet and the visit
 Do this after the survey page is on dinmaaniugbo.com (the pull request has been merged).
 
 1. Open the GitHub repository [aniugbodinma/hello](https://github.com/aniugbodinma/hello).
-2. Click the `survey` folder, then `config.js`.
+2. Click the `jobsearch` folder, then `config.js`.
 3. Click the pencil icon to edit.
 4. Replace the empty quotes with your Worker URL. Keep the quote marks. No space before `https`.
 
@@ -190,7 +190,7 @@ Do this after the survey page is on dinmaaniugbo.com (the pull request has been 
 
 5. Click **Commit changes**. Choose **Commit directly to the main branch**.
 6. Wait two or three minutes. GitHub Pages publishes the site from the main branch. It can take up to about ten minutes.
-7. Open a private or incognito window and go to [https://dinmaaniugbo.com/survey](https://dinmaaniugbo.com/survey).
+7. Open a private or incognito window and go to [https://dinmaaniugbo.com/jobsearch](https://dinmaaniugbo.com/jobsearch).
 8. Send a test answer. Type the answers. You do not have to record. Use your own email. Tick the consent box.
 9. Open the Google Sheet. A new row should be there, with your email, country, stage, typed answers, and the pay answer if you picked one.
 
@@ -248,7 +248,7 @@ This is only for looking at the page. It does not call OpenAI and it does not wr
 1. Install [Node.js](https://nodejs.org) if you do not have it.
 2. Open a terminal in this project folder.
 3. Run `node dev/server.mjs`
-4. Open http://127.0.0.1:4173/survey
+4. Open http://127.0.0.1:4173/jobsearch
 
 A voice note in this preview is saved as the sentence "This is a local preview transcript, not a real transcription." Close the terminal to throw the preview answers away.
 
@@ -259,8 +259,8 @@ A voice note in this preview is saved as the sentence "This is a local preview t
 | Place | What it is |
 | --- | --- |
 | `index.html` | The existing homepage. Leave it alone. |
-| `survey/` | The survey page. |
-| `survey/config.js` | The only website file you edit. It holds the Worker URL. |
+| `jobsearch/` | The survey page (dinmaaniugbo.com/jobsearch). `survey/` only forwards the old link. |
+| `jobsearch/config.js` | The only website file you edit. It holds the Worker URL. |
 | `worker/src/index.js` | The program you paste into Cloudflare. |
 | `apps-script/Code.gs` | The program you paste into Google. |
 | `dev/server.mjs` | The optional local preview. |

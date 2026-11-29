@@ -2,7 +2,7 @@
  * Local preview of the site plus a pretend survey endpoint.
  * It does not call OpenAI and it does not write to Google.
  * Run from the project folder: node dev/server.mjs
- * Then open http://127.0.0.1:4173/survey
+ * Then open http://127.0.0.1:4173/jobsearch
  */
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
@@ -140,6 +140,6 @@ createServer(async (req, res) => {
     res.end("Preview server error");
   }
 }).listen(port, "127.0.0.1", () => {
-  console.log("Preview at http://127.0.0.1:" + port + "/survey");
+  console.log("Preview at http://127.0.0.1:" + port + "/jobsearch");
   console.log("Homepage at http://127.0.0.1:" + port + "/");
 });
