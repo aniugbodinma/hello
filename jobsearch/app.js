@@ -116,12 +116,29 @@
     return message;
   }
 
+  // The Instagram embed script is only fetched once someone reaches the thank-you
+  // screen, so it never slows down or blocks the survey itself.
+  var instagramRequested = false;
+  function loadInstagram() {
+    if (instagramRequested) {
+      if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
+      return;
+    }
+    if (!document.querySelector(".instagram-media")) return;
+    instagramRequested = true;
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.instagram.com/embed.js";
+    document.body.appendChild(script);
+  }
+
   function show(step) {
     recorders.forEach(function (recorder) {
       recorder.stop();
       if (step !== current) recorder.dropUndo();
     });
     current = step;
+    if (step === "thanks") loadInstagram();
     ORDER.forEach(function (name) {
       var el = section(name);
       if (el) el.hidden = name !== step;

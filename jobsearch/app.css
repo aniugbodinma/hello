@@ -102,6 +102,28 @@ main {
   margin: 0 auto;
 }
 
+.thanks-video {
+  width: 100%;
+  max-width: 420px;
+  margin: 24px 0 4px;
+}
+
+/* Instagram replaces the blockquote with its own iframe; keep the fallback tidy until then. */
+.thanks-video .instagram-media {
+  margin: 0 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 420px !important;
+  border-radius: 16px !important;
+}
+
+.thanks-video blockquote.instagram-media {
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 16px;
+}
+
 .step-cover {
   min-height: calc(100dvh - 150px);
   display: flex;
