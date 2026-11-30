@@ -235,7 +235,7 @@ export async function handleRequest(request, env) {
   // The answer is safe in the sheet. Adding to Kit sends the welcome email;
   // if Kit is down, log it and still thank the visitor.
   try {
-    const added = await addToKit(env, { email, firstName, country });
+    const added = await addToKit(env, { email, firstName, country, stage: stage === "Other" ? "Other: " + stageOther : stage });
     if (added) console.log("kit_added");
   } catch (err) {
     console.error("kit_failed", safeError(err));
@@ -451,7 +451,10 @@ async function addToKit(env, person) {
   };
   const subscriber = { email_address: person.email, state: "active" };
   if (person.firstName) subscriber.first_name = person.firstName;
-  if (person.country) subscriber.fields = { country: person.country };
+  const fields = {};
+  if (person.country) fields.country = person.country;
+  if (person.stage) fields.job_search_stage = person.stage;
+  if (Object.keys(fields).length) subscriber.fields = fields;
 
   const created = await outbound(env)(KIT_API + "/subscribers", {
     method: "POST",
