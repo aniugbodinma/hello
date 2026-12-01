@@ -184,7 +184,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-block:0 40px}
   list.addEventListener("click", function(e){
     var b = e.target.closest(".btn.copy"); if (!b) return;
     var text = fullText(P[+b.dataset.n]);
-    function done(){ b.classList.add("done"); b.querySelector("span").textContent = "Copied!"; showToast("Copied! Paste it into Claude and fill in the [brackets]."); setTimeout(function(){ b.classList.remove("done"); b.querySelector("span").textContent = "Copy prompt"; }, 2000); }
+    function done(){ b.classList.add("done"); b.querySelector("span").textContent = "Copied!"; showToast("Copied! Paste it into your AI tool and replace the [brackets] with your details."); setTimeout(function(){ b.classList.remove("done"); b.querySelector("span").textContent = "Copy prompt"; }, 2000); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ if (fallbackCopy(text)) done(); else showToast("Couldn't copy. Select the prompt text and copy it manually."); });
     else if (fallbackCopy(text)) done(); else showToast("Couldn't copy. Select the prompt text and copy it manually.");
   });

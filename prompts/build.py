@@ -22,7 +22,7 @@ HEROES = {
     <h1>40 Claude prompts to land a job paying <span class="mark">$10K–$300K</span></h1>
     <p class="lede">Find high-paying roles, fix your CV, get interviews, network smarter<br class="web"> and negotiate stronger offers.</p>
   </div>
-  <div class="howcard"><p class="howh">How to use</p><ol><li>Pick a section below</li><li>Click <strong>Copy prompt</strong></li><li>Paste into Claude and replace the <span class="ph">[brackets]</span> with your details</li></ol></div>
+  <div class="howcard"><p class="howh">How to use</p><ol><li>Pick a section below</li><li>Click <strong>Copy prompt</strong></li><li>Paste it into your AI tool and replace the <span class="ph">[brackets]</span> with your details</li></ol></div>
 </section>''', '''
 .h2v{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding-block:40px 32px}
 .h2v h1{font-size:clamp(1.9rem,3.4vw,2.6rem);margin:14px 0 10px}

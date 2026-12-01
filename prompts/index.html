@@ -124,7 +124,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-block:0 40px}
     <h1>40 Claude prompts to land a job paying <span class="mark">$10K–$300K</span></h1>
     <p class="lede">Find high-paying roles, fix your CV, get interviews, network smarter<br class="web"> and negotiate stronger offers.</p>
   </div>
-  <div class="howcard"><p class="howh">How to use</p><ol><li>Pick a section below</li><li>Click <strong>Copy prompt</strong></li><li>Paste into Claude and replace the <span class="ph">[brackets]</span> with your details</li></ol></div>
+  <div class="howcard"><p class="howh">How to use</p><ol><li>Pick a section below</li><li>Click <strong>Copy prompt</strong></li><li>Paste it into your AI tool and replace the <span class="ph">[brackets]</span> with your details</li></ol></div>
 </section>
 
 <nav class="filters" aria-label="Prompt categories"><div class="wrap">
@@ -254,7 +254,7 @@ window.PROMPTS = [
   list.addEventListener("click", function(e){
     var b = e.target.closest(".btn.copy"); if (!b) return;
     var text = fullText(P[+b.dataset.n]);
-    function done(){ b.classList.add("done"); b.querySelector("span").textContent = "Copied!"; showToast("Copied! Paste it into Claude and fill in the [brackets]."); setTimeout(function(){ b.classList.remove("done"); b.querySelector("span").textContent = "Copy prompt"; }, 2000); }
+    function done(){ b.classList.add("done"); b.querySelector("span").textContent = "Copied!"; showToast("Copied! Paste it into your AI tool and replace the [brackets] with your details."); setTimeout(function(){ b.classList.remove("done"); b.querySelector("span").textContent = "Copy prompt"; }, 2000); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ if (fallbackCopy(text)) done(); else showToast("Couldn't copy. Select the prompt text and copy it manually."); });
     else if (fallbackCopy(text)) done(); else showToast("Couldn't copy. Select the prompt text and copy it manually.");
   });
