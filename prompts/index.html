@@ -22,8 +22,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 header{height:64px;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .name{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--ink);text-decoration:none;white-space:nowrap}
 .connect{position:relative}
-.connect-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:var(--sheet);border:1.5px solid var(--ink);border-radius:8px;padding:8px 15px;cursor:pointer;transition:background .12s,box-shadow .12s,transform .12s;border-width:2px;box-shadow:3px 3px 0 var(--ink)}
-.connect-btn:hover{background:var(--hi);transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.connect-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:var(--sheet);border:1.5px solid var(--ink);border-radius:8px;padding:8px 15px;cursor:pointer;transition:background .12s,box-shadow .12s,transform .12s;border-width:2px;box-shadow:none}
+.connect-btn:hover{background:var(--hi);transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
 .connect-btn:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 .chev{width:16px;height:16px;transition:transform .2s}.connect-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .menu{position:absolute;right:0;top:calc(100% + 10px);min-width:200px;list-style:none;margin:0;padding:6px;background:var(--sheet);border:2px solid var(--ink);border-radius:8px;box-shadow:5px 5px 0 var(--hi),0 18px 40px -16px rgba(20,33,61,.35)}
@@ -32,7 +32,7 @@ header{height:64px;display:flex;justify-content:space-between;align-items:center
 .menu svg{width:20px;height:20px;flex:none}
 /* hero */
 .hero{padding-block:52px 36px}
-.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);border:2px solid var(--mint);padding:4px 10px;border-radius:8px}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);border:2px solid var(--mint);background:rgba(31,157,107,.08);padding:4px 10px;border-radius:8px}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.06;letter-spacing:-.02em;margin:20px 0 16px;max-width:17ch;text-wrap:balance}
 .mark{background:linear-gradient(transparent 58%,var(--hi) 58%,var(--hi) 92%,transparent 92%);padding:0 .06em}
 .lede{font-size:1.15rem;color:var(--ink-2);max-width:40em;margin:0 0 28px}
@@ -70,10 +70,10 @@ main{padding-block:28px 72px}
 .prompt{font-size:15px;color:var(--ink-2);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
 .prompt .lbl{display:block;font-weight:700;color:var(--ink);margin-top:10px}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:14px;border-radius:8px;padding:10px 14px;cursor:pointer;text-decoration:none;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:14px;border-radius:8px;padding:10px 14px;cursor:pointer;text-decoration:none;border:2px solid var(--ink);box-shadow:none;transition:transform .15s,box-shadow .15s,background .15s}
 .btn svg{width:16px;height:16px}
-.btn.copy{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--hi)}
-.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.btn.copy:hover{box-shadow:1px 1px 0 var(--hi)}
+.btn.copy{background:var(--ink);color:#fff}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}.btn.copy:hover{box-shadow:4px 4px 0 var(--hi)}.btn:active{transform:none;box-shadow:none}
 .btn.copy.done{background:var(--mint);border-color:var(--mint)}
 .btn.open{background:var(--sheet);color:var(--ink)}
 .btn.open:hover{background:var(--hi-soft)}

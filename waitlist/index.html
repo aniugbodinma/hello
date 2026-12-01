@@ -153,17 +153,15 @@ form button:hover{background:var(--ink-2)}form button:focus-visible{outline:3px 
 .inbox.out .mail{opacity:0!important;transition:opacity .5s}
 
 
-/* STYLE: bold — 8px corners everywhere, 2px ink outlines and a resting hard shadow that presses in on hover */
+/* STYLE: 8px corners everywhere; buttons are flat with an outline, and a hard shadow appears only on hover */
 .tag,.cta,.connect-btn,.menu,.mail,.badge,.helps li,.photo,.photo img,dialog,.modal,input,form button,.bonus{border-radius:8px!important}
 .menu a{border-radius:6px}
-.tag{transform:none}
-.cta,.connect-btn,form button{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s}
-.cta{box-shadow:4px 4px 0 var(--hi)}
-.cta.alt{box-shadow:4px 4px 0 var(--ink)}
-.cta:hover,.connect-btn:hover,form button:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.cta:hover{box-shadow:1px 1px 0 var(--hi)}
+.tag{transform:none;color:var(--mint)!important;border-color:var(--mint)!important;background:rgba(31,157,107,.08)}
+.cta,.connect-btn,form button{border:2px solid var(--ink);box-shadow:none;transition:transform .15s,box-shadow .15s,background .15s}
+.cta:hover,.connect-btn:hover,form button:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--hi)}
+.cta.alt:hover,.connect-btn:hover{box-shadow:4px 4px 0 var(--ink)}
+.cta:active,.connect-btn:active,form button:active{transform:none;box-shadow:none}
 .connect-btn:hover{background:var(--hi)}
-form button{box-shadow:3px 3px 0 var(--hi)}
 .mail{border-width:1.5px}
 .helps li{border:1.5px solid var(--ink)}
 dialog{border:2px solid var(--ink)!important;box-shadow:8px 8px 0 var(--hi),0 30px 80px -20px rgba(20,33,61,.5)!important}
