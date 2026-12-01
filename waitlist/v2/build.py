@@ -53,6 +53,7 @@ build('2-animated-cards.html', '<h1 class="three"><span class="ln">Stop getting<
   h1.three .ln{display:block;white-space:nowrap}
 }
 .inbox{height:340px}
+@media (max-width:520px){.inbox{width:80%;height:255px;margin-inline:auto}.inbox .mail{padding:10px 12px;border-radius:7px}.inbox .mail .subj{font-size:12.5px}.inbox .mail .body{font-size:11.5px}.inbox .mail .from{font-size:10.5px;margin-bottom:3px}.inbox .badge{font-size:9.5px;padding:2px 6px;margin-bottom:5px}.inbox .m2{top:48px}.inbox .m3{top:96px}.inbox .m4{top:150px}.rej::after{font-size:9.5px;right:12px;bottom:9px}}
 .inbox .mail{opacity:0;transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.3,1.25),background .3s}
 .inbox .m1{transform:rotate(-3deg) translate(-8px,-30px)}
 .inbox .m2{transform:rotate(2deg) translate(14px,-30px)}
