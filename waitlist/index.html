@@ -42,8 +42,8 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,5.6vw,4.4re
 .strike::after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:.08em;background:var(--stamp);transform:rotate(-3deg)}
 .lede{font-size:1.15rem;color:var(--ink-2);margin:0 0 14px;max-width:32em}
 .lede b{color:var(--ink)}
-.lede br.web{display:none}
-@media (min-width:901px){.lede br.web{display:inline}.copy .lede:first-of-type{max-width:none}}
+.lede br.web,.success br.web{display:none}
+@media (min-width:901px){.lede br.web,.success br.web{display:inline}.copy .lede:first-of-type{max-width:none}}
 .cta{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font:inherit;font-weight:700;font-size:1.08rem;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:17px 26px;cursor:pointer;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,background .18s}
 .cta:hover{background:var(--ink-2)}
 .cta:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
@@ -230,7 +230,7 @@ dialog{border:2px solid var(--ink)!important;box-shadow:8px 8px 0 var(--hi),0 30
         <p class="fine">Unsubscribe anytime.</p>
       </form>
     </div>
-    <div class="success" id="success" hidden><div class="anim" aria-hidden="true"><div class="env"><div class="env-back"></div><div class="env-flap"></div><div class="letter"><span class="lt-tag">Offer</span><b>Welcome on board! 🥳</b><i></i><i></i><i class="s"></i></div><div class="env-front"></div></div></div><h2>You're on the list!</h2><p>Here are your 40 free Claude prompts. We'll also email you the link, so check your inbox.</p><a class="cta alt get" href="https://dinmaaniugbo.com/40-claude-prompts" target="_blank" rel="noopener">Get your 40 prompts</a></div>
+    <div class="success" id="success" hidden><div class="anim" aria-hidden="true"><div class="env"><div class="env-back"></div><div class="env-flap"></div><div class="letter"><span class="lt-tag">Offer</span><b>Welcome on board! 🥳</b><i></i><i></i><i class="s"></i></div><div class="env-front"></div></div></div><h2>You're on the list!</h2><p>Here are your 40 free Claude prompts. We'll also email<br class="web"> you the link, so check your inbox.</p><a class="cta alt get" href="https://dinmaaniugbo.com/40-claude-prompts" target="_blank" rel="noopener">Get your 40 prompts</a></div>
   </div>
 </dialog>
 
