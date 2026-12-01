@@ -16,8 +16,10 @@ def inbox(no_cls="no", extra=""):
     out.append(extra + '</div>')
     return "\n  ".join(out)
 
+import base64
+PHOTO='data:image/jpeg;base64,'+base64.b64encode(open('dinma.jpg','rb').read()).decode()
 def build(name, h1, inbox_html, css="", js=""):
-    s = base.replace('<!--H1-->', h1).replace('<!--INBOX-->', inbox_html).replace('/*EXTRA_CSS*/', css).replace('<!--EXTRA_JS-->', js)
+    s = base.replace('PHOTO_SRC', PHOTO).replace('<!--H1-->', h1).replace('<!--INBOX-->', inbox_html).replace('/*EXTRA_CSS*/', css).replace('<!--EXTRA_JS-->', js)
     open(name,'w').write(s)
 
 # 1. Pattern + hover
@@ -43,11 +45,11 @@ body{background-color:var(--paper);background-image:radial-gradient(rgba(20,33,6
 """)
 
 # 2. Animated cards: rejected -> offer loop
-build('2-animated-cards.html', '<h1 class="three"><span class="ln">Stop getting <span class="strike">rejected</span></span> <span class="ln">and start</span> <span class="ln"><span class="mark">getting hired!</span></span></h1>', inbox(no_cls="rej"), css="""
+build('2-animated-cards.html', '<h1 class="three"><span class="ln">Stop getting</span> <span class="ln"><span class="strike">rejected</span> and start</span> <span class="ln"><span class="mark">getting hired!</span></span></h1>', inbox(no_cls="rej"), css="""
 /* V2: inbox plays the story on a loop: rejections arrive and get struck out, then the offer lands */
 @media (min-width:901px){
   .hero{grid-template-columns:1.25fr .75fr;gap:48px}
-  h1.three{font-size:clamp(2.6rem,4.6vw,3.9rem)}
+  h1.three{font-size:clamp(2.6rem,5vw,4.2rem)}
   h1.three .ln{display:block;white-space:nowrap}
 }
 .inbox{height:340px}
@@ -55,7 +57,8 @@ build('2-animated-cards.html', '<h1 class="three"><span class="ln">Stop getting 
 .inbox .m1{transform:rotate(-3deg) translate(-8px,-30px)}
 .inbox .m2{transform:rotate(2deg) translate(14px,-30px)}
 .inbox .m3{transform:rotate(-1.5deg) translateY(-30px)}
-.inbox .m4{transform:rotate(8deg) translateY(-60px) scale(1.1)}
+.inbox .m4{transform:rotate(4deg) translateY(-50px) scale(1.04)}
+.hero{overflow-x:clip}
 .inbox .m1.in{opacity:1;transform:rotate(-3deg) translateX(-8px)}
 .inbox .m2.in{opacity:1;transform:rotate(2deg) translateX(14px)}
 .inbox .m3.in{opacity:1;transform:rotate(-1.5deg)}
