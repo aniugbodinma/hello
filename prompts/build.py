@@ -4,14 +4,17 @@ HEROES = {
   <span class="tag">Free resource</span>
   <h1>40 Claude prompts to land a job paying <span class="mark">$10K–$300K</span></h1>
   <p class="lede">Find high-paying roles, fix your CV, get interviews, network smarter and negotiate stronger offers.</p>
-  <ol class="steps"><li><b>1</b>Pick a section</li><li><b>2</b>Copy a prompt</li><li><b>3</b>Replace the <span class="ph">[brackets]</span> with your details</li></ol>
+  <ol class="steps" aria-label="How to use"><li><b>1</b><span>Pick a section</span></li><li><b>2</b><span>Copy a prompt</span></li><li><b>3</b><span>Paste into Claude and replace the <span class="ph">[brackets]</span></span></li></ol>
 </section>''', '''
 .h1v{padding-block:40px 28px}
 .h1v h1{font-size:clamp(1.9rem,3.6vw,2.7rem);max-width:22ch;margin:14px 0 10px}
 .h1v .lede{font-size:1.05rem;margin-bottom:22px}
-.steps{list-style:none;padding:0;margin:0;display:flex;gap:10px;flex-wrap:wrap}
-.steps li{display:flex;align-items:center;gap:10px;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:9px 14px;font-size:14px;font-weight:500;color:var(--ink-2)}
-.steps b{width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.steps{list-style:none;padding:0;margin:0;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.steps li{display:flex;align-items:center;gap:8px;cursor:default}
+.steps li+li::before{content:"→";color:#B4BCD0;margin-right:6px}
+.steps b{font-family:var(--display);font-weight:800;font-size:15px;color:var(--ink);background:var(--hi);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none}
+.steps .ph{font-size:.85em}
+@media (max-width:640px){.steps{flex-direction:column;align-items:flex-start;gap:8px}.steps li+li::before{display:none}}
 '''),
 '2-split': ('''<section class="hero wrap h2v">
   <div>
