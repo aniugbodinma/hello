@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>40 Claude Prompts for High-Paying Jobs</title>
+<meta name="description" content="40 Claude prompts to help you find high-paying roles, improve your CV, get interviews, network smarter and negotiate stronger offers. By Dinma Aniugbo.">
+<meta property="og:title" content="40 Claude Prompts That Will Help You Secure a Job Paying $10K–$300K">
+<meta property="og:description" content="Copy any prompt or open it straight in Claude. By Dinma Aniugbo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Prompt library: same identity as the waitlist (navy ink, cool white, highlighter yellow). Sticky category bar, cards in two columns. */
+:root{--ink:#14213D;--ink-2:#2B3A5C;--paper:#F7F8FB;--sheet:#FFFFFF;--hi:#FFE14D;--hi-soft:#FFF6BF;--rule:#DCE1EC;--muted:#5D6887;--stamp:#D64545;--mint:#1F9D6B;
+--display:"Fraunces",Georgia,serif;--body:"DM Sans",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html,body{margin:0}html{scroll-padding-top:150px}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:rgba(247,248,251,.95)}
+/* header */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(247,248,251,.9);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--rule)}
+header{height:64px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.name{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.connect{position:relative}
+.connect-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:var(--sheet);border:1.5px solid var(--ink);border-radius:999px;padding:8px 15px;cursor:pointer;transition:background .2s,box-shadow .2s,transform .2s}
+.connect-btn:hover{background:var(--hi);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.connect-btn:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.chev{width:16px;height:16px;transition:transform .2s}.connect-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.menu{position:absolute;right:0;top:calc(100% + 10px);min-width:200px;list-style:none;margin:0;padding:6px;background:var(--sheet);border:1.5px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 var(--hi),0 18px 40px -16px rgba(20,33,61,.35)}
+.menu a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600}
+.menu a:hover,.menu a:focus-visible{background:var(--hi-soft);outline:none}
+.menu svg{width:20px;height:20px;flex:none}
+/* hero */
+.hero{padding-block:52px 36px}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);border:2px solid var(--mint);padding:4px 10px;border-radius:4px;transform:rotate(-2deg)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.06;letter-spacing:-.02em;margin:20px 0 16px;max-width:17ch;text-wrap:balance}
+.mark{background:linear-gradient(transparent 58%,var(--hi) 58%,var(--hi) 92%,transparent 92%);padding:0 .06em}
+.lede{font-size:1.15rem;color:var(--ink-2);max-width:40em;margin:0 0 28px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:900px}
+.how div{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.how b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px}
+.how p{margin:0;font-size:15px;color:var(--ink-2)}
+.ph{font-family:var(--mono);font-size:.88em;background:var(--hi-soft);color:var(--ink);border:1px dashed #E3C53A;border-radius:4px;padding:0 4px;white-space:nowrap}
+/* filter bar */
+.filters{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:30;background:rgba(247,248,251,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.filters .wrap{display:flex;gap:12px;align-items:center;padding-block:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:inherit;font-size:14px;font-weight:600;color:var(--ink-2);background:var(--sheet);border:1px solid var(--rule);border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:focus-visible{outline:3px solid var(--hi);outline-offset:1px}
+.chip .n{opacity:.6;font-weight:500;margin-left:4px}
+.search{flex:none;width:230px;position:relative}
+.search input{width:100%;font:inherit;font-size:15px;padding:9px 12px 9px 36px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink)}
+.search input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(255,225,77,.6)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+/* list */
+main{padding-block:28px 72px}
+.section-h{display:flex;align-items:baseline;gap:12px;margin:34px 0 16px}
+.section-h:first-child{margin-top:8px}
+.section-h h2{font-family:var(--display);font-weight:600;font-size:1.6rem;margin:0}
+.section-h span{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px;min-width:0;transition:border-color .2s,box-shadow .2s,transform .2s}
+.card:hover{border-color:#B9C1D6;box-shadow:0 14px 30px -18px rgba(20,33,61,.35);transform:translateY(-2px)}
+.card-top{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;font-family:var(--display);font-weight:800;font-size:1rem;width:38px;height:38px;border-radius:8px;background:var(--hi);display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.card h3{font-size:1.12rem;line-height:1.3;margin:2px 0 0;font-weight:700}
+.prompt{font-size:15px;color:var(--ink-2);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
+.prompt .lbl{display:block;font-weight:700;color:var(--ink);margin-top:10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:14px;border-radius:8px;padding:10px 14px;cursor:pointer;text-decoration:none;border:1.5px solid var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
+.btn svg{width:16px;height:16px}
+.btn.copy{background:var(--ink);color:#fff}
+.btn.copy:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--hi)}
+.btn.copy.done{background:var(--mint);border-color:var(--mint)}
+.btn.open{background:var(--sheet);color:var(--ink)}
+.btn.open:hover{background:var(--hi-soft)}
+.btn:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.empty{text-align:center;color:var(--muted);padding:48px 0}
+/* footer */
+.outro{background:var(--ink);color:#fff;border-radius:16px;padding:36px;margin-top:56px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.outro h2{font-family:var(--display);font-weight:600;font-size:1.7rem;margin:0 0 6px}
+.outro p{margin:0;color:#C9D1E4}
+.outro a{background:var(--hi);color:var(--ink);font-weight:700;text-decoration:none;padding:13px 20px;border-radius:8px;white-space:nowrap}
+.outro a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding-block:0 40px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translate(-50%,20px);background:var(--ink);color:#fff;font-weight:600;padding:12px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(20,33,61,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (min-width:861px){.chips{flex-wrap:wrap;overflow:visible}.filters .wrap{align-items:flex-start}html{scroll-padding-top:200px}}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.how{grid-template-columns:1fr}}
+@media (max-width:640px){.filters .wrap{flex-direction:column;align-items:stretch;gap:10px}.search{width:100%}html{scroll-padding-top:190px}.name{font-size:1.1rem}.connect-btn{font-size:14px;padding:7px 12px}.outro{padding:26px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><header>
+  <a class="name" href="#">Dinma Aniugbo</a>
+  <div class="connect">
+    <button class="connect-btn" id="connectBtn" aria-expanded="false" aria-controls="connectMenu">Connect with me <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <ul class="menu" id="connectMenu" hidden>
+      <li><a href="https://www.instagram.com/dinmaaniugbo/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram</a></li>
+    </ul>
+  </div>
+</header></div></div>
+
+<section class="hero wrap">
+  <span class="tag">Free resource</span>
+  <h1>40 Claude Prompts That Will Help You Secure a Job Paying <span class="mark">$10K–$300K</span></h1>
+  <p class="lede">Prompts for finding high-paying roles, improving your CV, getting interviews, networking smarter, and negotiating stronger offers.</p>
+  <div class="how" aria-label="How to use these prompts">
+    <div><b>1</b><p>Pick a section above the prompts to jump straight to it, or search for what you need.</p></div>
+    <div><b>2</b><p>Click <strong>Copy prompt</strong>, or <strong>Open in Claude</strong> to start straight away.</p></div>
+    <div><b>3</b><p>Replace the text in <span class="ph">[brackets]</span> with your own CV, LinkedIn, job description or offer details.</p></div>
+  </div>
+</section>
+
+<nav class="filters" aria-label="Prompt categories"><div class="wrap">
+  <div class="chips" id="chips"></div>
+  <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search prompts" aria-label="Search prompts"></label>
+</div></nav>
+
+<main class="wrap">
+  <div id="list"></div>
+  <p class="empty" id="empty" hidden>No prompts match that search. Try a different word, like “CV” or “salary”.</p>
+  <div class="outro">
+    <div><h2>Want more like this?</h2><p>I share job search strategies that helped me land offers in the US, Germany and the UK.</p></div>
+    <a href="https://www.instagram.com/dinmaaniugbo/" target="_blank" rel="noopener">Follow me on Instagram</a>
+  </div>
+</main>
+<footer>© 2026 Dinma Aniugbo</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>// The 40 prompts, grouped by category. Each input becomes a labelled [placeholder] block under the prompt.
+window.CATEGORIES = [
+ {id:"find", name:"Finding High-Paying Jobs"},
+ {id:"cv", name:"CV & Resume Optimisation"},
+ {id:"linkedin", name:"LinkedIn & Visibility"},
+ {id:"interview", name:"Interview Preparation"},
+ {id:"network", name:"Networking & Outreach"},
+ {id:"salary", name:"Salary Negotiation"},
+ {id:"global", name:"Global Career & Relocation"},
+ {id:"bonus", name:"Bonus Prompts"}
+];
+window.PROMPTS = [
+ {c:"find", t:"Identify Companies Paying Above Market", b:"Act as a global tech recruiter and compensation strategist. Based on my background below, identify companies that are known for paying above-market salaries for this role. Include remote-friendly companies, estimated salary ranges, hiring patterns, and why my experience would be attractive to them.", i:[["My background","Paste background"]]},
+ {c:"find", t:"Find Remote Global Roles", b:"I want to find remote jobs paying in USD, GBP, or EUR that match my experience. Based on my background below, generate a list of job titles, keywords, and companies I should search for across LinkedIn, Wellfound, Otta, and remote job boards.", i:[["Background","Paste background"]]},
+ {c:"find", t:"Discover Hidden Opportunities", b:"Act as a career strategist. Based on my experience below, identify hidden opportunities I may be overlooking including industries, job titles, adjacent roles, startups, consulting opportunities, and international roles.", i:[["Background","Paste background"]]},
+ {c:"find", t:"Find Visa Sponsorship Companies", b:"Generate a list of companies in [country] that sponsor visas for professionals with my background. Include companies known for hiring international talent, relocation support, and remote-to-relocation pathways.", i:[["Background","Paste background"]]},
+ {c:"find", t:"Match Transferable Skills", b:"Based on my experience below, identify transferable skills that could help me transition into higher-paying roles or industries. Suggest specific job titles and explain why I would still be competitive.", i:[["Background","Paste background"]]},
+ {c:"find", t:"Find Recruiters Hiring Aggressively", b:"Act as a recruiter sourcing expert. Help me identify the type of recruiters, hiring managers, companies, and search keywords most likely to lead to interviews quickly based on my background.", i:[["Background","Paste background"]]},
+ {c:"cv", t:"Rewrite My CV Like a Top Candidate", b:"Rewrite my resume bullets to sound results-driven, senior, and high-impact without exaggerating my experience. Make the language concise, confident, and recruiter-friendly.", i:[["Resume","Paste CV"]]},
+ {c:"cv", t:"Quantify My Impact", b:"Review my experience below and help me quantify my achievements using measurable business outcomes, metrics, growth indicators, and performance improvements recruiters care about.", i:[["Experience","Paste experience"]]},
+ {c:"cv", t:"ATS Optimisation", b:"Optimise my resume for ATS systems for the following role. Identify missing keywords, weak phrasing, and areas where my experience can better align with the job description.", i:[["Resume","Paste resume"],["Job Description","Paste JD"]]},
+ {c:"cv", t:"Tailor CV to Specific Roles", b:"Tailor my resume specifically for this role while keeping it honest and aligned with my real experience. Emphasise the most relevant achievements and skills.", i:[["Resume","Paste resume"],["Job Description","Paste JD"]]},
+ {c:"cv", t:"Turn Responsibilities Into Achievements", b:"Transform these job responsibilities into compelling achievement-focused resume bullets that sound strategic and impactful.", i:[["Responsibilities","Paste responsibilities"]]},
+ {c:"linkedin", t:"Optimise My LinkedIn Headline", b:"Rewrite my LinkedIn headline to attract recruiters for high-paying global opportunities. Make it clear, keyword-rich, credible, and compelling.", i:[["Current role/background","Paste background"]]},
+ {c:"linkedin", t:"Improve My About Section", b:"Rewrite my LinkedIn About section to position me as a strong candidate for senior global opportunities. Make it human, confident, and achievement-focused without sounding robotic.", i:[["Background","Paste background"]]},
+ {c:"linkedin", t:"Write LinkedIn Posts That Attract Recruiters", b:"Generate 10 LinkedIn post ideas that position me as credible, experienced, and valuable in my field while increasing recruiter visibility.", i:[["Background","Paste background"]]},
+ {c:"linkedin", t:"Position Me as Senior", b:"Review my experience and explain how I can position myself as a more senior candidate through storytelling, achievements, leadership signals, and communication.", i:[["Background","Paste background"]]},
+ {c:"linkedin", t:"Improve LinkedIn Searchability", b:"Help me optimise my LinkedIn profile for recruiter search by identifying important keywords, skills, titles, and phrases I should include.", i:[["Target role","Insert role"],["Background","Paste background"]]},
+ {c:"interview", t:"Mock Interview Practice", b:"Act as a hiring manager interviewing me for this role. Ask me realistic interview questions one at a time and critique my answers honestly.", i:[["Role","Insert role"],["Job Description","Paste JD"]]},
+ {c:"interview", t:"Build Strong Behavioural Stories", b:"Help me turn my experiences into strong behavioural interview stories using the STAR framework. Focus on leadership, problem-solving, collaboration, and impact.", i:[["Experience","Paste experience"]]},
+ {c:"interview", t:"Salary Expectation Responses", b:"Help me answer salary expectation questions confidently without underselling myself. Generate multiple versions depending on the interview stage.", i:[["Target role","Insert role"],["Current situation","Explain"]]},
+ {c:"interview", t:"Build Interview Confidence", b:"I struggle with confidence during interviews. Help me prepare mentally and strategically for interviews by identifying common mistakes, reframing my mindset, and improving my communication.", i:[["Background","Paste background"]]},
+ {c:"interview", t:"Tell Me About Yourself", b:"Help me craft a strong and memorable answer to “Tell me about yourself” for this role. Make it concise, confident, and relevant to the company.", i:[["Background","Paste background"],["Role","Insert role"]]},
+ {c:"network", t:"Recruiter Outreach Messages", b:"Write a concise LinkedIn message to a recruiter expressing interest in a role while positioning me as a strong candidate without sounding desperate.", i:[["Background","Paste background"],["Role","Insert role"]]},
+ {c:"network", t:"Referral Requests", b:"Write a warm and professional message asking for a referral from someone working at my target company.", i:[["Background","Paste background"],["Role","Insert role"]]},
+ {c:"network", t:"Cold Networking Messages", b:"Write a networking message that helps me build meaningful professional relationships without immediately asking for a job.", i:[["Context","Insert context"]]},
+ {c:"network", t:"Follow-Up Messages", b:"Write a professional follow-up message after an interview that reinforces my interest and highlights why I’m a strong fit.", i:[["Interview details","Insert details"]]},
+ {c:"network", t:"Coffee Chat Requests", b:"Help me write a thoughtful coffee chat request that makes industry professionals more likely to respond positively.", i:[["Context","Insert context"]]},
+ {c:"salary", t:"Negotiate a Better Offer", b:"Help me negotiate a higher salary confidently while maintaining a positive relationship with the recruiter. Generate scripts for email and live conversation.", i:[["Offer","Insert details"]]},
+ {c:"salary", t:"Respond to Low Offers", b:"Help me professionally respond to a low offer without sounding emotional or defensive. Suggest ways to anchor higher confidently.", i:[["Offer","Insert details"]]},
+ {c:"salary", t:"Avoid Salary Traps", b:"Identify mistakes candidates make during salary negotiation that reduce their earning potential and explain how I can avoid them.", i:[["Context","Insert context"]]},
+ {c:"salary", t:"Counteroffer Scripts", b:"Write a confident counteroffer response that positions my request professionally using market value, impact, and role expectations.", i:[["Offer","Insert details"]]},
+ {c:"salary", t:"Negotiate Relocation, Equity & Benefits", b:"Help me negotiate beyond base salary including relocation support, equity, bonuses, visa support, learning budget, and flexibility.", i:[["Offer","Insert details"]]},
+ {c:"global", t:"Find Visa-Friendly Companies", b:"Generate a list of companies hiring international talent in [country] for my background. Include companies known for relocation support and sponsorship.", i:[["Background","Paste background"]]},
+ {c:"global", t:"Position Myself for Relocation", b:"Help me position my experience strategically for international opportunities so recruiters see me as worth relocating.", i:[["Background","Paste background"]]},
+ {c:"global", t:"Improve International Applications", b:"Review my application strategy for global roles and identify what might reduce my chances of getting interviews internationally.", i:[["Background","Paste background"]]},
+ {c:"global", t:"Communicate Transferable Experience", b:"Help me communicate my experience in a way that feels globally competitive even if my background is from a different country or industry.", i:[["Experience","Paste experience"]]},
+ {c:"global", t:"Country-Specific CV Optimisation", b:"Optimise my resume for jobs in [country]. Explain formatting, tone, keywords, and cultural expectations recruiters in that market prefer.", i:[["Target country","Insert country"],["Resume","Paste resume"]]},
+ {c:"bonus", t:"Find My Competitive Advantage", b:"Based on my experience, identify what makes me stand out compared to other candidates applying for similar roles.", i:[["Background","Paste background"]]},
+ {c:"bonus", t:"Improve My Personal Brand", b:"Help me position myself online as someone recruiters perceive as credible, experienced, and valuable.", i:[["Background","Paste background"]]},
+ {c:"bonus", t:"Create a 30-Day Job Search Strategy", b:"Create a realistic 30-day strategy to help me secure interviews for high-paying roles based on my experience and career goals.", i:[["Background","Paste background"]]},
+ {c:"bonus", t:"Diagnose Why I’m Not Getting Interviews", b:"Review my background and identify possible reasons I’m struggling to get interviews. Be brutally honest and strategic.", i:[["Resume","Paste resume"],["LinkedIn","Paste LinkedIn summary"],["Target roles","Insert roles"]]}
+];
+</script>
+<script>
+(function(){
+  var C = window.CATEGORIES, P = window.PROMPTS;
+  var list = document.getElementById("list"), chips = document.getElementById("chips"), q = document.getElementById("q"), empty = document.getElementById("empty"), toast = document.getElementById("toast");
+
+  function fullText(p){ return p.b + "\n\n" + p.i.map(function(x){ return x[0] + ":\n[" + x[1] + "]"; }).join("\n\n"); }
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function mark(s){ return esc(s).replace(/\[([^\]]+)\]/g, '<span class="ph">[$1]</span>'); }
+
+  var COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  var OPEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // chips
+  function chip(id, label, n){ var b = document.createElement("button"); b.className = "chip"; b.dataset.id = id; b.setAttribute("aria-pressed", id === "all" ? "true" : "false"); b.innerHTML = esc(label) + '<span class="n">' + n + '</span>'; return b; }
+  chips.appendChild(chip("all", "All", P.length));
+  C.forEach(function(c){ chips.appendChild(chip(c.id, c.name, P.filter(function(p){ return p.c === c.id; }).length)); });
+  // Clicking a section jumps straight to it; the highlighted chip follows your scroll position.
+  function setActive(id){ chips.querySelectorAll(".chip").forEach(function(x){ var on = x.dataset.id === id; x.setAttribute("aria-pressed", on ? "true" : "false"); if (on && x.scrollIntoView) { var r = x.getBoundingClientRect(), cr = chips.getBoundingClientRect(); if (r.left < cr.left || r.right > cr.right) chips.scrollTo({left: x.offsetLeft - 8, behavior: "smooth"}); } }); }
+  var jumping = false;
+  chips.addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if (!b) return;
+    if (q.value) { q.value = ""; render(); }
+    var id = b.dataset.id; setActive(id); jumping = true; setTimeout(function(){ jumping = false; }, 1400);
+    if (id === "all") { window.scrollTo({top: document.querySelector(".filters").offsetTop - 64, behavior: "smooth"}); return; }
+    var el = document.getElementById(id); if (el) el.scrollIntoView({behavior: "smooth", block: "start"});
+    if (history.replaceState) history.replaceState(null, "", "#" + id);
+  });
+  window.addEventListener("scroll", function(){
+    if (jumping) return;
+    var line = document.querySelector(".filters").getBoundingClientRect().bottom + 60, cur = "all";
+    C.forEach(function(c){ var el = document.getElementById(c.id); if (el && el.getBoundingClientRect().top <= line) cur = c.id; });
+    var last = chips.querySelector('.chip[aria-pressed="true"]'); if (!last || last.dataset.id !== cur) setActive(cur);
+  }, {passive: true});
+
+  function render(){
+    var term = q.value.trim().toLowerCase(), html = "", shown = 0;
+    C.forEach(function(c){
+      var items = P.map(function(p, idx){ return {p:p, n:idx+1}; }).filter(function(o){ return o.p.c === c.id && (!term || (o.p.t + " " + fullText(o.p)).toLowerCase().indexOf(term) > -1); });
+      if (!items.length) return;
+      shown += items.length;
+      html += '<div class="section-h" id="' + c.id + '"><h2>' + esc(c.name) + '</h2><span>' + items.length + ' prompt' + (items.length === 1 ? '' : 's') + '</span></div><div class="grid">';
+      items.forEach(function(o){
+        var p = o.p, body = mark(p.b) + "\n" + p.i.map(function(x){ return '<span class="lbl">' + esc(x[0]) + ':</span>' + mark("[" + x[1] + "]"); }).join("");
+        html += '<article class="card"><div class="card-top"><span class="num">' + o.n + '</span><h3>' + esc(p.t) + '</h3></div>' +
+          '<p class="prompt">' + body + '</p>' +
+          '<div class="actions"><button class="btn copy" data-n="' + (o.n-1) + '">' + COPY + '<span>Copy prompt</span></button>' +
+          '<a class="btn open" target="_blank" rel="noopener" href="https://claude.ai/new?q=' + encodeURIComponent(fullText(p)) + '">' + OPEN + 'Open in Claude</a></div></article>';
+      });
+      html += '</div>';
+    });
+    list.innerHTML = html; empty.hidden = shown > 0;
+  }
+
+  function showToast(msg){ toast.textContent = msg; toast.classList.add("show"); clearTimeout(showToast.t); showToast.t = setTimeout(function(){ toast.classList.remove("show"); }, 2200); }
+  function fallbackCopy(text){ var t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly",""); t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand("copy"); } catch(e){} document.body.removeChild(t); return ok; }
+  list.addEventListener("click", function(e){
+    var b = e.target.closest(".btn.copy"); if (!b) return;
+    var text = fullText(P[+b.dataset.n]);
+    function done(){ b.classList.add("done"); b.querySelector("span").textContent = "Copied!"; showToast("Prompt copied. Paste it into Claude and fill in the [brackets]."); setTimeout(function(){ b.classList.remove("done"); b.querySelector("span").textContent = "Copy prompt"; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ if (fallbackCopy(text)) done(); else showToast("Couldn't copy. Select the prompt text and copy it manually."); });
+    else if (fallbackCopy(text)) done(); else showToast("Couldn't copy. Select the prompt text and copy it manually.");
+  });
+  q.addEventListener("input", render);
+  render();
+  if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function(){ t.scrollIntoView(); setActive(t.id); }, 50); }
+
+  // connect menu
+  var btn = document.getElementById("connectBtn"), menu = document.getElementById("connectMenu");
+  function set(open){ menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); }
+  btn.addEventListener("click", function(e){ e.stopPropagation(); set(menu.hidden); if (!menu.hidden) menu.querySelector("a").focus(); });
+  document.addEventListener("click", function(e){ if (!menu.hidden && !menu.contains(e.target)) set(false); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !menu.hidden){ set(false); btn.focus(); } });
+})();
+</script>
+</body>
+</html>

@@ -19,7 +19,7 @@ def inbox(no_cls="no", extra=""):
 import base64
 PHOTO='data:image/jpeg;base64,'+base64.b64encode(open('dinma.jpg','rb').read()).decode()
 def build(name, h1, inbox_html, css="", js=""):
-    s = base.replace('PHOTO_SRC', PHOTO).replace('<!--H1-->', h1).replace('<!--INBOX-->', inbox_html).replace('/*EXTRA_CSS*/', css).replace('<!--EXTRA_JS-->', js)
+    s = base.replace('PHOTO_SRC', PHOTO).replace('PROMPTS_URL','https://claude-job-prompts.broken-dawn-d99a.workers.dev').replace('SOCIAL_INSTAGRAM','https://www.instagram.com/dinmaaniugbo/').replace('<!--H1-->', h1).replace('<!--INBOX-->', inbox_html).replace('/*EXTRA_CSS*/', css).replace('<!--EXTRA_JS-->', js)
     open(name,'w').write(s)
 
 # 1. Pattern + hover
