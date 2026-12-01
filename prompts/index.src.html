@@ -68,8 +68,10 @@ main{padding-block:28px 72px}
 .num{flex:none;font-family:var(--display);font-weight:800;font-size:.95rem;width:32px;height:32px;border-radius:8px;background:var(--hi);display:grid;place-items:center;font-variant-numeric:tabular-nums}
 .card h3{font-size:1.05rem;line-height:1.3;margin:5px 0 0;font-weight:700}
 .prompt{font-size:15px;line-height:1.6;color:var(--ink-2);margin:0;overflow-wrap:anywhere;flex:1}
-.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px dashed var(--rule);padding-top:14px}
-.needs{font-size:13px;color:var(--muted)}.needs b{color:var(--ink-2);font-weight:600}
+.card-foot{display:flex;align-items:center;justify-content:flex-end;gap:12px;border-top:1px dashed var(--rule);padding-top:14px}
+.inputs{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.inp{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.inp .lbl{font-weight:700;color:var(--ink)}
 .prompt .lbl{display:block;font-weight:700;color:var(--ink);margin-top:10px}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:14px;border-radius:8px;padding:10px 14px;cursor:pointer;text-decoration:none;border:2px solid var(--ink);box-shadow:none;transition:transform .15s,box-shadow .15s,background .15s}
@@ -103,7 +105,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-block:0 40px}
   <div class="connect">
     <button class="connect-btn" id="connectBtn" aria-expanded="false" aria-controls="connectMenu">Connect with me <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <ul class="menu" id="connectMenu" hidden>
+      <li><a href="SOCIAL_LINKEDIN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 10v6.5M7.5 7.3v.2M11 16.5V10m0 3c0-1.8 1-3 2.6-3 1.5 0 2.4 1 2.4 3v3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>LinkedIn</a></li>
       <li><a href="SOCIAL_INSTAGRAM" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram</a></li>
+      <li><a href="SOCIAL_TIKTOK" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.3 5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>TikTok</a></li>
     </ul>
   </div>
 </header></div></div>
@@ -143,6 +147,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-block:0 40px}
   function chip(id, label, n){ var b = document.createElement("button"); b.className = "chip"; b.dataset.id = id; b.setAttribute("aria-pressed", id === "all" ? "true" : "false"); b.innerHTML = esc(label) + '<span class="n">' + n + '</span>'; return b; }
   chips.appendChild(chip("all", "All", P.length));
   C.forEach(function(c){ chips.appendChild(chip(c.id, c.name, P.filter(function(p){ return p.c === c.id; }).length)); });
+  function sectionTop(el){ var f = document.querySelector(".filters"), hdr = document.querySelector(".topbar"); return el.getBoundingClientRect().top + window.scrollY - (hdr.offsetHeight + f.offsetHeight) - 12; }
   // Clicking a section jumps straight to it; the highlighted chip follows your scroll position.
   function setActive(id){ chips.querySelectorAll(".chip").forEach(function(x){ var on = x.dataset.id === id; x.setAttribute("aria-pressed", on ? "true" : "false"); if (on && x.scrollIntoView) { var r = x.getBoundingClientRect(), cr = chips.getBoundingClientRect(); if (r.left < cr.left || r.right > cr.right) chips.scrollTo({left: x.offsetLeft - 8, behavior: "smooth"}); } }); }
   var jumping = false;
@@ -151,7 +156,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-block:0 40px}
     if (q.value) { q.value = ""; render(); }
     var id = b.dataset.id; setActive(id); jumping = true; setTimeout(function(){ jumping = false; }, 1400);
     if (id === "all") { window.scrollTo({top: document.querySelector(".filters").offsetTop - 64, behavior: "smooth"}); return; }
-    var el = document.getElementById(id); if (el) el.scrollIntoView({behavior: "smooth", block: "start"});
+    var el = document.getElementById(id); if (el) window.scrollTo({top: sectionTop(el), behavior: "smooth"});
     if (history.replaceState) history.replaceState(null, "", "#" + id);
   });
   window.addEventListener("scroll", function(){
@@ -169,10 +174,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-block:0 40px}
       shown += items.length;
       html += '<div class="section-h" id="' + c.id + '"><h2>' + esc(c.name) + '</h2><span>' + items.length + ' prompt' + (items.length === 1 ? '' : 's') + '</span></div><div class="grid">';
       items.forEach(function(o){
-        var p = o.p, needs = p.i.map(function(x){ return '<b>' + esc(x[0]) + '</b>'; }).join(", ");
+        var p = o.p, inputs = p.i.map(function(x){ return '<div class="inp"><span class="lbl">' + esc(x[0]) + ':</span> ' + mark("[" + x[1] + "]") + '</div>'; }).join("");
         html += '<article class="card"><div class="card-top"><span class="num">' + o.n + '</span><h3>' + esc(p.t) + '</h3></div>' +
           '<p class="prompt">' + mark(p.b) + '</p>' +
-          '<div class="card-foot"><span class="needs">You\'ll add: ' + needs + '</span><button class="btn copy" data-n="' + (o.n-1) + '">' + COPY + '<span>Copy prompt</span></button></div></article>';
+          '<div class="inputs">' + inputs + '</div>' +
+          '<div class="card-foot"><button class="btn copy" data-n="' + (o.n-1) + '">' + COPY + '<span>Copy prompt</span></button></div></article>';
       });
       html += '</div>';
     });
@@ -190,7 +196,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-block:0 40px}
   });
   q.addEventListener("input", render);
   render();
-  if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function(){ t.scrollIntoView(); setActive(t.id); }, 50); }
+  if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function(){ window.scrollTo(0, sectionTop(t)); setActive(t.id); }, 50); }
 
   // connect menu
   var btn = document.getElementById("connectBtn"), menu = document.getElementById("connectMenu");
