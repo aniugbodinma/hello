@@ -106,6 +106,7 @@ form button:hover{background:var(--ink-2)}form button:focus-visible{outline:3px 
 @media (prefers-reduced-motion:reduce){.success *,.success *::before,.success *::after{animation-duration:.01s!important;animation-delay:0s!important}}
 /*ANIM_CSS*/.success .get{margin-top:20px}.success .big{font-size:2.4rem}.success h2{margin-top:6px}.success p{color:var(--muted);margin:0}
 @media (max-width:900px){.hero{grid-template-columns:1fr;gap:48px;padding-block:32px 72px}.story .grid{grid-template-columns:1fr;gap:40px}.photo{max-width:300px;margin:0 auto}}
+@media (max-width:640px){.story h2.story-h{font-size:min(1.75rem,6.6vw)}.story-h .sl{display:block;white-space:nowrap}}
 @media (max-width:520px){.name{font-size:1.15rem}.connect-btn{font-size:14px;padding:8px 13px}form,.helps{grid-template-columns:1fr}.inbox{height:330px}.modal{padding:26px 20px 22px}.cta{width:100%;justify-content:center}}
 /*EXTRA_CSS*/
 </style>
@@ -135,7 +136,7 @@ form button:hover{background:var(--ink-2)}form button:focus-visible{outline:3px 
 <section class="story"><div class="wrap grid">
   <div class="photo"><img src="PHOTO_SRC" alt="Dinma Aniugbo sitting on a stool holding a laptop" width="800" height="1000" loading="lazy"></div>
   <div>
-    <h2>I know how frustrating <span style="white-space:nowrap">job hunting</span> can be because I've been there too.</h2>
+    <h2 class="story-h"><span class="sl">I know how frustrating</span> <span class="sl">job hunting can be because</span> <span class="sl">I've been there too.</span></h2>
     <p>Back in 2021, I got over 100 job rejections, and it left me feeling defeated.</p>
     <p>But after changing my job search strategy, I've landed job offers across the US, Germany and the UK. These same strategies have also helped others get hired.</p>
     <p>Now, I'm bringing everything I've learnt together to help you:</p>
