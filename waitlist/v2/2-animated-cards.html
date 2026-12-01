@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stop Getting Rejected — Join the Waitlist</title>
+<meta name="description" content="You've rewritten your CV countless times and applied to hundreds of jobs. It's time to change your strategy. Join the waitlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Offer Letter v2: navy ink on cool white, highlighter yellow. Hero = copy + CTA | inbox stack. Story = photo | text. */
+:root{--ink:#14213D;--ink-2:#2B3A5C;--paper:#F7F8FB;--sheet:#FFFFFF;--hi:#FFE14D;--rule:#DCE1EC;--muted:#5D6887;--stamp:#D64545;--mint:#1F9D6B;
+--display:"Fraunces",Georgia,serif;--body:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header{padding-block:calc(env(safe-area-inset-top,0px) + 22px) 0;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.mono{font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-block:48px 88px}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--stamp);border:2px solid var(--stamp);padding:4px 10px;border-radius:4px;transform:rotate(-2deg)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,5.6vw,4.4rem);line-height:1.04;letter-spacing:-.02em;margin:22px 0 22px;text-wrap:balance}
+.mark{background:linear-gradient(transparent 58%,var(--hi) 58%,var(--hi) 92%,transparent 92%);padding:0 .08em}
+.strike{position:relative;display:inline-block;color:var(--muted);font-weight:600}
+.strike::after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:.08em;background:var(--stamp);transform:rotate(-3deg)}
+.lede{font-size:1.15rem;color:var(--ink-2);margin:0 0 14px;max-width:32em}
+.lede b{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font:inherit;font-weight:700;font-size:1.08rem;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:17px 26px;cursor:pointer;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,background .18s}
+.cta:hover{background:var(--ink-2)}
+.cta:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+.cta.alt{background:var(--hi);color:var(--ink)}
+.cta-note{font-size:14px;color:var(--muted);margin:12px 0 0}
+/* inbox stack */
+.inbox{position:relative;height:340px;max-width:480px;width:100%;justify-self:center}
+.mail{position:absolute;left:0;right:0;background:var(--sheet);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:16px 18px;box-shadow:0 14px 30px -14px rgba(20,33,61,.35)}
+.mail .from{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:5px}
+.mail .subj{font-weight:700;font-size:15px;margin-bottom:3px}
+.mail .body{font-size:14px;color:var(--muted)}
+.mail.no{background:#EEF1F7}
+.mail.no .subj{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--stamp);text-decoration-thickness:2px}
+.mail.no .body{color:#8A93AE}
+.m1{top:0;transform:rotate(-3deg) translateX(-8px)}
+.m2{top:66px;transform:rotate(2deg) translateX(14px)}
+.m3{top:132px;transform:rotate(-1.5deg)}
+.m4{top:204px;transform:rotate(1.5deg);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--hi),0 18px 36px -14px rgba(20,33,61,.4)}
+.badge{display:inline-block;background:var(--hi);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;margin-bottom:8px}
+/* story */
+.story{background:var(--sheet);border-top:1px solid var(--rule);padding-block:88px}
+.story .grid{display:grid;grid-template-columns:340px 1fr;gap:64px;align-items:center}
+.photo{position:relative;aspect-ratio:4/5;max-width:100%;border-radius:10px;background:repeating-linear-gradient(135deg,#EEF1F7 0 14px,#E6EAF3 14px 28px);border:1px solid var(--rule);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:14px;transform:rotate(-2deg);box-shadow:10px 10px 0 var(--hi)}
+.photo span{background:var(--sheet);padding:8px 14px;border-radius:6px;border:1px dashed var(--rule)}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.story h2{font-family:var(--display);font-weight:600;font-size:clamp(1.8rem,3.4vw,2.5rem);line-height:1.15;margin:0 0 24px;text-wrap:balance}
+.story p{font-size:1.13rem;margin:0 0 16px;color:var(--ink-2)}
+.helps{list-style:none;padding:0;margin:6px 0 28px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.helps li{display:flex;gap:10px;align-items:center;border:1px solid var(--rule);border-radius:8px;padding:12px 14px;font-weight:500;background:var(--paper)}
+.helps li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--hi);display:grid;place-items:center;font-size:12px;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:13px;padding-block:28px 40px;background:var(--sheet)}
+/* modal */
+dialog{border:0;padding:0;border-radius:14px;width:min(460px,calc(100vw - 32px));background:var(--sheet);color:var(--ink);box-shadow:0 30px 80px -20px rgba(20,33,61,.5)}
+dialog::backdrop{background:rgba(20,33,61,.55);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .25s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:translateY(12px) scale(.97);opacity:0}}
+.modal{padding:30px 28px 26px;position:relative}
+.close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font-size:20px;cursor:pointer;line-height:1}
+.close:focus-visible{outline:2px solid var(--ink)}
+.modal h2{font-family:var(--display);font-weight:800;font-size:1.9rem;margin:0 0 6px}
+.modal .sub{margin:0 0 20px;color:var(--muted)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}.full{grid-column:1/-1}
+label{font-size:13px;font-weight:500;color:var(--muted)}
+input{font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
+input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(255,225,77,.6)}
+form button{grid-column:1/-1;margin-top:6px;font:inherit;font-weight:700;font-size:1.05rem;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:15px;cursor:pointer}
+form button:hover{background:var(--ink-2)}form button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}form button[disabled]{opacity:.7}
+.fine{grid-column:1/-1;font-size:13px;color:var(--muted);margin:0;text-align:center}
+.error{grid-column:1/-1;color:var(--stamp);font-size:14px;margin:0}
+.success{text-align:center;padding:10px 0}.success .big{font-size:2.4rem}.success h2{margin-top:6px}.success p{color:var(--muted);margin:0}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:48px;padding-block:32px 72px}.story .grid{grid-template-columns:1fr;gap:40px}.photo{max-width:300px;margin:0 auto}}
+@media (max-width:520px){form,.helps{grid-template-columns:1fr}.inbox{height:330px}.modal{padding:26px 20px 22px}.cta{width:100%;justify-content:center}}
+
+/* V2: inbox plays the story on a loop: rejections arrive and get struck out, then the offer lands */
+.inbox{height:380px}
+.inbox .mail{opacity:0;transition:opacity .4s,transform .55s cubic-bezier(.2,.9,.3,1.25),background .4s}
+.inbox .m1{transform:rotate(-3deg) translate(-8px,-30px)}
+.inbox .m2{transform:rotate(2deg) translate(14px,-30px)}
+.inbox .m3{transform:rotate(-1.5deg) translateY(-30px)}
+.inbox .m4{transform:rotate(8deg) translateY(-60px) scale(1.1)}
+.inbox .m1.in{opacity:1;transform:rotate(-3deg) translateX(-8px)}
+.inbox .m2.in{opacity:1;transform:rotate(2deg) translateX(14px)}
+.inbox .m3.in{opacity:1;transform:rotate(-1.5deg)}
+.inbox .m4.in{opacity:1;transform:rotate(1.5deg)}
+.rej .subj{background:linear-gradient(var(--stamp),var(--stamp)) no-repeat 0 58%/0% 2px;transition:background-size .5s ease,color .4s;display:inline}
+.rej.x{background:#EEF1F7}
+.rej.x .subj{background-size:100% 2px;color:var(--muted)}
+.rej.x .body{color:#8A93AE}
+.rej::after{content:"Rejected";position:absolute;right:16px;bottom:12px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--stamp);border:1.5px solid var(--stamp);border-radius:4px;padding:2px 6px;opacity:0;transform:scale(1.6) rotate(-8deg);transition:opacity .25s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.rej.x::after{opacity:.85;transform:scale(1) rotate(-8deg)}
+.m4.in{animation:glow 1.6s .5s ease-out}
+@keyframes glow{0%{box-shadow:6px 6px 0 var(--hi),0 0 0 0 rgba(255,225,77,.9)}100%{box-shadow:6px 6px 0 var(--hi),0 0 0 22px rgba(255,225,77,0)}}
+.inbox.out .mail{opacity:0!important;transition:opacity .5s}
+.counter{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.counter .r{color:var(--stamp);font-weight:700}.counter .o{color:var(--mint);font-weight:700}
+
+</style>
+</head>
+<body>
+<div class="wrap"><header><span class="mono">Rejected → Hired</span><span>Waitlist now open</span></header></div>
+<main class="wrap hero">
+  <div class="copy">
+    <span class="tag">Coming soon</span>
+    <h1>Stop getting <span class="strike">rejected</span> and start <span class="mark">getting hired!</span></h1>
+    <p class="lede">You've rewritten your CV countless times, applied to hundreds of jobs and you're still not getting hired.</p>
+    <p class="lede"><b>It's time to change your strategy, and I'm launching something just for that.</b></p>
+    <button class="cta" data-open>Join the waitlist <span aria-hidden="true">→</span></button>
+    <p class="cta-note">Free to join · Be the first to know when it launches</p>
+  </div>
+  <div class="inbox" id="inbox" aria-hidden="true">
+  <div class="mail rej m1"><div class="from"><span>Talent Team</span><span>Mon</span></div><div class="subj">Update on your application</div><div class="body">Unfortunately, we've decided to move forward with other candidates…</div></div>
+  <div class="mail rej m2"><div class="from"><span>Recruiting</span><span>Wed</span></div><div class="subj">Thank you for your interest</div><div class="body">After careful consideration, we will not be progressing…</div></div>
+  <div class="mail rej m3"><div class="from"><span>Hiring Manager</span><span>Fri</span></div><div class="subj">Your application status</div><div class="body">We regret to inform you that the position has been filled…</div></div>
+  <div class="mail m4"><span class="badge">New</span><div class="from"><span>People Team</span><span>Today</span></div><div class="subj">We're pleased to offer you the role 🎉</div><div class="body">Congratulations! We'd love for you to join the team…</div></div>
+  <div class="counter" id="counter">0 rejections → 0 offers</div></div>
+</main>
+<section class="story"><div class="wrap grid">
+  <div class="photo"><span>Your photo goes here</span></div>
+  <div>
+    <h2>I know how frustrating job hunting can be because I've been there too.</h2>
+    <p>Back in 2021, I got over 100 job rejections, and it left me feeling defeated.</p>
+    <p>But after changing my job search strategy, I've landed job offers across the US, Germany and the UK. These same strategies have also helped others get hired.</p>
+    <p>Now, I'm bringing everything I've learnt together to help you:</p>
+    <ul class="helps"><li>Find the right jobs</li><li>Get noticed by recruiters</li><li>Ace your interviews</li><li>Land the job you want</li></ul>
+    <p><b>Join the waitlist to be the first to know when it launches.</b></p>
+    <button class="cta alt" data-open>Join the waitlist <span aria-hidden="true">→</span></button>
+  </div>
+</div></section>
+<footer>© 2026 Dinma Aniugbo</footer>
+
+<dialog id="modal" aria-labelledby="mtitle">
+  <div class="modal">
+    <button class="close" data-close aria-label="Close">×</button>
+    <div id="formwrap">
+      <h2 id="mtitle">Join the waitlist</h2>
+      <p class="sub">Be the first to know when it launches.</p>
+      <form id="waitlist" novalidate>
+        <div class="field"><label for="first_name">First name</label><input id="first_name" name="first_name" placeholder="First name" autocomplete="given-name" required></div>
+        <div class="field"><label for="last_name">Last name</label><input id="last_name" name="last_name" placeholder="Last name" autocomplete="family-name" required></div>
+        <div class="field full"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+        <p class="error" id="error" hidden></p>
+        <button type="submit">Join the waitlist</button>
+        <p class="fine">Unsubscribe anytime.</p>
+      </form>
+    </div>
+    <div class="success" id="success" hidden><div class="big">🎉</div><h2>You're on the list!</h2><p>Check your inbox. You may need to confirm your email so you don't miss the launch.</p></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  // Signups go to the Kit "Get Hired Waitlist" form.
+  var KIT_FORM_ID = "10265939";
+  var dlg = document.getElementById("modal"), form = document.getElementById("waitlist");
+  var btn = form.querySelector("button[type=submit]"), err = document.getElementById("error");
+  document.querySelectorAll("[data-open]").forEach(function(b){ b.addEventListener("click", function(){ dlg.showModal(); setTimeout(function(){ if(!form.closest("[hidden]")) form.first_name.focus(); }, 50); }); });
+  dlg.querySelector("[data-close]").addEventListener("click", function(){ dlg.close(); });
+  dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+  function show(m){ err.textContent = m; err.hidden = false; }
+  form.addEventListener("submit", function(e){
+    e.preventDefault(); err.hidden = true;
+    var f = form.first_name.value.trim(), l = form.last_name.value.trim(), m = form.email.value.trim();
+    if (!f || !l) return show("Please add your first and last name.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) return show("Please enter a valid email address, like you@example.com.");
+    var d = new FormData(); d.append("email_address", m); d.append("first_name", f); d.append("fields[last_name]", l);
+    btn.disabled = true; btn.textContent = "Adding you…";
+    fetch("https://app.kit.com/forms/" + KIT_FORM_ID + "/subscriptions", {method:"POST", body:d, mode:"no-cors"})
+      .then(function(){ document.getElementById("formwrap").hidden = true; document.getElementById("success").hidden = false; })
+      .catch(function(){ btn.disabled = false; btn.textContent = "Join the waitlist"; show("Something went wrong. Please check your connection and try again."); });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var box = document.getElementById("inbox");
+  var m = [1,2,3,4].map(function(i){ return box.querySelector(".m"+i); });
+  var counter = document.getElementById("counter");
+  function count(r,o){ counter.innerHTML = '<span class="r">'+r+'</span> rejection'+(r===1?'':'s')+' → <span class="o">'+o+'</span> offer'+(o===1?'':'s'); }
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce){ m.forEach(function(el,i){ el.classList.add("in"); if(i<3) el.classList.add("x"); }); count(3,1); return; }
+  var timers = [];
+  function at(ms, fn){ timers.push(setTimeout(fn, ms)); }
+  function run(){
+    box.classList.remove("out"); m.forEach(function(el){ el.classList.remove("in","x"); }); count(0,0);
+    [0,1,2].forEach(function(i){
+      at(400 + i*1300, function(){ m[i].classList.add("in"); });
+      at(1100 + i*1300, function(){ m[i].classList.add("x"); count(i+1,0); });
+    });
+    at(4500, function(){ m[3].classList.add("in"); count(3,1); });
+    at(9500, function(){ box.classList.add("out"); });
+    at(10300, run);
+  }
+  run();
+})();
+</script>
+
+</body>
+</html>
