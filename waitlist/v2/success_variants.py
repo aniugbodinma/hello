@@ -1,24 +1,22 @@
 # Three post-signup animations. Each fills the .anim slot and plays when .success gets the "play" class.
 V = {}
-V['envelope'] = dict(name="Offer letter arrives", html='''<div class="env"><div class="env-back"></div><div class="letter"><span class="lt-tag">Offer</span><b>Welcome to the waitlist</b><i></i><i></i><i class="s"></i></div><div class="env-front"></div><div class="env-flap"></div></div>''', css='''
-.anim{height:176px}
-.env{position:absolute;left:50%;bottom:6px;width:190px;height:118px;transform:translateX(-50%)}
-.env-back{position:absolute;inset:0;background:#E6EAF3;border-radius:8px}
-.env-front{position:absolute;inset:0;border-radius:8px;background:linear-gradient(to top right,#DCE1EC 50%,transparent 50.5%) left/50% 100% no-repeat,linear-gradient(to top left,#DCE1EC 50%,transparent 50.5%) right/50% 100% no-repeat;z-index:3}
-.env-front::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:#EEF1F7;clip-path:polygon(0 100%,50% 18%,100% 100%);border-radius:0 0 8px 8px}
-.env-flap{position:absolute;left:0;right:0;top:0;height:64px;background:#C9D0E0;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:4}
-.letter{position:absolute;left:14px;right:14px;top:10px;height:96px;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:10px 12px;text-align:left;z-index:2;box-shadow:4px 4px 0 var(--hi)}
-.letter b{display:block;font-size:12px;margin:4px 0 6px}
-.letter i{display:block;height:5px;border-radius:3px;background:#E6EAF3;margin-bottom:5px}.letter i.s{width:60%}
-.lt-tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--hi);padding:2px 6px;border-radius:3px}
+V['envelope'] = dict(name="Offer letter arrives", html='''<div class="env"><div class="env-back"></div><div class="env-flap"></div><div class="letter"><span class="lt-tag">Offer</span><b>Welcome aboard! 🎉</b><i></i><i></i><i class="s"></i></div><div class="env-front"></div></div>''', css='''
+.anim{height:186px}
+.env{position:absolute;left:50%;bottom:4px;width:210px;height:124px;margin-left:-105px;perspective:600px}
+.env-back{position:absolute;inset:0;background:#D3DAE8;border-radius:8px}
+.env-flap{position:absolute;left:0;right:0;top:0;height:76px;background:#BCC5DA;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transform:rotateX(180deg);z-index:1;border-radius:8px 8px 0 0}
+.letter{position:absolute;left:16px;right:16px;top:10px;height:104px;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px 12px;text-align:left;z-index:2;box-shadow:4px 4px 0 var(--hi);transform:translateY(-62px)}
+.letter b{display:block;font-size:13px;margin:6px 0 8px;white-space:nowrap}
+.letter i{display:block;height:5px;border-radius:3px;background:#E6EAF3;margin-bottom:6px}.letter i.s{width:60%}
+.lt-tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--hi);padding:2px 6px;border-radius:4px}
+.env-front{position:absolute;inset:0;z-index:3;border-radius:8px;background:#E9EDF5;clip-path:polygon(0 34%,50% 72%,100% 34%,100% 100%,0 100%)}
+.env-front::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,transparent 49.4%,#CBD3E3 49.6%,#CBD3E3 50.4%,transparent 50.6%) left/50% 100% no-repeat,linear-gradient(200deg,transparent 49.4%,#CBD3E3 49.6%,#CBD3E3 50.4%,transparent 50.6%) right/50% 100% no-repeat;opacity:.9}
 .success.play .env{animation:envIn .45s ease-out both}
-.success.play .env-flap{animation:flap .45s .4s ease-in-out both}
-.success.play .letter{animation:letterUp .6s .75s cubic-bezier(.2,.9,.3,1.25) both}
-@keyframes envIn{from{opacity:0;transform:translate(-50%,24px)}}
-@keyframes flap{0%{transform:rotateX(0)}100%{transform:rotateX(180deg);z-index:1}}
-@keyframes letterUp{from{transform:translateY(40px)}to{transform:translateY(-48px)}}
-.success:not(.play) .letter{transform:translateY(-48px)}
-.success:not(.play) .env-flap{transform:rotateX(180deg);z-index:1}
+.success.play .env-flap{animation:flapOpen .5s .45s ease-in-out both}
+.success.play .letter{animation:letterOut .65s .9s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes envIn{from{opacity:0;transform:translateY(20px)}}
+@keyframes flapOpen{0%{transform:rotateX(0);z-index:4}99%{z-index:4}100%{transform:rotateX(180deg);z-index:1}}
+@keyframes letterOut{0%{opacity:0;transform:translateY(8px)}20%{opacity:1}100%{opacity:1;transform:translateY(-62px)}}
 ''')
 V['stamp'] = dict(name="Hired stamp", html='''<div class="paper"><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div><span class="st rej">Rejected</span><span class="st hired">Hired</span>''', css='''
 .anim{height:160px}

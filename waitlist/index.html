@@ -97,7 +97,31 @@ form button{grid-column:1/-1;margin-top:6px;font:inherit;font-weight:700;font-si
 form button:hover{background:var(--ink-2)}form button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}form button[disabled]{opacity:.7}
 .fine{grid-column:1/-1;font-size:13px;color:var(--muted);margin:0;text-align:center}
 .error{grid-column:1/-1;color:var(--stamp);font-size:14px;margin:0}
-.success{text-align:center;padding:10px 0}.success .get{margin-top:20px}.success .big{font-size:2.4rem}.success h2{margin-top:6px}.success p{color:var(--muted);margin:0}
+.success{text-align:center;padding:10px 0}
+.success.play h2{animation:rise .5s .9s ease-out both}
+.success.play p{animation:rise .5s 1s ease-out both}
+.success.play .get{animation:rise .5s 1.1s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.anim{height:150px;position:relative;margin:4px auto 8px;max-width:340px}
+@media (prefers-reduced-motion:reduce){.success *,.success *::before,.success *::after{animation-duration:.01s!important;animation-delay:0s!important}}
+
+.anim{height:186px}
+.env{position:absolute;left:50%;bottom:4px;width:210px;height:124px;margin-left:-105px;perspective:600px}
+.env-back{position:absolute;inset:0;background:#D3DAE8;border-radius:8px}
+.env-flap{position:absolute;left:0;right:0;top:0;height:76px;background:#BCC5DA;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transform:rotateX(180deg);z-index:1;border-radius:8px 8px 0 0}
+.letter{position:absolute;left:16px;right:16px;top:10px;height:104px;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px 12px;text-align:left;z-index:2;box-shadow:4px 4px 0 var(--hi);transform:translateY(-62px)}
+.letter b{display:block;font-size:13px;margin:6px 0 8px;white-space:nowrap}
+.letter i{display:block;height:5px;border-radius:3px;background:#E6EAF3;margin-bottom:6px}.letter i.s{width:60%}
+.lt-tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--hi);padding:2px 6px;border-radius:4px}
+.env-front{position:absolute;inset:0;z-index:3;border-radius:8px;background:#E9EDF5;clip-path:polygon(0 34%,50% 72%,100% 34%,100% 100%,0 100%)}
+.env-front::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,transparent 49.4%,#CBD3E3 49.6%,#CBD3E3 50.4%,transparent 50.6%) left/50% 100% no-repeat,linear-gradient(200deg,transparent 49.4%,#CBD3E3 49.6%,#CBD3E3 50.4%,transparent 50.6%) right/50% 100% no-repeat;opacity:.9}
+.success.play .env{animation:envIn .45s ease-out both}
+.success.play .env-flap{animation:flapOpen .5s .45s ease-in-out both}
+.success.play .letter{animation:letterOut .65s .9s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes envIn{from{opacity:0;transform:translateY(20px)}}
+@keyframes flapOpen{0%{transform:rotateX(0);z-index:4}99%{z-index:4}100%{transform:rotateX(180deg);z-index:1}}
+@keyframes letterOut{0%{opacity:0;transform:translateY(8px)}20%{opacity:1}100%{opacity:1;transform:translateY(-62px)}}
+.success .get{margin-top:20px}.success .big{font-size:2.4rem}.success h2{margin-top:6px}.success p{color:var(--muted);margin:0}
 @media (max-width:900px){.hero{grid-template-columns:1fr;gap:48px;padding-block:32px 72px}.story .grid{grid-template-columns:1fr;gap:40px}.photo{max-width:300px;margin:0 auto}}
 @media (max-width:520px){.name{font-size:1.15rem}.connect-btn{font-size:14px;padding:8px 13px}form,.helps{grid-template-columns:1fr}.inbox{height:330px}.modal{padding:26px 20px 22px}.cta{width:100%;justify-content:center}}
 
@@ -127,6 +151,23 @@ form button:hover{background:var(--ink-2)}form button:focus-visible{outline:3px 
 .m4.in{animation:glow 1.6s .5s ease-out}
 @keyframes glow{0%{box-shadow:6px 6px 0 var(--hi),0 0 0 0 rgba(255,225,77,.9)}100%{box-shadow:6px 6px 0 var(--hi),0 0 0 22px rgba(255,225,77,0)}}
 .inbox.out .mail{opacity:0!important;transition:opacity .5s}
+
+
+/* STYLE: bold — 8px corners everywhere, 2px ink outlines and a resting hard shadow that presses in on hover */
+.tag,.cta,.connect-btn,.menu,.mail,.badge,.helps li,.photo,.photo img,dialog,.modal,input,form button,.bonus{border-radius:8px!important}
+.menu a{border-radius:6px}
+.tag{transform:none}
+.cta,.connect-btn,form button{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s}
+.cta{box-shadow:4px 4px 0 var(--hi)}
+.cta.alt{box-shadow:4px 4px 0 var(--ink)}
+.cta:hover,.connect-btn:hover,form button:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.cta:hover{box-shadow:1px 1px 0 var(--hi)}
+.connect-btn:hover{background:var(--hi)}
+form button{box-shadow:3px 3px 0 var(--hi)}
+.mail{border-width:1.5px}
+.helps li{border:1.5px solid var(--ink)}
+dialog{border:2px solid var(--ink)!important;box-shadow:8px 8px 0 var(--hi),0 30px 80px -20px rgba(20,33,61,.5)!important}
+.close{border:1.5px solid var(--ink)}
 
 </style>
 </head>
@@ -185,7 +226,7 @@ form button:hover{background:var(--ink-2)}form button:focus-visible{outline:3px 
         <p class="fine">Unsubscribe anytime.</p>
       </form>
     </div>
-    <div class="success" id="success" hidden><div class="big">🎉</div><h2>You're on the list!</h2><p>Here are your 40 free Claude prompts. We'll also email you the link, so check your inbox. You'll be the first to know when it launches.</p><a class="cta alt get" href="https://claude-job-prompts.broken-dawn-d99a.workers.dev" target="_blank" rel="noopener">Get your 40 prompts</a></div>
+    <div class="success" id="success" hidden><div class="anim" aria-hidden="true"><div class="env"><div class="env-back"></div><div class="env-flap"></div><div class="letter"><span class="lt-tag">Offer</span><b>Welcome aboard! 🎉</b><i></i><i></i><i class="s"></i></div><div class="env-front"></div></div></div><h2>You're on the list!</h2><p>Here are your 40 free Claude prompts. We'll also email you the link, so check your inbox.</p><a class="cta alt get" href="https://claude-job-prompts.broken-dawn-d99a.workers.dev" target="_blank" rel="noopener">Get your 40 prompts</a></div>
   </div>
 </dialog>
 
@@ -198,6 +239,9 @@ form button:hover{background:var(--ink-2)}form button:focus-visible{outline:3px 
   document.querySelectorAll("[data-open]").forEach(function(b){ b.addEventListener("click", function(){ dlg.showModal(); setTimeout(function(){ if(!form.closest("[hidden]")) form.first_name.focus(); }, 50); }); });
   dlg.querySelector("[data-close]").addEventListener("click", function(){ dlg.close(); });
   dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+
+  function celebrate(){ var s = document.getElementById("success"); s.classList.remove("play"); void s.offsetWidth; s.classList.add("play"); }
+  window.celebrate = celebrate;
   function show(m){ err.textContent = m; err.hidden = false; }
   form.addEventListener("submit", function(e){
     e.preventDefault(); err.hidden = true;
@@ -207,7 +251,7 @@ form button:hover{background:var(--ink-2)}form button:focus-visible{outline:3px 
     var d = new FormData(); d.append("email_address", m); d.append("first_name", f); d.append("fields[last_name]", l);
     btn.disabled = true; btn.textContent = "Adding you…";
     fetch("https://app.kit.com/forms/" + KIT_FORM_ID + "/subscriptions", {method:"POST", body:d, mode:"no-cors"})
-      .then(function(){ document.getElementById("formwrap").hidden = true; document.getElementById("success").hidden = false; })
+      .then(function(){ document.getElementById("formwrap").hidden = true; document.getElementById("success").hidden = false; celebrate(); })
       .catch(function(){ btn.disabled = false; btn.textContent = "Join the waitlist"; show("Something went wrong. Please check your connection and try again."); });
   });
 })();
