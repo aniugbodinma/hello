@@ -95,7 +95,14 @@ form button{grid-column:1/-1;margin-top:6px;font:inherit;font-weight:700;font-si
 form button:hover{background:var(--ink-2)}form button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}form button[disabled]{opacity:.7}
 .fine{grid-column:1/-1;font-size:13px;color:var(--muted);margin:0;text-align:center}
 .error{grid-column:1/-1;color:var(--stamp);font-size:14px;margin:0}
-.success{text-align:center;padding:10px 0}.success .get{margin-top:20px}.success .big{font-size:2.4rem}.success h2{margin-top:6px}.success p{color:var(--muted);margin:0}
+.success{text-align:center;padding:10px 0}
+.success.play h2{animation:rise .5s .9s ease-out both}
+.success.play p{animation:rise .5s 1s ease-out both}
+.success.play .get{animation:rise .5s 1.1s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.anim{height:150px;position:relative;margin:4px auto 8px;max-width:340px}
+@media (prefers-reduced-motion:reduce){.success *,.success *::before,.success *::after{animation-duration:.01s!important;animation-delay:0s!important}}
+/*ANIM_CSS*/.success .get{margin-top:20px}.success .big{font-size:2.4rem}.success h2{margin-top:6px}.success p{color:var(--muted);margin:0}
 @media (max-width:900px){.hero{grid-template-columns:1fr;gap:48px;padding-block:32px 72px}.story .grid{grid-template-columns:1fr;gap:40px}.photo{max-width:300px;margin:0 auto}}
 @media (max-width:520px){.name{font-size:1.15rem}.connect-btn{font-size:14px;padding:8px 13px}form,.helps{grid-template-columns:1fr}.inbox{height:330px}.modal{padding:26px 20px 22px}.cta{width:100%;justify-content:center}}
 
@@ -164,7 +171,7 @@ form button:hover{background:var(--ink-2)}form button:focus-visible{outline:3px 
         <p class="fine">Unsubscribe anytime.</p>
       </form>
     </div>
-    <div class="success" id="success" hidden><div class="big">🎉</div><h2>You're on the list!</h2><p>Here are your 40 free Claude prompts. We'll also email you the link, so check your inbox. You'll be the first to know when it launches.</p><a class="cta alt get" href="https://claude-job-prompts.broken-dawn-d99a.workers.dev" target="_blank" rel="noopener">Get your 40 prompts</a></div>
+    <div class="success" id="success" hidden><div class="anim" aria-hidden="true"><!--ANIM_HTML--></div><h2>You're on the list!</h2><p>Here are your 40 free Claude prompts. We'll also email you the link, so check your inbox. You'll be the first to know when it launches.</p><a class="cta alt get" href="https://claude-job-prompts.broken-dawn-d99a.workers.dev" target="_blank" rel="noopener">Get your 40 prompts</a></div>
   </div>
 </dialog>
 
@@ -177,6 +184,9 @@ form button:hover{background:var(--ink-2)}form button:focus-visible{outline:3px 
   document.querySelectorAll("[data-open]").forEach(function(b){ b.addEventListener("click", function(){ dlg.showModal(); setTimeout(function(){ if(!form.closest("[hidden]")) form.first_name.focus(); }, 50); }); });
   dlg.querySelector("[data-close]").addEventListener("click", function(){ dlg.close(); });
   dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+
+  function celebrate(){ var s = document.getElementById("success"); s.classList.remove("play"); void s.offsetWidth; s.classList.add("play"); }
+  window.celebrate = celebrate;
   function show(m){ err.textContent = m; err.hidden = false; }
   form.addEventListener("submit", function(e){
     e.preventDefault(); err.hidden = true;
@@ -186,7 +196,7 @@ form button:hover{background:var(--ink-2)}form button:focus-visible{outline:3px 
     var d = new FormData(); d.append("email_address", m); d.append("first_name", f); d.append("fields[last_name]", l);
     btn.disabled = true; btn.textContent = "Adding you…";
     fetch("https://app.kit.com/forms/" + KIT_FORM_ID + "/subscriptions", {method:"POST", body:d, mode:"no-cors"})
-      .then(function(){ document.getElementById("formwrap").hidden = true; document.getElementById("success").hidden = false; })
+      .then(function(){ document.getElementById("formwrap").hidden = true; document.getElementById("success").hidden = false; celebrate(); })
       .catch(function(){ btn.disabled = false; btn.textContent = "Join the waitlist"; show("Something went wrong. Please check your connection and try again."); });
   });
 })();
