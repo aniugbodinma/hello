@@ -49,7 +49,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,5.6vw,4.4re
 .bonus p{margin:0;font-size:15px;line-height:1.5;color:var(--ink-2)}
 .bonus b{color:var(--ink)}
 .gift{font-size:20px;line-height:1.2}
-.bonus.in-modal{margin:-6px 0 18px}
+.bonus.in-modal{margin:-6px 0 18px;max-width:none}
 /* inbox stack */
 .inbox{position:relative;height:340px;max-width:480px;width:100%;justify-self:center}
 .mail{position:absolute;left:0;right:0;background:var(--sheet);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:16px 18px;box-shadow:0 14px 30px -14px rgba(20,33,61,.35)}
@@ -77,7 +77,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,5.6vw,4.4re
 .helps li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--hi);display:grid;place-items:center;font-size:12px;font-weight:700}
 footer{text-align:center;color:var(--muted);font-size:13px;padding-block:28px 40px;background:var(--sheet)}
 /* modal */
-dialog{border:0;padding:0;border-radius:14px;width:min(460px,calc(100vw - 32px));background:var(--sheet);color:var(--ink);box-shadow:0 30px 80px -20px rgba(20,33,61,.5)}
+dialog{border:0;padding:0;border-radius:14px;width:min(560px,calc(100vw - 32px));background:var(--sheet);color:var(--ink);box-shadow:0 30px 80px -20px rgba(20,33,61,.5)}
 dialog::backdrop{background:rgba(20,33,61,.55);backdrop-filter:blur(3px)}
 dialog[open]{animation:pop .25s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes pop{from{transform:translateY(12px) scale(.97);opacity:0}}
