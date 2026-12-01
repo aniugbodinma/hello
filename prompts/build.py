@@ -45,7 +45,7 @@ HEROES = {
 .h3v + .filters .chips{justify-content:center}
 '''),
 }
-src=open('index.src.html').read().replace('/*DATA*/', open('data.js').read().replace('</','<\\/')).replace('SOCIAL_LINKEDIN','https://www.linkedin.com/in/dinmaaniugbo/').replace('SOCIAL_INSTAGRAM','https://www.instagram.com/dinmaaniugbo/').replace('SOCIAL_TIKTOK','https://www.tiktok.com/@dinmaaniugbo')
+src=open('index.src.html').read().replace('/*DATA*/', open('data.js').read().replace('</','<\\/')).replace('SOCIAL_LINKEDIN','https://www.linkedin.com/in/aniugbo-chidinma/').replace('SOCIAL_INSTAGRAM','https://www.instagram.com/dinmaaniugbo/').replace('SOCIAL_TIKTOK','https://www.tiktok.com/@dinmaaniugbo_')
 assert 'SOCIAL_' not in src
 which = sys.argv[1:] or list(HEROES)
 for k in which:
