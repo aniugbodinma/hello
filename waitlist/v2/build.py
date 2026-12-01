@@ -43,10 +43,15 @@ body{background-color:var(--paper);background-image:radial-gradient(rgba(20,33,6
 """)
 
 # 2. Animated cards: rejected -> offer loop
-build('2-animated-cards.html', H1_STATIC, inbox(no_cls="rej", extra='<div class="counter" id="counter">0 rejections → 0 offers</div>'), css="""
+build('2-animated-cards.html', '<h1 class="three"><span class="ln">Stop getting <span class="strike">rejected</span></span> <span class="ln">and start</span> <span class="ln"><span class="mark">getting hired!</span></span></h1>', inbox(no_cls="rej"), css="""
 /* V2: inbox plays the story on a loop: rejections arrive and get struck out, then the offer lands */
-.inbox{height:380px}
-.inbox .mail{opacity:0;transition:opacity .4s,transform .55s cubic-bezier(.2,.9,.3,1.25),background .4s}
+@media (min-width:901px){
+  .hero{grid-template-columns:1.25fr .75fr;gap:48px}
+  h1.three{font-size:clamp(2.6rem,4.6vw,3.9rem)}
+  h1.three .ln{display:block;white-space:nowrap}
+}
+.inbox{height:340px}
+.inbox .mail{opacity:0;transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.3,1.25),background .3s}
 .inbox .m1{transform:rotate(-3deg) translate(-8px,-30px)}
 .inbox .m2{transform:rotate(2deg) translate(14px,-30px)}
 .inbox .m3{transform:rotate(-1.5deg) translateY(-30px)}
@@ -55,7 +60,7 @@ build('2-animated-cards.html', H1_STATIC, inbox(no_cls="rej", extra='<div class=
 .inbox .m2.in{opacity:1;transform:rotate(2deg) translateX(14px)}
 .inbox .m3.in{opacity:1;transform:rotate(-1.5deg)}
 .inbox .m4.in{opacity:1;transform:rotate(1.5deg)}
-.rej .subj{background:linear-gradient(var(--stamp),var(--stamp)) no-repeat 0 58%/0% 2px;transition:background-size .5s ease,color .4s;display:inline}
+.rej .subj{background:linear-gradient(var(--stamp),var(--stamp)) no-repeat 0 58%/0% 2px;transition:background-size .35s ease,color .3s;display:inline}
 .rej.x{background:#EEF1F7}
 .rej.x .subj{background-size:100% 2px;color:var(--muted)}
 .rej.x .body{color:#8A93AE}
@@ -64,28 +69,25 @@ build('2-animated-cards.html', H1_STATIC, inbox(no_cls="rej", extra='<div class=
 .m4.in{animation:glow 1.6s .5s ease-out}
 @keyframes glow{0%{box-shadow:6px 6px 0 var(--hi),0 0 0 0 rgba(255,225,77,.9)}100%{box-shadow:6px 6px 0 var(--hi),0 0 0 22px rgba(255,225,77,0)}}
 .inbox.out .mail{opacity:0!important;transition:opacity .5s}
-.counter{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-.counter .r{color:var(--stamp);font-weight:700}.counter .o{color:var(--mint);font-weight:700}
 """, js="""
 <script>
 (function(){
   var box = document.getElementById("inbox");
   var m = [1,2,3,4].map(function(i){ return box.querySelector(".m"+i); });
-  var counter = document.getElementById("counter");
-  function count(r,o){ counter.innerHTML = '<span class="r">'+r+'</span> rejection'+(r===1?'':'s')+' → <span class="o">'+o+'</span> offer'+(o===1?'':'s'); }
+
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce){ m.forEach(function(el,i){ el.classList.add("in"); if(i<3) el.classList.add("x"); }); count(3,1); return; }
+  if (reduce){ m.forEach(function(el,i){ el.classList.add("in"); if(i<3) el.classList.add("x"); }); return; }
   var timers = [];
   function at(ms, fn){ timers.push(setTimeout(fn, ms)); }
   function run(){
-    box.classList.remove("out"); m.forEach(function(el){ el.classList.remove("in","x"); }); count(0,0);
+    box.classList.remove("out"); m.forEach(function(el){ el.classList.remove("in","x"); });
     [0,1,2].forEach(function(i){
-      at(400 + i*1300, function(){ m[i].classList.add("in"); });
-      at(1100 + i*1300, function(){ m[i].classList.add("x"); count(i+1,0); });
+      at(300 + i*800, function(){ m[i].classList.add("in"); });
+      at(750 + i*800, function(){ m[i].classList.add("x"); });
     });
-    at(4500, function(){ m[3].classList.add("in"); count(3,1); });
-    at(9500, function(){ box.classList.add("out"); });
-    at(10300, run);
+    at(2800, function(){ m[3].classList.add("in"); });
+    at(6600, function(){ box.classList.add("out"); });
+    at(7200, run);
   }
   run();
 })();
