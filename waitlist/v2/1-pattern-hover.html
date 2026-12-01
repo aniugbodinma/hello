@@ -38,6 +38,8 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,5.6vw,4.4re
 .strike::after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:.08em;background:var(--stamp);transform:rotate(-3deg)}
 .lede{font-size:1.15rem;color:var(--ink-2);margin:0 0 14px;max-width:32em}
 .lede b{color:var(--ink)}
+.lede br.web{display:none}
+@media (min-width:901px){.lede br.web{display:inline}.copy .lede:first-of-type{max-width:none}}
 .cta{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font:inherit;font-weight:700;font-size:1.08rem;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:17px 26px;cursor:pointer;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,background .18s}
 .cta:hover{background:var(--ink-2)}
 .cta:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
@@ -129,9 +131,9 @@ body{background-color:var(--paper);background-image:radial-gradient(rgba(20,33,6
   <div class="copy">
     <span class="tag">Coming soon</span>
     <h1>Stop getting <span class="strike">rejected</span> and start <span class="mark">getting hired!</span></h1>
-    <p class="lede">You've rewritten your CV, applied to hundreds of jobs, and you're still not getting hired.</p>
-    <p class="lede"><b>It's time to change your strategy.</b></p>
-    <button class="cta" data-open>Join the waitlist <span aria-hidden="true">→</span></button>
+    <p class="lede">You've rewritten your CV, applied to hundreds of jobs, and<br class="web"> you're still not getting hired.</p>
+    <p class="lede"><b>It's time to change your strategy!</b></p>
+    <button class="cta" data-open>Join the waitlist</button>
     <p class="cta-note">Free to join · Be the first to know when it launches</p>
   </div>
   <div class="inbox" id="inbox" aria-hidden="true">
@@ -150,7 +152,7 @@ body{background-color:var(--paper);background-image:radial-gradient(rgba(20,33,6
     <p>Now, I'm bringing everything I've learnt together to help you:</p>
     <ul class="helps"><li>Find the right jobs</li><li>Get noticed by recruiters</li><li>Ace your interviews</li><li>Land the job you want</li></ul>
     <p><b>Join the waitlist to be the first to know when it launches.</b></p>
-    <button class="cta alt" data-open>Join the waitlist <span aria-hidden="true">→</span></button>
+    <button class="cta alt" data-open>Join the waitlist</button>
   </div>
 </div></section>
 <footer>© 2026 Dinma Aniugbo</footer>
