@@ -15,7 +15,24 @@ body{background:var(--paper);color:var(--ink);font-family:var(--body);line-heigh
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 header{padding-block:calc(env(safe-area-inset-top,0px) + 22px) 0;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
 .mono{font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start;padding-block:56px 80px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;grid-template-areas:"copy letter" "inbox letter";column-gap:56px;row-gap:8px;align-items:start;padding-block:56px 80px}
+.copy{grid-area:copy}.letter{grid-area:letter}
+/* Inbox stack: three rejection emails crossed out, the offer email on top */
+.inbox{grid-area:inbox;position:relative;height:330px;max-width:470px;margin-top:20px}
+.mail{position:absolute;left:0;right:0;background:var(--sheet);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:16px 18px;box-shadow:0 14px 30px -14px rgba(20,33,61,.35)}
+.mail .from{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:5px}
+.mail .subj{font-weight:700;font-size:15px;margin-bottom:3px}
+.mail .body{font-size:14px;color:var(--muted)}
+.mail.no{background:#EEF1F7}
+.mail.no .subj{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--stamp);text-decoration-thickness:2px}
+.mail.no .body{color:#8A93AE}
+.m1{top:0;transform:rotate(-3deg) translateX(-8px)}
+.m2{top:66px;transform:rotate(2deg) translateX(14px)}
+.m3{top:132px;transform:rotate(-1.5deg)}
+.m4{top:204px;transform:rotate(1.5deg);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--hi),0 18px 36px -14px rgba(20,33,61,.4);animation:rise .8s .3s both cubic-bezier(.2,.8,.2,1)}
+.m4 .tag2{display:inline-block;background:var(--hi);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;margin-bottom:8px}
+@keyframes rise{from{transform:rotate(1.5deg) translateY(16px)}to{transform:rotate(1.5deg) translateY(0)}}
+@media (prefers-reduced-motion:reduce){.m4{animation:none}}
 .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--stamp);border:2px solid var(--stamp);padding:4px 10px;border-radius:4px;transform:rotate(-2deg)}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,5.6vw,4.4rem);line-height:1.02;letter-spacing:-.02em;margin:22px 0 22px;text-wrap:balance}
 .mark{background:linear-gradient(transparent 58%,var(--hi) 58%,var(--hi) 92%,transparent 92%);padding:0 .08em}
@@ -55,18 +72,24 @@ ol li::before{content:counter(s,decimal-leading-zero);font-family:var(--display)
 .cta{display:inline-block;background:var(--hi);color:var(--ink);font-weight:700;text-decoration:none;padding:15px 22px;border-radius:6px}
 .cta:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding-block:28px 40px;background:var(--sheet)}
-@media (max-width:860px){.hero{grid-template-columns:1fr;gap:36px;padding-block:36px 64px}}
+@media (max-width:860px){.hero{grid-template-columns:1fr;grid-template-areas:"copy" "letter" "inbox";row-gap:36px;padding-block:36px 64px}.inbox{margin:8px auto 0;width:100%}}
 @media (max-width:520px){form{grid-template-columns:1fr}.ledger{grid-template-columns:1fr}.ledger>div+div{border-left:0;border-top:1px solid var(--rule)}.letter{padding:26px 20px}}
 </style>
 </head>
 <body>
 <div class="wrap"><header><span class="mono">Rejected → Hired</span><span>Waitlist now open</span></header></div>
 <main class="wrap hero">
-  <div>
+  <div class="copy">
     <span class="tag">Coming soon</span>
     <h1>Stop getting <span class="strike">rejected</span> and start <span class="mark">getting hired!</span></h1>
     <p class="lede">You've rewritten your CV countless times, applied to hundreds of jobs and you're still not getting hired.</p>
     <p class="lede"><b>It's time to change your strategy, and I'm launching something just for that.</b></p>
+  </div>
+  <div class="inbox" aria-hidden="true">
+    <div class="mail no m1"><div class="from"><span>Talent Team</span><span>Mon</span></div><div class="subj">Update on your application</div><div class="body">Unfortunately, we've decided to move forward with other candidates…</div></div>
+    <div class="mail no m2"><div class="from"><span>Recruiting</span><span>Wed</span></div><div class="subj">Thank you for your interest</div><div class="body">After careful consideration, we will not be progressing…</div></div>
+    <div class="mail no m3"><div class="from"><span>Hiring Manager</span><span>Fri</span></div><div class="subj">Your application status</div><div class="body">We regret to inform you that the position has been filled…</div></div>
+    <div class="mail m4"><span class="tag2">New</span><div class="from"><span>People Team</span><span>Today</span></div><div class="subj">We're pleased to offer you the role 🎉</div><div class="body">Congratulations! We'd love for you to join the team…</div></div>
   </div>
   <div class="letter">
     <div class="re"><span><b>RE:</b> Your place on the waitlist</span><span>Status: Open</span></div>
