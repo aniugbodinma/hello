@@ -1,6 +1,6 @@
 # Three post-signup animations. Each fills the .anim slot and plays when .success gets the "play" class.
 V = {}
-V['envelope'] = dict(name="Offer letter arrives", html='''<div class="env"><div class="env-back"></div><div class="env-flap"></div><div class="letter"><span class="lt-tag">Offer</span><b>Welcome aboard! 🎉</b><i></i><i></i><i class="s"></i></div><div class="env-front"></div></div>''', css='''
+V['envelope'] = dict(name="Offer letter arrives", html='''<div class="env"><div class="env-back"></div><div class="env-flap"></div><div class="letter"><span class="lt-tag">Offer</span><b>Welcome on board! 🥳</b><i></i><i></i><i class="s"></i></div><div class="env-front"></div></div>''', css='''
 .anim{height:186px}
 .env{position:absolute;left:50%;bottom:4px;width:210px;height:124px;margin-left:-105px;perspective:600px}
 .env-back{position:absolute;inset:0;background:#D3DAE8;border-radius:8px}
