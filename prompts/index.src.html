@@ -62,12 +62,14 @@ main{padding-block:28px 72px}
 .section-h h2{font-family:var(--display);font-weight:600;font-size:1.6rem;margin:0}
 .section-h span{color:var(--muted);font-size:14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.card{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px;min-width:0;transition:border-color .2s,box-shadow .2s,transform .2s}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:20px 20px 16px;display:flex;flex-direction:column;gap:12px;min-width:0;transition:border-color .2s,box-shadow .2s,transform .2s}
 .card:hover{border-color:#B9C1D6;box-shadow:0 14px 30px -18px rgba(20,33,61,.35);transform:translateY(-2px)}
 .card-top{display:flex;gap:12px;align-items:flex-start}
-.num{flex:none;font-family:var(--display);font-weight:800;font-size:1rem;width:38px;height:38px;border-radius:8px;background:var(--hi);display:grid;place-items:center;font-variant-numeric:tabular-nums}
-.card h3{font-size:1.12rem;line-height:1.3;margin:2px 0 0;font-weight:700}
-.prompt{font-size:15px;color:var(--ink-2);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
+.num{flex:none;font-family:var(--display);font-weight:800;font-size:.95rem;width:32px;height:32px;border-radius:8px;background:var(--hi);display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.card h3{font-size:1.05rem;line-height:1.3;margin:5px 0 0;font-weight:700}
+.prompt{font-size:15px;line-height:1.6;color:var(--ink-2);margin:0;overflow-wrap:anywhere;flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px dashed var(--rule);padding-top:14px}
+.needs{font-size:13px;color:var(--muted)}.needs b{color:var(--ink-2);font-weight:600}
 .prompt .lbl{display:block;font-weight:700;color:var(--ink);margin-top:10px}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:14px;border-radius:8px;padding:10px 14px;cursor:pointer;text-decoration:none;border:2px solid var(--ink);box-shadow:none;transition:transform .15s,box-shadow .15s,background .15s}
@@ -92,6 +94,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-block:0 40px}
 @media (max-width:860px){.grid{grid-template-columns:1fr}.how{grid-template-columns:1fr}}
 @media (max-width:640px){.filters .wrap{flex-direction:column;align-items:stretch;gap:10px}.search{width:100%}html{scroll-padding-top:190px}.name{font-size:1.1rem}.connect-btn{font-size:14px;padding:7px 12px}.outro{padding:26px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/*HERO_CSS*/
 </style>
 </head>
 <body>
@@ -105,16 +108,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-block:0 40px}
   </div>
 </header></div></div>
 
-<section class="hero wrap">
-  <span class="tag">Free resource</span>
-  <h1>40 Claude Prompts That Will Help You Secure a Job Paying <span class="mark">$10K–$300K</span></h1>
-  <p class="lede">Prompts for finding high-paying roles, improving your CV, getting interviews, networking smarter, and negotiating stronger offers.</p>
-  <div class="how" aria-label="How to use these prompts">
-    <div><b>1</b><p>Pick a section above the prompts to jump straight to it, or search for what you need.</p></div>
-    <div><b>2</b><p>Click <strong>Copy prompt</strong>, or <strong>Open in Claude</strong> to start straight away.</p></div>
-    <div><b>3</b><p>Replace the text in <span class="ph">[brackets]</span> with your own CV, LinkedIn, job description or offer details.</p></div>
-  </div>
-</section>
+<!--HERO-->
 
 <nav class="filters" aria-label="Prompt categories"><div class="wrap">
   <div class="chips" id="chips"></div>
@@ -143,7 +137,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-block:0 40px}
   function mark(s){ return esc(s).replace(/\[([^\]]+)\]/g, '<span class="ph">[$1]</span>'); }
 
   var COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
-  var OPEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var OPEN_UNUSED = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   // chips
   function chip(id, label, n){ var b = document.createElement("button"); b.className = "chip"; b.dataset.id = id; b.setAttribute("aria-pressed", id === "all" ? "true" : "false"); b.innerHTML = esc(label) + '<span class="n">' + n + '</span>'; return b; }
@@ -175,11 +169,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-block:0 40px}
       shown += items.length;
       html += '<div class="section-h" id="' + c.id + '"><h2>' + esc(c.name) + '</h2><span>' + items.length + ' prompt' + (items.length === 1 ? '' : 's') + '</span></div><div class="grid">';
       items.forEach(function(o){
-        var p = o.p, body = mark(p.b) + "\n" + p.i.map(function(x){ return '<span class="lbl">' + esc(x[0]) + ':</span>' + mark("[" + x[1] + "]"); }).join("");
+        var p = o.p, needs = p.i.map(function(x){ return '<b>' + esc(x[0]) + '</b>'; }).join(", ");
         html += '<article class="card"><div class="card-top"><span class="num">' + o.n + '</span><h3>' + esc(p.t) + '</h3></div>' +
-          '<p class="prompt">' + body + '</p>' +
-          '<div class="actions"><button class="btn copy" data-n="' + (o.n-1) + '">' + COPY + '<span>Copy prompt</span></button>' +
-          '<a class="btn open" target="_blank" rel="noopener" href="https://claude.ai/new?q=' + encodeURIComponent(fullText(p)) + '">' + OPEN + 'Open in Claude</a></div></article>';
+          '<p class="prompt">' + mark(p.b) + '</p>' +
+          '<div class="card-foot"><span class="needs">You\'ll add: ' + needs + '</span><button class="btn copy" data-n="' + (o.n-1) + '">' + COPY + '<span>Copy prompt</span></button></div></article>';
       });
       html += '</div>';
     });
@@ -191,7 +184,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-block:0 40px}
   list.addEventListener("click", function(e){
     var b = e.target.closest(".btn.copy"); if (!b) return;
     var text = fullText(P[+b.dataset.n]);
-    function done(){ b.classList.add("done"); b.querySelector("span").textContent = "Copied!"; showToast("Prompt copied. Paste it into Claude and fill in the [brackets]."); setTimeout(function(){ b.classList.remove("done"); b.querySelector("span").textContent = "Copy prompt"; }, 2000); }
+    function done(){ b.classList.add("done"); b.querySelector("span").textContent = "Copied!"; showToast("Copied! Paste it into Claude and fill in the [brackets]."); setTimeout(function(){ b.classList.remove("done"); b.querySelector("span").textContent = "Copy prompt"; }, 2000); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ if (fallbackCopy(text)) done(); else showToast("Couldn't copy. Select the prompt text and copy it manually."); });
     else if (fallbackCopy(text)) done(); else showToast("Couldn't copy. Select the prompt text and copy it manually.");
   });
