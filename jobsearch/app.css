@@ -521,6 +521,10 @@ fieldset {
 .field { margin: 0 0 18px; }
 
 .consent-field { margin-top: 22px; }
+.privacy-note { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted, #555); }
+.privacy-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.video-consent { display: grid; gap: 4px; justify-items: start; margin-bottom: 16px; }
+.video-consent[hidden] { display: none; }
 
 .question + .field,
 .question + .field-row { margin-top: 28px; }
