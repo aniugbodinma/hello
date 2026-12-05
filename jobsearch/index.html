@@ -13,10 +13,8 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://dinmaaniugbo.com/jobsearch">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-size='14' fill='%23fff'%3ED%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/jobsearch/app.css?v=55">
+<link rel="stylesheet" href="/fonts/inter.css?v=1">
+<link rel="stylesheet" href="/jobsearch/app.css?v=56">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -210,6 +208,7 @@
             <span>I agree to receive emails from Dinma that I can easily opt out</span>
           </label>
         </div>
+        <p class="privacy-note">I'll use your answers and any voice notes to shape what I build, and your email to send your free resource and my emails. Read how I handle your data in my <a href="/privacy/" target="_blank" rel="noopener">privacy policy<span class="sr"> (opens in a new tab)</span></a>.</p>
         <div class="actions">
           <button type="button" class="btn btn-ghost" data-goto="back">Back</button>
           <button type="submit" class="btn btn-primary" id="submit-btn">Send my answer</button>
@@ -223,17 +222,22 @@
         <p class="lead">Thanks again for sharing your experience. Your free resource is on its way!</p>
         <p class="lead">I'm rooting for you. ❤️</p>
         <div class="thanks-video">
+          <div class="video-consent" data-video-consent>
+            <button type="button" class="btn btn-primary" data-load-video>Watch the video here</button>
+            <p class="privacy-note">Playing it here loads Instagram, which may set cookies. See my <a href="/privacy/#cookies" target="_blank" rel="noopener">privacy policy<span class="sr"> (opens in a new tab)</span></a>.</p>
+          </div>
           <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DfA6pA3NeyJ/" data-instgrm-version="14">
             <a href="https://www.instagram.com/p/DfA6pA3NeyJ/" target="_blank" rel="noopener">Watch this video on Instagram<span class="sr"> (opens in a new tab)</span></a>
           </blockquote>
         </div>
         <a class="btn btn-primary btn-start" href="/jobsearch/">Back to the start</a>
+        <p class="privacy-note"><a href="/privacy/">Privacy policy</a></p>
       </section>
     </form>
   </main>
 </div>
 <div id="announce" class="sr" aria-live="polite"></div>
-<script src="/jobsearch/config.js?v=55"></script>
-<script src="/jobsearch/app.js?v=55"></script>
+<script src="/jobsearch/config.js?v=56"></script>
+<script src="/jobsearch/app.js?v=56"></script>
 </body>
 </html>

@@ -116,8 +116,8 @@
     return message;
   }
 
-  // The Instagram embed script is only fetched once someone reaches the thank-you
-  // screen, so it never slows down or blocks the survey itself.
+  // The Instagram embed script (which can set Meta cookies) is only fetched
+  // when someone chooses to play the video on the thank-you screen.
   var instagramRequested = false;
   function loadInstagram() {
     if (instagramRequested) {
@@ -132,13 +132,21 @@
     document.body.appendChild(script);
   }
 
+  var videoButton = document.querySelector("[data-load-video]");
+  if (videoButton) {
+    videoButton.addEventListener("click", function () {
+      var box = document.querySelector("[data-video-consent]");
+      if (box) box.hidden = true;
+      loadInstagram();
+    });
+  }
+
   function show(step) {
     recorders.forEach(function (recorder) {
       recorder.stop();
       if (step !== current) recorder.dropUndo();
     });
     current = step;
-    if (step === "thanks") loadInstagram();
     ORDER.forEach(function (name) {
       var el = section(name);
       if (el) el.hidden = name !== step;
