@@ -1,0 +1,14 @@
+# Serves the copy of design.dinmaaniugbo.com at talent.dinmaaniugbo.com.
+# Site files live in the SITE KV namespace; upload them with ./upload.sh.
+name = "talent-portfolio"
+main = "src/index.js"
+compatibility_date = "2024-09-01"
+account_id = "f3008e3dc21d7a80da6fbf57b79f9b85"
+
+kv_namespaces = [
+  { binding = "SITE", id = "75dd4ef38f7f4f10b72a9253f514990e" }
+]
+
+routes = [
+  { pattern = "talent.dinmaaniugbo.com", custom_domain = true }
+]
