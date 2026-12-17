@@ -309,7 +309,7 @@
     // one scroll down from the hero goes straight to the case studies
     if (!strip && dy > 0 && atTop()) {
       if (e.target && e.target.closest && e.target.closest('input, textarea, select')) return;
-      const work = document.querySelector('#work');
+      const work = (stage && stage.nextElementSibling && stage.nextElementSibling.matches('section')) ? stage.nextElementSibling : document.querySelector('#work');
       if (work) { e.cancelable && e.preventDefault(); glideTo(work); }
       return;
     }
@@ -352,7 +352,7 @@
   if (hl) gsap.fromTo(hl, { x: -14, y: 6 }, { x: 14, y: -6, ease: 'none',
     scrollTrigger: { trigger: '.split', start: 'top bottom', end: 'bottom top', scrub: true } });
   // Card stagger
-  gsap.utils.toArray('.card, .steps > div, .cols3 > div').forEach(el => {
+  gsap.utils.toArray('.card, .steps > div, .cols3 > div, .reveal').forEach(el => {
     gsap.from(el, { opacity: 0, y: 40, duration: 1, ease, scrollTrigger: { trigger: el, start: 'top 90%' } });
   });
 
@@ -419,6 +419,9 @@
   function armLogoDock() {
     if (reduce || !document.querySelector('.work-tabs')) return;
     resetLogoDock();
+    // the logos only fly when the company tabs sit right below the hero; further down the page they would cross other sections
+    const sec = document.querySelector('.projects'), hero = document.querySelector('.stage');
+    if (sec && hero && sec.getBoundingClientRect().top - hero.getBoundingClientRect().bottom > window.innerHeight * 0.5) { if (dockST) { dockST.kill(); dockST = null; } dockHomes = null; return; }
     dockHomes = captureDockHomes();
     if (dockST) dockST.kill();
     dockST = ScrollTrigger.create({
