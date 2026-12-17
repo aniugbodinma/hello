@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depop case study | Chidinma Aniugbo</title>
+<meta name="description" content="Simplifying bulk listing management for Depop sellers. Product design case study by Chidinma Aniugbo.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600;800&family=Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="depop.css?v=112">
+<link rel="preload" as="image" href="images/depop/media/manage-listings-flow-poster.webp">
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+<nav class="toc" aria-label="On this page">
+  <a class="toc-back" href="index.html#work">Back</a>
+  <a href="#top">Overview</a><a href="#context">Context</a><a href="#problem">Problem</a><a href="#research">Research</a><a href="#tried">Exploration</a><a href="#testing">Testing</a><a href="#shipped">What shipped</a><a href="#result">Result</a>
+</nav>
+<header class="nav">
+  <a href="index.html" class="logo">Dinma Aniugbo ®</a>
+  <nav><a href="index.html#work" aria-current="page">Work</a><a href="https://www.linkedin.com/in/aniugbo-chidinma/" target="_blank" rel="noopener">About</a><a href="https://cutt.ly/dinmaresume2026" target="_blank" rel="noopener">Resume</a></nav>
+</header>
+<main class="cs">
+  <header class="intro" id="top">
+    <p class="company">Depop</p>
+    <h1 class="title">Simplifying the bulk listing management <br class="tbr">process for sellers</h1>
+    <p class="dek">The removal of the Seller Hub disrupted an established bulk listing management workflow, leading to a decline in Boost adoption. How might we make it easier for sellers to discover and perform bulk actions to drive Boost adoption?</p>
+    <p class="tags">Product designer · 2024 · Mobile app</p>
+  </header>
+
+  <div class="stage">
+    <div class="phone">
+      <video class="loop hero-rec" autoplay muted loop playsinline preload="auto" poster="images/depop/media/manage-listings-flow-poster.webp" width="600" height="1290" aria-label="Screen recording of Manage Listings: selecting listings and choosing Boost, Discount, Unboost or Delete.">
+        <source src="images/depop/media/manage-listings-flow.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <!-- Impact stats, hidden for now:
+  <section class="stats" aria-label="Impact">
+    <div class="stat big"><p class="num">12% <span>→</span> 30.5%</p><p class="what">Boosting from the shop page, January to May 2024</p></div>
+    <div class="stat"><p class="num">+36%</p><p class="what">more sellers boosted from the shop page in the copy A/B test</p></div>
+    <div class="stat"><p class="num">+11%</p><p class="what">more sellers engaged with the manage listing action</p></div>
+    <div class="stat"><p class="num">+32%</p><p class="what">more sellers boosting once unboosted, unsold listings came first</p></div>
+  </section>
+  -->
+
+  <article class="body">
+    <h2 id="context">Context</h2>
+    <p><strong>35% of products were previously bulk boosted from the seller hub page.</strong> With the removal of the Seller Hub, sellers no longer had a central place to bulk manage their listings (Boost), which led to a decrease in Boost adoption.</p>
+    <div class="frame">
+      <div class="frame-row removed">
+        <span class="removed-tag" aria-hidden="true">Removed</span>
+        <figure>
+          <img src="images/depop/ui/hub-manage.webp" width="236" height="512" alt="Seller Hub manage view. Reach more buyers, Start boosting, sold items, and a selling grid." loading="lazy" decoding="async">
+        </figure>
+        <figure>
+          <img src="images/depop/ui/hub-boost.webp" width="236" height="512" alt="Seller Hub Boost listings screen, with live boosted listings and a grid of items." loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <p class="frame-cap">Old seller hub that was removed</p>
+    </div>
+    <div class="pair">
+      <p><strong>Seller Hub</strong> was a section of the Depop app that provided a dedicated home for all the information and key actions sellers need to run their shops successfully.</p>
+      <p><strong>Boosted Listings</strong> is a promotional tool that helps sellers promote their listings in search and reach more buyers by showing their listings to a wider audience.</p>
+    </div>
+
+    <h2 id="problem">What’s the problem?</h2>
+    <p>With the Seller Hub removed, Manage Listings became the new hub for sellers to bulk manage their listings. But in its current form, sellers couldn’t use it that way, for a few reasons.</p>
+    <p>The previous layout prioritized listings based on how they appeared on the seller’s profile, regardless of whether they were active or not. And most shops that have been on Depop for 3 months have sold at least 70% of their items, so their Manage Listings page looks like this:</p>
+    <figure class="limits" data-on="">
+      <div class="lim-phone">
+        <img src="images/depop/ui/manage-listings-sold.webp" width="745" height="1509" alt="The old Manage Listings screen, a grid almost entirely of sold items, with Boost, Discount, Mark sold and Delete greyed out at the bottom." loading="lazy" decoding="async">
+        <svg class="lim-spot" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <mask id="m-actions"><rect width="100" height="100" fill="#fff"/><rect x="5.4" y="87.9" width="89.2" height="7.6" rx="1" fill="#000"/></mask>
+            <mask id="m-grid"><rect width="100" height="100" fill="#fff"/><rect x="5.4" y="12.3" width="89.2" height="75" rx="1" fill="#000"/></mask>
+            <mask id="m-active"><rect width="100" height="100" fill="#fff"/><rect x="65.2" y="12.3" width="29.1" height="14.9" fill="#000"/><rect x="65.2" y="27.3" width="29.1" height="14.9" fill="#000"/><rect x="34.9" y="42.3" width="29.6" height="14.9" fill="#000"/></mask>
+          </defs>
+          <g data-k="actions"><rect class="dim" x="5.6" y="2.4" width="88.8" height="95.2" rx="6" ry="3" mask="url(#m-actions)"/><rect class="ring" x="5.4" y="87.9" width="89.2" height="7.6" rx="1"/></g>
+          <g data-k="grid"><rect class="dim" x="5.6" y="2.4" width="88.8" height="95.2" rx="6" ry="3" mask="url(#m-grid)"/><rect class="ring" x="5.4" y="12.3" width="89.2" height="75" rx="1"/></g>
+          <g data-k="active"><rect class="dim" x="5.6" y="2.4" width="88.8" height="95.2" rx="6" ry="3" mask="url(#m-active)"/><rect class="ring" x="65.2" y="12.3" width="29.1" height="14.9"/><rect class="ring" x="65.2" y="27.3" width="29.1" height="14.9"/><rect class="ring" x="34.9" y="42.3" width="29.6" height="14.9"/></g>
+        </svg>
+      </div>
+      <svg class="lim-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path data-k="actions" d="M0 50 H45 C55 50 50 16.7 60 16.7 H100"/>
+        <path data-k="grid" d="M0 50 H100"/>
+        <path data-k="active" d="M0 50 H45 C55 50 50 83.3 60 83.3 H100"/>
+      </svg>
+      <div class="lim-cards">
+        <button type="button" class="lim-card" data-k="actions">Reduced visibility of actions (Boost, Discount…)</button>
+        <button type="button" class="lim-card" data-k="grid">Limited view of active listings to bulk manage</button>
+        <button type="button" class="lim-card" data-k="active">Limited view of active listings not boosted &amp; discounted</button>
+      </div>
+    </figure>
+
+    <h2 id="research">Research</h2>
+    <p>We spoke to sellers about how they managed their listings after the Seller Hub was removed, and a few core jobs stood out:</p>
+
+    <p class="r-label">Sellers’ core JTBD</p>
+    <p>“As a seller, I want to quickly identify the relevant listings so I can take action, save time, and increase sales (active and unboosted if I want to boost).”</p>
+    <p>“As a seller, I want to discover all the available actions I can take to manage my listings in a clear and intuitive way.”</p>
+
+    <p class="r-label">Workshops</p>
+    <p class="r-lead">After gathering insights from the research, I led a workshop for the team to ideate on:</p>
+    <p class="r-callout r-hmw">How might we simplify navigation for sellers within the Manage Listings page to ensure that they can easily discover boosted listings and other key actions?</p>
+
+    <p class="r-label">UX themes</p>
+    <p><strong>Clear navigation:</strong> improve the discoverability of key actions like boosting, discounting, etc.</p>
+    <p><strong>Simplicity:</strong> make it easier for sellers to bulk manage their listings.</p>
+
+    <h2 id="tried">Exploration</h2>
+    <p>I explored two approaches to improving the discoverability of bulk management actions.</p>
+
+    <div data-switch class="concept-switch">
+      <div class="steps" role="tablist" aria-label="Concepts">
+        <button type="button" role="tab" id="tab-ca" aria-controls="panel-ca" aria-selected="true"><span>Concept A</span><svg class="tl" aria-hidden="true"><rect class="tl-track"/><rect class="tl-bar" pathLength="100"/></svg></button>
+        <button type="button" role="tab" id="tab-cb" aria-controls="panel-cb" aria-selected="false" tabindex="-1"><span>Concept B</span><svg class="tl" aria-hidden="true"><rect class="tl-track"/><rect class="tl-bar" pathLength="100"/></svg></button>
+      </div>
+      <div id="panel-ca" data-panel role="tabpanel" aria-labelledby="tab-ca">
+    <p><strong>Tabs:</strong> making it easy and fast for sellers to identify their active listings to manage.</p>
+    <div class="frame tabs-demo-wrap">
+      <div class="phone td-phone">
+      <div class="tabs-demo" data-tab="active" data-pos-active="25,14.2" data-pos-sold="75,14.2" data-rest="58,42" role="group" aria-label="Concept A: switching between the Active and Sold tabs">
+        <div class="td-layer td-head">
+          <img class="td-a" src="images/depop/ui/tabs-active.webp" width="750" height="1624" alt="" decoding="async">
+          <img class="td-s" src="images/depop/ui/tabs-sold.webp" width="750" height="1624" alt="" decoding="async">
+        </div>
+        <div class="td-layer td-body">
+          <div class="td-track">
+            <img src="images/depop/ui/tabs-active.webp" width="750" height="1624" alt="Active tab: unsold listings, three selected, with Boost, Discount, Mark sold and Delete." decoding="async">
+            <img src="images/depop/ui/tabs-sold.webp" width="750" height="1624" alt="Sold tab: sold listings kept separate from active ones." decoding="async">
+          </div>
+        </div>
+        <div class="td-layer td-foot">
+          <img class="td-a" src="images/depop/ui/tabs-active.webp" width="750" height="1624" alt="" decoding="async">
+          <img class="td-s" src="images/depop/ui/tabs-sold.webp" width="750" height="1624" alt="" decoding="async">
+        </div>
+        <span class="td-ripple" aria-hidden="true"></span>
+        <svg class="td-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v17.2l4.3-4.1 2.9 6.6 2.9-1.3-2.9-6.5H18L5 2.5z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <button type="button" class="td-hit td-hit-a" data-go="active" aria-pressed="true">Active</button>
+        <button type="button" class="td-hit td-hit-s" data-go="sold" aria-pressed="false">Sold</button>
+      </div>
+      </div>
+    </div>
+      </div>
+      <div id="panel-cb" data-panel role="tabpanel" aria-labelledby="tab-cb" hidden>
+    <p><strong>Pop up:</strong> making it easy for sellers to discover bulk management actions.</p>
+    <div class="frame tabs-demo-wrap">
+      <div class="phone td-phone">
+      <div class="tabs-demo td-full" data-tab="active" data-pos-sold="24,57.8" data-pos-active="6,7.9" data-rest="74,70" role="group" aria-label="Concept B: opening Boost from the pop up and going back">
+        <div class="td-layer">
+          <img class="td-a" src="images/depop/ui/popup-menu.webp" width="750" height="1624" alt="Shop page with the pop up open: Boost, Discount, Mark sold and Delete, above Manage listings." decoding="async">
+          <img class="td-s" src="images/depop/ui/popup-boost.webp" width="750" height="1624" alt="Boost selection: six listings selected, with a Boost button." decoding="async">
+        </div>
+        <span class="td-ripple" aria-hidden="true"></span>
+        <svg class="td-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v17.2l4.3-4.1 2.9 6.6 2.9-1.3-2.9-6.5H18L5 2.5z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <button type="button" class="td-hit" data-go="sold" style="left:3%;top:54%;width:52%;height:7%" aria-pressed="false">Boost</button>
+        <button type="button" class="td-hit" data-go="active" style="left:0;top:5%;width:14%;height:6%" aria-pressed="true">Back</button>
+      </div>
+      </div>
+    </div>
+      </div>
+    </div>
+
+    <h2 id="testing">Testing</h2>
+    <p>We tested both concepts with sellers to understand how easily they could discover, navigate and complete bulk management tasks.</p>
+    <p class="r-label r-center">Concept A</p>
+    <figure class="findings">
+      <div class="fd-stat">
+        <img src="images/depop/ui/chart-tabs-clean.webp" width="1459" height="988" alt="Survey chart for the Tabs prototype: how easy or difficult was it to boost a listing. 13 responses. Very easy is 62 percent; the other bars are 0, 0, 0, 8, 15 and 15 percent." loading="lazy" decoding="async">
+        <p><span class="fd-num">62%</span> of sellers found this prototype very easy to use</p>
+      </div>
+      <div class="fd-phone phone">
+        <video class="loop" autoplay muted loop playsinline preload="metadata" poster="images/depop/media/concept-a-test-poster.webp" width="600" height="1292" aria-label="Recording of the Concept A (Tabs) prototype being tested, no audio."><source src="images/depop/media/concept-a-test.mp4" type="video/mp4"></video>
+      </div>
+      <svg class="fd-lines" aria-hidden="true"><path/><path/></svg>
+      <div class="fd-cards">
+        <p class="fd-card fd-pro"><strong>Pro</strong>Participants found the boosting &amp; discount flow to be fast, intuitive, and easy to perform.</p>
+        <p class="fd-card fd-con"><strong>Con</strong>The seller actions at the bottom were not immediately noticeable.</p>
+      </div>
+    </figure>
+    <p class="r-label r-center">Concept B</p>
+    <figure class="findings">
+      <div class="fd-stat">
+        <img src="images/depop/ui/chart-popup-clean.webp" width="992" height="668" alt="Survey chart for the Pop up prototype: how easy or difficult was it to boost a listing. 13 responses. Very easy is 85 percent; one other bar is 15 percent and the rest are 0 percent." loading="lazy" decoding="async">
+        <p><span class="fd-num">85%</span> of sellers found this prototype very easy to use</p>
+      </div>
+      <div class="fd-phone phone">
+        <video class="loop" autoplay muted loop playsinline preload="metadata" poster="images/depop/media/concept-b-test-poster.webp" width="600" height="1292" aria-label="Recording of the Concept B (Pop up) prototype being tested, no audio."><source src="images/depop/media/concept-b-test.mp4" type="video/mp4"></video>
+      </div>
+      <svg class="fd-lines" aria-hidden="true"><path/><path/></svg>
+      <div class="fd-cards">
+        <p class="fd-card fd-pro"><strong>Pro</strong>Participants generally found the boosting, discounting, and other flows fast, intuitive, and easy to perform due to the visible actions on the page.</p>
+        <p class="fd-card fd-con"><strong>Con</strong>Some participants initially selected items on the profile page intending to boost them instead of using the manage listing CTA.</p>
+      </div>
+    </figure>
+
+    <p class="r-label">Key research takeaways</p>
+    <ul class="r-list">
+      <li>Sellers want to be informed that they can perform bulk actions, such as boosting and creating discounts, directly on the manage listings page.</li>
+      <li>Prototype 2 simplified the process of discovering and selecting different actions on the Manage Listings page.</li>
+      <li>85% of participants rated Prototype 2 as easier to navigate and use compared to other prototype.</li>
+    </ul>
+
+    <h2 id="shipped">What shipped?</h2>
+    <p>Three targeted improvements to simplify bulk management.</p>
+    <p class="ws-stat"><strong>36% more sellers boosted from the shop page during the A/B test as a result of the improved UX copy.</strong></p>
+    <figure class="ba">
+      <div class="ba-col">
+        <p class="ba-cap">Before</p>
+        <div class="ba-phone phone"><div class="ba-screen ba-dim"><img src="images/depop/ui/shop-before.webp" width="750" height="1624" alt="Before. The shop page with a Manage listings button under a grid of sold items." loading="lazy" decoding="async"></div></div>
+        <p class="ba-text">Sellers didn’t know they could<br> bulk manage their listings using the<br> Manage Listings feature.</p>
+      </div>
+      <div class="ba-col">
+        <p class="ba-cap">After</p>
+        <div class="ba-phone phone"><div class="ba-screen"><img src="images/depop/ui/shop-after.webp" width="1500" height="3248" alt="After. The Selling tab, with the button now labelled Bulk actions." loading="lazy" decoding="async"></div></div>
+        <p class="ba-text">Made it clearer that ‘Manage Listings’ is about bulk management of listings.</p>
+      </div>
+    </figure>
+
+    <p class="ws-stat ws-next"><strong>+11% more sellers engaged with the manage listing action during the A/B test.</strong></p>
+    <figure class="ba">
+      <div class="ba-col">
+        <p class="ba-cap">Before</p>
+        <div class="ba-phone phone"><div class="ba-screen ba-dim"><img src="images/depop/ui/manage-sold.webp" width="750" height="1624" alt="Before. Manage listings shows a grid led by sold items, with greyed-out actions on a bottom bar." loading="lazy" decoding="async"></div></div>
+        <p class="ba-text">Sellers couldn’t discover all the available actions to manage their listings in a clear and intuitive way.</p>
+      </div>
+      <div class="ba-col">
+        <p class="ba-cap">After</p>
+        <div class="ba-phone phone"><div class="ba-screen"><img src="images/depop/ui/actions-after.webp" width="1500" height="3248" alt="After. A Bulk actions sheet listing Boost, Discount, Mark as sold, Unboost and Delete." loading="lazy" decoding="async"></div></div>
+        <p class="ba-text">Made it easier to discover actions for bulk management of listings.</p>
+      </div>
+    </figure>
+
+    <p class="ws-stat ws-next"><strong>+32% more sellers boosting their listings from the shop page during the A/B test as a result of the improved visibility of the actions.</strong></p>
+    <figure class="ba">
+      <div class="ba-col">
+        <p class="ba-cap">Before</p>
+        <div class="ba-phone phone"><div class="ba-screen ba-dim"><img src="images/depop/ui/manage-sold.webp" width="750" height="1624" alt="Before. Manage listings opens on a grid led by sold items." loading="lazy" decoding="async"></div></div>
+        <p class="ba-text">Sellers couldn’t discover all the available actions to manage their listings in a clear and intuitive way.</p>
+      </div>
+      <div class="ba-col">
+        <p class="ba-cap">After</p>
+        <div class="ba-phone phone"><div class="ba-screen"><img src="images/depop/ui/unboosted-after.webp" width="750" height="1624" alt="After. Unsold, unboosted listings, three selected, and a Boost button." loading="lazy" decoding="async"></div></div>
+        <p class="ba-text">We automatically showed sellers their listings based on items that are unboosted and unsold.</p>
+      </div>
+    </figure>
+
+    <h2 id="result">Result</h2>
+    <p>Boosting from the shop page</p>
+    <figure class="rc" aria-label="Bar chart: boosting from the shop page went from 12% in January 2024 to 30.5% in May 2024.">
+      <div class="rc-plot">
+        <div class="rc-col rc-jan">
+          <div class="rc-bar" style="--h:49%"><span class="rc-num" data-to="12">12%</span></div>
+          <p class="rc-lab">Jan, 2024</p>
+        </div>
+        <div class="rc-col rc-may">
+          <div class="rc-bar" style="--h:100%"><span class="rc-num" data-to="30.5">30.5%</span></div>
+          <p class="rc-lab">May, 2024</p>
+        </div>
+        <div class="rc-note rc-n1" aria-hidden="true">
+          <svg viewBox="0 0 200 200"><path pathLength="1" d="M176 50 C 164 42, 150 34, 143 42 C 138 52, 133 74, 128 92 C 112 90, 92 84, 76 82 C 68 112, 60 142, 52 172"/><path pathLength="1" d="M34 136 C 40 150, 45 162, 50 176 C 62 168, 76 160, 88 152"/></svg>
+          <span>went from this</span>
+        </div>
+        <div class="rc-note rc-n2" aria-hidden="true">
+          <span>to this</span>
+          <svg viewBox="36 70 190 125"><path pathLength="1" d="M210 82 C 214 95, 214 108, 212 120 C 192 118, 172 114, 156 110 C 152 122, 150 136, 146 148 C 116 150, 82 154, 48 158"/><path pathLength="1" d="M90 134 C 76 142, 60 150, 47 158 C 56 166, 66 175, 76 186"/></svg>
+        </div>
+      </div>
+    </figure>
+
+  </article>
+
+  <div class="end">
+    <a class="home" href="index.html#work">← Back to work</a>
+  </div>
+</main>
+<footer class="foot"><span>Designed by Chidinma Aniugbo</span><span>© 2026</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="depop.js?v=30"></script>
+<script src="depop-tiles.js?v=3"></script>
+<script src="view-label.js?v=5" defer></script>
+</body>
+</html>

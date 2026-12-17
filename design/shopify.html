@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Logistics case study | Chidinma Aniugbo</title>
+<meta name="description" content="Improving barcode handling and compliance in Shopify Logistics. Product design case study by Chidinma Aniugbo.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600;800&family=Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="depop.css?v=112">
+<link rel="stylesheet" href="shopify.css?v=5">
+<link rel="preload" as="image" href="images/shopify-barcode.webp">
+</head>
+<body class="shp">
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+<nav class="toc" aria-label="On this page">
+  <a class="toc-back" href="index.html#work">Back</a>
+  <a href="#top">Overview</a><a href="#context">Context</a><a href="#problem">Problem</a><a href="#goals">Goals</a><a href="#research">Research</a><a href="#ideation">Ideation</a><a href="#shipped">Designs</a><a href="#result">Result</a>
+</nav>
+<header class="nav">
+  <a href="index.html" class="logo">Dinma Aniugbo ®</a>
+  <nav><a href="index.html#work" aria-current="page">Work</a><a href="https://www.linkedin.com/in/aniugbo-chidinma/" target="_blank" rel="noopener">About</a><a href="https://cutt.ly/dinmaresume2026" target="_blank" rel="noopener">Resume</a></nav>
+</header>
+<main class="cs">
+  <header class="intro" id="top">
+    <p class="company">Shopify Logistics</p>
+    <h1 class="title">Improving barcode handling &amp; compliance in Shopify Logistics</h1>
+    <p class="dek">Fixed missing and duplicate barcodes, enabling standard barcodes on 230,000+ products.</p>
+    <p class="tags">Product designer · 2023 · Web</p>
+  </header>
+
+  <div class="stage shp-stage">
+    <img src="images/shopify-barcode.webp" width="1493" height="919" alt="Shopify Fulfillment Network inventory screen with the Add product barcode modal open.">
+  </div>
+
+  <article class="body">
+    <p class="r-label">Core team</p>
+    <p class="shp-team">Product Designer (Me) · Content Designer · Product Manager · Engineering Manager</p>
+
+    <h2 id="context">Context</h2>
+    <div class="shp-context">
+      <dl class="shp-defs">
+        <div><dt>Shopify Admin</dt><dd>Enable merchants to create an online store for selling their products.</dd></div>
+        <div><dt>Induction</dt><dd>Process of identifying products that need to be fulfilled by Shopify Logistics.</dd></div>
+        <div><dt>Shopify Logistics</dt><dd>Fulfillment service that helps merchants manage shipping and inventory efficiently.</dd></div>
+        <div><dt>Inbound Transfer</dt><dd>Transferring physical products to a Shopify warehouse to prepare for order fulfillment.</dd></div>
+      </dl>
+      <figure class="shp-cycle">
+        <img src="images/shopify/lifecycle.webp" width="975" height="980" alt="Fulfillment life cycle overview: Shopify Admin, then Induction, then Shopify Logistics." loading="lazy" decoding="async">
+      </figure>
+    </div>
+
+    <h2 id="problem">What’s the problem?</h2>
+    <div class="shp-problems">
+      <figure class="shp-prob">
+        <img src="images/shopify/problem-relabel.webp" width="1272" height="1250" alt="A warehouse operator handling a box on a conveyor belt." loading="lazy" decoding="async">
+        <figcaption><span class="shp-k">Key problem 1</span><strong>44% increase in barcode mismatch</strong> causing warehouse operators to relabel bulk products.</figcaption>
+      </figure>
+      <figure class="shp-prob">
+        <img src="images/shopify/problem-dropoff.webp" width="1221" height="1091" alt="Shopify inventory list with some products selected." loading="lazy" decoding="async">
+        <figcaption><span class="shp-k">Key problem 2</span>Increase in <strong>merchant drop-offs during induction</strong> due to missing or duplicate barcodes.</figcaption>
+      </figure>
+      <figure class="shp-prob">
+        <img src="images/shopify/problem-coverage.webp" width="1300" height="1278" alt="A warehouse full of boxes, with an inbound transfer activity card showing a pending arrival." loading="lazy" decoding="async">
+        <figcaption><span class="shp-k">Key problem 3</span><strong>23% industry-standard barcode coverage</strong> within Shopify Logistics.</figcaption>
+      </figure>
+    </div>
+
+    <h2 id="goals">Defining success</h2>
+    <p class="r-label">What we wanted to achieve</p>
+    <ul class="r-list">
+      <li>Increase the adoption of industry-standard barcodes within Shopify Logistics.</li>
+      <li>Decrease the drop off rate during Shopify Logistics’ product induction.</li>
+      <li>Lower the occurrence of missing barcodes in the inbound transfer process.</li>
+    </ul>
+
+    <h2 id="research">Research</h2>
+    <p class="r-callout shp-q">However, there was one big open question… why?</p>
+
+    <p class="r-label">Some key research insights</p>
+    <div class="shp-findings">
+      <div><p class="shp-k">Key finding 1</p><p>Products are frequently rejected during induction due to missing or duplicate barcodes, <strong>leading to drop-off during induction.</strong></p></div>
+      <div><p class="shp-k">Key finding 2</p><p>Barcode mismatches often result from <strong>merchants changing barcodes to fix earlier errors,</strong> introducing new inconsistencies.</p></div>
+      <div><p class="shp-k">Key finding 3</p><p><strong>21 out of 49 support tickets</strong> are tied to barcode mismatches, signaling a persistent issue.</p></div>
+    </div>
+
+    <p class="r-label ws-next">Core merchant needs</p>
+    <div class="shp-persona">
+      <div class="shp-pcard">
+        <img src="images/shopify/av-large.webp" width="300" height="300" alt="Illustration of a merchant at a laptop surrounded by boxes and shelves." loading="lazy" decoding="async">
+        <p class="shp-pname">Mid-to-large merchant</p>
+        <ul>
+          <li>Medium to large business or brand with high sales volume</li>
+          <li>Manages large, diverse inventories across multiple product categories</li>
+          <li>Utilizes Shopify Logistics alongside other 3PL providers for more complex and scalable fulfillment</li>
+        </ul>
+      </div>
+      <div class="shp-needs">
+        <div><p class="shp-k">Core merchant need 1</p><p class="shp-need">As a merchant <strong>managing multiple barcodes for a single product,</strong> I need to share all valid barcodes with Shopify Logistics so my products can be correctly identified upon receipt at the warehouse, to avoid mismatches and minimizing re-labeling time and costs.</p></div>
+        <div><p class="shp-k">Core merchant need 2</p><p class="shp-need">As a merchant preparing to ship products to a Shopify warehouse, <strong>I want clear visibility into the barcodes associated with each of my products</strong> so I can avoid re-entering barcodes that already exist.</p></div>
+      </div>
+    </div>
+    <div class="shp-persona">
+      <div class="shp-pcard">
+        <img src="images/shopify/av-small.webp" width="300" height="300" alt="Illustration of a small business owner at a laptop with a few boxes." loading="lazy" decoding="async">
+        <p class="shp-pname">Small-sized merchant</p>
+        <ul>
+          <li>Typically a small business owner</li>
+          <li>Operates with limited inventory &amp; lower order volumes</li>
+          <li>Often requires minimal automation</li>
+          <li>Mostly uses only Shopify Logistics as the only fulfillment service</li>
+        </ul>
+      </div>
+      <div class="shp-needs">
+        <div><p class="shp-k">Core merchant need</p><p class="shp-need">As a small merchant, <strong>I need a unique, compliant barcode</strong> assigned to my product so I can complete induction and track it reliably within Shopify Logistics.</p></div>
+      </div>
+    </div>
+
+    <h2 id="ideation">Ideation</h2>
+    <p class="r-label">Mapping complex flows</p>
+    <p>I mapped out a comprehensive end-to-end flow to visualize the current state, pinpoint friction points, and uncover opportunities for streamlining the user and operational experience.</p>
+    <figure class="shp-single"><div class="shp-shot shp-dark"><img src="images/shopify/flowmap.webp" width="1800" height="1259" alt="End-to-end flow map across Shopify Admin, the SFN app and the inbounding app." loading="lazy" decoding="async"></div></figure>
+
+    <p class="r-label ws-next">Workshop &amp; guiding principles</p>
+    <p>Facilitated a workshop with stakeholders to review the current flow. We aligned on key insights and defined the guiding principles to inform our design direction:</p>
+    <ul class="r-list">
+      <li><strong>Unified source of truth</strong></li>
+      <li><strong>Transparency and visibility</strong></li>
+      <li><strong>Error prevention and guidance</strong></li>
+    </ul>
+    <figure class="shp-single"><div class="shp-shot"><img src="images/shopify/workshop.webp" width="1800" height="1188" alt="Workshop board with sticky notes grouped into themes." loading="lazy" decoding="async"></div></figure>
+
+    <h2 id="shipped">Designs</h2>
+    <div class="shp-context">
+      <p class="shp-lead">Merchants have two opportunities in the fulfillment life cycle to update their barcodes: <strong>inventory and inbound.</strong></p>
+      <figure class="shp-cycle"><img src="images/shopify/lifecycle-opps.webp" width="975" height="980" alt="Fulfillment life cycle overview with Induction and Inventory highlighted between Shopify Admin and Shopify Logistics." loading="lazy" decoding="async"></figure>
+    </div>
+
+    <p class="r-label ws-next">Constraints</p>
+    <p>We faced a constraint as <strong>we couldn’t directly address this issue from the Admin due to a conflict with the guiding principle that prevented us from enforcing merchants to provide a unique barcode.</strong> While it would have been ideal, I had to explore alternative approaches to resolve the issue.</p>
+    <figure class="shp-single"><div class="shp-shot"><img src="images/shopify/constraint.webp" width="1754" height="1350" alt="Shopify Admin Add product screen, magnified on the Barcode field." loading="lazy" decoding="async"></div></figure>
+
+    <p class="ws-next shp-lead">I came up with new proposed flows with <strong>multiple use cases</strong> &amp; various touch points for the solution.</p>
+    <figure class="shp-single"><div class="shp-shot shp-flows"><img src="images/shopify/newflows.webp" width="1770" height="1001" alt="Proposed user flows with decision points for the barcode solution." loading="lazy" decoding="async"></div></figure>
+
+    <p class="r-label ws-next">Inventory solution</p>
+    <figure class="shp-ba">
+      <div class="shp-ba-row">
+        <p class="ba-cap">Before</p>
+        <div class="shp-shot shp-dim"><img src="images/shopify/invbefore.webp" width="1800" height="1138" alt="Before. The inventory page for a product, with barcodes tucked inside the Details card." loading="lazy" decoding="async"></div>
+        <ul class="shp-after">
+          <li>Product barcodes were hidden which made it difficult to identify errors.</li>
+          <li>Merchants could not update their barcode directly on Shopify Logistics.</li>
+        </ul>
+      </div>
+      <div class="shp-ba-row">
+        <p class="ba-cap">After</p>
+        <div class="shp-shot"><img src="images/shopify/invafter.webp" width="1800" height="1142" alt="After. The inventory page with a Product barcodes card listing assigned barcodes and an Add barcode button." loading="lazy" decoding="async"></div>
+        <ul class="shp-after">
+          <li>Improved information architecture to make product barcodes more visible.</li>
+          <li>Merchants could add multiple barcodes directly on Shopify Logistics.</li>
+          <li>Shopify barcodes were assigned to merchants who could not afford to get industry-standard barcodes.</li>
+        </ul>
+      </div>
+    </figure>
+
+    <p class="r-label ws-next">Error prevention and guidance</p>
+    <figure class="shp-pair">
+      <div class="shp-col">
+        <div class="shp-shot"><img src="images/shopify/helper-text.webp" width="892" height="909" alt="Add product barcode modal with helper text under the Barcode field: UPC/EAN/ISBN must be 12 to 14 digits." loading="lazy" decoding="async"></div>
+        <p class="ba-text"><strong>Barcode entry accuracy.</strong> To reduce merchant errors during barcode entry, I designed contextual helper text that guides users in real-time, clarifying requirements and preventing common mistakes.</p>
+      </div>
+      <div class="shp-col">
+        <div class="shp-shot"><img src="images/shopify/error-message.webp" width="892" height="909" alt="Add product barcode modal with an error under the Barcode field: FNSKU/ASIN must start with X00 or B and be 10 digits." loading="lazy" decoding="async"></div>
+        <p class="ba-text"><strong>Clear error messaging.</strong> Implemented clear, concise error messages to immediately alert merchants of issues in their barcode entries, enabling quick correction and reducing friction in the submission process.</p>
+      </div>
+    </figure>
+
+    <p class="r-label ws-next">Inbound solution</p>
+    <figure class="shp-ba">
+      <div class="shp-ba-row">
+        <p class="ba-cap">Before</p>
+        <div class="shp-shot shp-dim"><img src="images/shopify/inbound-before.webp" width="1800" height="1087" alt="Before. Create inbound transfer, Barcode products step: merchants choose whether products are barcoded and download labels, with no view of assigned barcodes." loading="lazy" decoding="async"></div>
+        <p class="ba-text">Limited visibility of assigned barcodes for products being sent to the warehouse during inbound operations.</p>
+      </div>
+      <div class="shp-ba-row">
+        <p class="ba-cap">After</p>
+        <div class="shp-shot"><img src="images/shopify/inbound-after.webp" width="1800" height="1134" alt="After. Barcode products step lists each product with its barcodes, an Add barcode link, and a Download barcode labels card." loading="lazy" decoding="async"></div>
+        <ul class="shp-after">
+          <li>All assigned barcodes are visible to merchants before shipping products to the warehouse.</li>
+          <li>To reduce friction, merchants are able to add additional barcodes without navigating back to a previous step in the flow.</li>
+          <li>To streamline the experience, merchants can access and download their labels directly within this step, avoiding unnecessary backtracking.</li>
+        </ul>
+      </div>
+    </figure>
+
+    <p class="r-label ws-next">Improving input precision</p>
+    <figure class="shp-single">
+      <div class="shp-shot"><img src="images/shopify/input-precision.webp" width="1782" height="1218" alt="Add product barcode modal during an inbound transfer, showing the product name, SKU and image above the barcode field." loading="lazy" decoding="async"></div>
+      <p class="ba-text">To prevent barcode entry errors, merchants are shown clear product details during the inbound process, ensuring they input barcodes for the correct items.</p>
+    </figure>
+
+    <h2 id="result">Result</h2>
+    <p>Barcode coverage within Shopify Logistics</p>
+    <figure class="rc shp-rc" aria-label="Bar chart: barcode coverage within Shopify Logistics went from 23% in September 2022 to 96.97% in March 2023.">
+      <div class="rc-plot">
+        <div class="rc-col rc-jan">
+          <div class="rc-bar"><span class="rc-num" data-to="23">23%</span></div>
+          <p class="rc-lab">Sep, 2022</p>
+        </div>
+        <div class="rc-col rc-may">
+          <div class="rc-bar"><span class="rc-num" data-to="96.97">96.97%</span></div>
+          <p class="rc-lab">Mar, 2023</p>
+        </div>
+        <div class="rc-note rc-n1" aria-hidden="true">
+          <svg viewBox="0 0 200 200"><path pathLength="1" d="M176 50 C 164 42, 150 34, 143 42 C 138 52, 133 74, 128 92 C 112 90, 92 84, 76 82 C 68 112, 60 142, 52 172"/><path pathLength="1" d="M34 136 C 40 150, 45 162, 50 176 C 62 168, 76 160, 88 152"/></svg>
+          <span>went from this</span>
+        </div>
+        <div class="rc-note rc-n2" aria-hidden="true">
+          <span>to this</span>
+          <svg viewBox="36 70 190 125"><path pathLength="1" d="M210 82 C 214 95, 214 108, 212 120 C 192 118, 172 114, 156 110 C 152 122, 150 136, 146 148 C 116 150, 82 154, 48 158"/><path pathLength="1" d="M90 134 C 76 142, 60 150, 47 158 C 56 166, 66 175, 76 186"/></svg>
+        </div>
+      </div>
+    </figure>
+
+    <p class="r-label">Other impacts</p>
+    <div class="shp-stats">
+      <div><p class="shp-num">230,764+</p><p>Enabled the addition of industry-standard barcodes to over 230,000 products in Shopify Logistics, improving operational efficiency, reducing warehouse relabeling costs, and enhancing fulfillment accuracy at scale.</p></div>
+      <div><p class="shp-num">7,325</p><p>Merchants in Shopify Logistics are leveraging multiple industry-standard barcodes, enabling more accurate product recognition and reducing errors during warehouse intake.</p></div>
+      <div><p class="shp-num">19,512</p><p>Barcodes were downloaded, enabling faster product labeling and improving merchant readiness for warehouse intake.</p></div>
+    </div>
+
+  </article>
+
+  <div class="end">
+    <a class="home" href="index.html#work">← Back to work</a>
+  </div>
+</main>
+<footer class="foot"><span>Designed by Chidinma Aniugbo</span><span>© 2026</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="depop.js?v=30"></script>
+<script src="depop-tiles.js?v=3"></script>
+<script src="view-label.js?v=5" defer></script>
+</body>
+</html>
